@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - dev
       - cross-platform-support
   pull_request:
   workflow_dispatch:
