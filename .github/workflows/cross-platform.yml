@@ -232,13 +232,23 @@ jobs:
           "$install/wordbytes" --no-open --port 18788 > "$RUNNER_TEMP/wordbytes-readonly.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true; chmod -R u+w "$install" 2>/dev/null || true' EXIT
+          started=0
           for _ in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:18788/ >/dev/null; then
+              started=1
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
               break
             fi
             sleep 1
           done
-          curl -fsS http://127.0.0.1:18788/ >/dev/null
+          if [ "$started" -ne 1 ]; then
+            echo "WordBytes did not start from the read-only install" >&2
+            cat "$RUNNER_TEMP/wordbytes-readonly.log" >&2 || true
+            ls -la "$install" "$install/data" "$xdg" >&2 2>&1 || true
+            exit 1
+          fi
           test -f "$xdg/wordbytes/wordbytes.db"
           test ! -e "$install/data/wordbytes.db"
           echo "Read-only install used $xdg/wordbytes/wordbytes.db"
