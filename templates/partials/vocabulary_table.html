@@ -1,0 +1,42 @@
+{% import "partials/macros.html" as ui %}
+<table class="table vocabulary-table">
+  <thead>
+    <tr>
+      <th class="select-col"><span class="sr-only">{{ lang.pick("Select", "Auswählen") }}</span></th>
+      <th><a class="sort-header" href="{{ word_sort_url }}" hx-get="{{ word_sort_url }}" hx-target="#vocabulary-results" hx-swap="innerHTML" hx-push-url="true">{{ lang.pick("Word", "Wort") }}{% if sort_value == "alphabetical" %}<span class="sort-arrow" aria-hidden="true">{% if sort_dir == "desc" %}▼{% else %}▲{% endif %}</span>{% endif %}</a></th>
+      <th><a class="sort-header" href="{{ pos_sort_url }}" hx-get="{{ pos_sort_url }}" hx-target="#vocabulary-results" hx-swap="innerHTML" hx-push-url="true">{{ lang.pick("Part of speech", "Wortart") }}{% if sort_value == "pos" %}<span class="sort-arrow" aria-hidden="true">{% if sort_dir == "desc" %}▼{% else %}▲{% endif %}</span>{% endif %}</a></th>
+      <th>{{ lang.pick("Base / Forms", "Basis / Formen") }}</th>
+      <th><a class="sort-header" href="{{ meaning_sort_url }}" hx-get="{{ meaning_sort_url }}" hx-target="#vocabulary-results" hx-swap="innerHTML" hx-push-url="true">{{ lang.pick("Meaning", "Bedeutung") }}{% if sort_value == "meaning" %}<span class="sort-arrow" aria-hidden="true">{% if sort_dir == "desc" %}▼{% else %}▲{% endif %}</span>{% endif %}</a></th>
+      <th><a class="sort-header" href="{{ status_sort_url }}" hx-get="{{ status_sort_url }}" hx-target="#vocabulary-results" hx-swap="innerHTML" hx-push-url="true">{{ lang.pick("Status", "Status") }}{% if sort_value == "status" %}<span class="sort-arrow" aria-hidden="true">{% if sort_dir == "desc" %}▼{% else %}▲{% endif %}</span>{% endif %}</a></th>
+      <th><a class="sort-header" href="{{ frequency_sort_url }}" hx-get="{{ frequency_sort_url }}" hx-target="#vocabulary-results" hx-swap="innerHTML" hx-push-url="true">{{ lang.pick("Frequency", "Häufigkeit") }}{% if sort_value == "frequency" %}<span class="sort-arrow" aria-hidden="true">{% if sort_dir == "desc" %}▼{% else %}▲{% endif %}</span>{% endif %}</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr data-term-id="{{ row.id }}" data-key="{{ row.key }}">
+      <td class="select-col">
+        <input type="checkbox" name="term_ids" value="{{ row.id }}" aria-label='{{ lang.pick("Select", "Auswählen") }} {{ row.text }}'>
+      </td>
+      <td class="vocabulary-word"><button type="button" class="link-button vocabulary-word-button" hx-get="/terms/{{ row.id }}/panel" hx-target="#term-panel" hx-swap="innerHTML">{% call ui::article_badge("", row.article_label, row.article_class) %}{{ row.text }}</button></td>
+      <td class="vocabulary-pos">{{ row.pos_label }}</td>
+      <td class="vocabulary-family">
+        {% match row.parent_id %}
+        {% when Some with (parent_id) %}
+        <button class="link-button" type="button" hx-get="/terms/{{ parent_id }}/panel" hx-target="#term-panel" hx-swap="innerHTML">{{ row.parent_text }}</button>
+        {% when None %}
+        {% if row.forms_count > 0 %}
+        <a class="link-button" href="{{ row.forms_url }}">{% if row.forms_count == 1 %}1 {{ lang.pick("form", "Form") }}{% else %}{{ row.forms_count }} {{ lang.pick("forms", "Formen") }}{% endif %}</a>
+        {% else %}
+        {% if row.forms_count == 1 %}1 {{ lang.pick("form", "Form") }}{% else %}{{ row.forms_count }} {{ lang.pick("forms", "Formen") }}{% endif %}
+        {% endif %}
+        {% endmatch %}
+      </td>
+      <td class="vocabulary-meaning">
+        {% call ui::meaning_cell(row.meaning, row.meaning_missing, row.meaning_inherited, row.has_example, true, row.lookup_url, row.text, lang) %}
+      </td>
+      <td>{% call ui::status_badge(row.status_class, row.status_label, row.status_class) %}</td>
+      <td>{% match row.frequency_rank %}{% when Some with (rank) %}{{ rank }}{% when None %}–{% endmatch %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

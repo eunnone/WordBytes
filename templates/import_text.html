@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Import text", "Text importieren") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Import text", "Text importieren") }}</h1>
+  </div>
+</div>
+
+{% if has_error %}
+<div class="alert" role="alert">{{ error }}</div>
+{% endif %}
+
+<form id="import-form" class="form-grid form-panel" method="post" action="/texts" enctype="multipart/form-data" data-import-form{% if large_model_available %} data-large-model-available="true"{% endif %}>
+  <input type="hidden" name="model" value="" data-model-input>
+  <label class="field">
+    <span>{{ lang.pick("Title", "Titel") }}</span>
+    <input type="text" name="title" value="{{ title }}" maxlength="200" placeholder='{{ lang.pick("Leave empty to use the file name or first line", "Leer lassen, um den Dateinamen oder die erste Zeile zu verwenden") }}'>
+  </label>
+  <label class="field">
+    <span>{{ lang.pick("Words per page", "Wörter pro Seite") }}</span>
+    <input type="number" name="target_words" min="20" max="2000" step="1" value="{{ target_words }}">
+    <small>{{ lang.pick("Default: 150. Allowed: 20 to 2000 words.", "Standard: 150. Erlaubt sind 20 bis 2000 Wörter.") }}</small>
+  </label>
+  <label class="field field-full">
+    <span>{{ lang.pick("Text or EPUB file (.txt, .md, .epub)", "Text- oder EPUB-Datei (.txt, .md, .epub)") }}</span>
+    <input type="file" name="file" accept=".txt,.md,.epub,text/plain,text/markdown,application/epub+zip">
+    <small>{{ lang.pick("Optional. Text files: max 10 MB and UTF-8. EPUB: max 50 MB; only the text is imported. If both a file and pasted text are provided, the file is used.", "Optional. Textdateien: maximal 10 MB und UTF-8. EPUB: maximal 50 MB; nur der Text wird importiert. Sind Datei und eingefügter Text angegeben, wird die Datei verwendet.") }}</small>
+  </label>
+  <label class="field field-full">
+    <span>{{ lang.pick("Or paste text", "Oder Text einfügen") }}</span>
+    <textarea name="content" rows="16" placeholder='{{ lang.pick("Paste your German text here …", "Füge hier deinen deutschen Text ein …") }}'>{{ content }}</textarea>
+  </label>
+  <div class="field field-full lemmatize-field">
+    <div class="lemmatize-line">
+      <label class="choice lemmatize-choice" for="import-lemmatize" title="{{ lang.pick("Lemmatization finds the base form of each word (for example, Häuser → Haus). This links word forms to the base words in your vocabulary and recognizes likely names. Recommended: keep this on.", "Lemmatisierung findet die Grundform jedes Wortes (zum Beispiel Häuser → Haus). So werden Wortformen mit vorhandenen Grundwörtern im Wortschatz verknüpft und wahrscheinliche Namen erkannt. Empfohlen: eingeschaltet lassen.") }}">
+        <input type="checkbox" id="import-lemmatize" name="lemmatize" value="true"{% if lemmatize %} checked{% endif %} aria-describedby="lemmatize-tooltip" title="{{ lang.pick("Lemmatization finds the base form of each word (for example, Häuser → Haus). This links word forms to the base words in your vocabulary and recognizes likely names. Recommended: keep this on.", "Lemmatisierung findet die Grundform jedes Wortes (zum Beispiel Häuser → Haus). So werden Wortformen mit vorhandenen Grundwörtern im Wortschatz verknüpft und wahrscheinliche Namen erkannt. Empfohlen: eingeschaltet lassen.") }}">
+        <span>{{ lang.pick("Lemmatize this book automatically", "Dieses Buch automatisch lemmatisieren") }}</span>
+      </label>
+      <span class="lemmatize-help">
+        <span class="lemmatize-info" tabindex="0" aria-label="{{ lang.pick("What does lemmatization do?", "Was macht Lemmatisierung?") }}">?</span>
+        <span id="lemmatize-tooltip" class="lemmatize-tooltip" role="tooltip">{{ lang.pick("Lemmatization finds the base form of each word (for example, Häuser → Haus). This links word forms to the base words in your vocabulary and recognizes likely names. Recommended: keep this on.", "Lemmatisierung findet die Grundform jedes Wortes (zum Beispiel Häuser → Haus). So werden Wortformen mit vorhandenen Grundwörtern im Wortschatz verknüpft und wahrscheinliche Namen erkannt. Empfohlen: eingeschaltet lassen.") }}</span>
+      </span>
+    </div>
+  </div>
+  <div class="form-actions field-full">
+    <button class="button primary" type="submit" data-import-submit>
+      <span data-import-label-default>{{ lang.pick("Import text", "Text importieren") }}</span>
+      <span data-import-label-busy hidden><span class="spinner" aria-hidden="true"></span> {{ lang.pick("Importing… this may take a few minutes", "Importiere… das kann ein paar Minuten dauern") }}</span>
+    </button>
+  </div>
+  <p id="import-status" class="hint import-status field-full" role="status" aria-live="polite" hidden>{{ lang.pick("The book is being imported and lemmatized. Please keep this page open.", "Das Buch wird importiert und lemmatisiert. Bitte halte diese Seite geöffnet.") }}</p>
+</form>
+{% if large_model_available %}
+<dialog id="model-dialog" class="model-dialog" data-model-dialog aria-labelledby="model-dialog-title"{% if model_dialog_open %} open{% endif %}>
+  <h2 id="model-dialog-title">{{ lang.pick("Which spaCy model should be used?", "Welches spaCy-Modell soll verwendet werden?") }}</h2>
+  <p class="hint">{{ lang.pick("The large German model is installed. It can be more accurate, but lemmatization takes longer.", "Das große deutsche Modell ist installiert. Es kann genauer sein, aber die Lemmatisierung dauert länger.") }}</p>
+  <div class="model-dialog-choices">
+    <button class="button primary" type="submit" form="import-form" name="model" value="de_core_news_lg" data-model-choice="de_core_news_lg">{{ lang.pick("Large model (de_core_news_lg)", "Großes Modell (de_core_news_lg)") }}</button>
+    <button class="button" type="submit" form="import-form" name="model" value="de_core_news_md" data-model-choice="de_core_news_md">{{ lang.pick("Default model (de_core_news_md)", "Standardmodell (de_core_news_md)") }}</button>
+    <a class="button" href="/texts/new">{{ lang.pick("Cancel", "Abbrechen") }}</a>
+  </div>
+</dialog>
+{% endif %}
+{% endblock %}

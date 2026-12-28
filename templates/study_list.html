@@ -1,0 +1,182 @@
+{% import "partials/macros.html" as ui %}
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Study List", "Lernliste") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Study List", "Lernliste") }}</h1>
+    <p class="subtitle">{% if book_scope %}{{ lang.pick("Unknown words in this book, most frequent first.", "Unbekannte Wörter in diesem Buch, die häufigsten zuerst.") }}{% else %}{{ lang.pick("Words you don't know yet, most frequent first.", "Wörter, die du noch nicht kennst, die häufigsten zuerst.") }}{% endif %}</p>
+  </div>
+</div>
+
+<nav class="study-scope-switch" aria-label="{{ lang.pick("Study list scope", "Bereich der Lernliste") }}">
+  <a class="vocab-tab{% if !book_scope %} active{% endif %}" href="/study-list" aria-current="{% if !book_scope %}page{% else %}false{% endif %}">{{ lang.pick("Whole library", "Gesamte Bibliothek") }}</a>
+  <form class="study-book-picker" method="get" action="/study-list">
+    <label class="inline-field">{{ lang.pick("By book", "Nach Buch") }}
+      <select name="book" data-study-book-select>
+        <option value="">{{ lang.pick("Choose a book…", "Buch wählen…") }}</option>
+        {% for book in books %}
+        <option value="{{ book.id }}"{% if book.selected %} selected{% endif %}>{{ book.title }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <noscript><button class="button small" type="submit">{{ lang.pick("Show", "Anzeigen") }}</button></noscript>
+  </form>
+  {% if book_scope %}<span class="hint">{{ book_title }}</span>{% endif %}
+</nav>
+
+{% if book_scope %}
+<form id="analyze-filters" class="vocabulary-filters analyze-filters" data-text-id="{{ selected_book_id }}" method="get" action="/study-list" hx-get="/study-list" hx-target="#analyze-results" hx-swap="innerHTML" hx-trigger="change" hx-push-url="true">
+  <input type="hidden" name="book" value="{{ selected_book_id }}">
+  <label class="inline-field">{{ lang.pick("Status", "Status") }}
+    <select name="status">
+      {% for option in analyze_status_options %}
+      <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="inline-field">{{ lang.pick("Min count", "Mindestens") }}
+    <input type="number" name="min" value="{{ min_value }}" min="1" step="1" inputmode="numeric">
+  </label>
+  {% if has_name_data %}
+  <label class="inline-field">{{ lang.pick("Names", "Namen") }}
+    <select name="names">
+      {% for option in analyze_name_options %}
+      <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <label class="inline-field">{{ lang.pick("Rows", "Zeilen") }}
+    <select name="limit">
+      {% for option in analyze_limit_options %}
+      <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <div class="filter-actions">
+    <noscript><button class="button primary" type="submit">{{ lang.pick("Apply", "Anwenden") }}</button></noscript>
+    <a class="button" href="/study-list?book={{ selected_book_id }}">{{ lang.pick("Reset", "Zurücksetzen") }}</a>
+  </div>
+</form>
+
+<div class="panel-layout">
+  <div class="panel-main">
+    <div id="analyze-results">
+      {% include "partials/analyze_results.html" %}
+    </div>
+  </div>
+  <aside id="term-panel" aria-live="polite"></aside>
+</div>
+{% else %}
+<form class="lab-filters" method="get" action="/study-list">
+  <label class="inline-field">{{ lang.pick("Search", "Suchen") }}
+    <input type="search" name="q" value="{{ q }}" placeholder="{{ lang.pick("Word or stem", "Wort oder Stamm") }}">
+  </label>
+  <label class="inline-field">{{ lang.pick("Status", "Status") }}
+    <select name="status">
+      <option value="unknown"{% if status_value == "unknown" %} selected{% endif %}>{{ lang.pick("Unknown", "Unbekannt") }}</option>
+      <option value="learning"{% if status_value == "learning" %} selected{% endif %}>{{ lang.pick("Learning", "Lernend") }}</option>
+      <option value="open"{% if status_value == "open" %} selected{% endif %}>{{ lang.pick("Unknown + Learning", "Unbekannt + lernend") }}</option>
+      <option value="all"{% if status_value == "all" %} selected{% endif %}>{{ lang.pick("All", "Alle") }}</option>
+    </select>
+  </label>
+  <label class="inline-field">{{ lang.pick("Names", "Namen") }}
+    <select name="names">
+      <option value="all"{% if names_value == "all" %} selected{% endif %}>{{ lang.pick("All", "Alle") }}</option>
+      <option value="hide"{% if names_value == "hide" %} selected{% endif %}>{{ lang.pick("Hide names", "Namen ausblenden") }}</option>
+      <option value="only"{% if names_value == "only" %} selected{% endif %}>{{ lang.pick("Only names", "Nur Namen") }}</option>
+    </select>
+  </label>
+  <label class="inline-field">{{ lang.pick("Min. hits", "Min. Treffer") }}
+    <input type="number" name="min" min="1" step="1" value="{{ min_hits }}">
+  </label>
+  <label class="inline-field">{{ lang.pick("Min. books", "Min. Bücher") }}
+    <input type="number" name="books" min="1" step="1" value="{{ min_books }}">
+  </label>
+  <label class="inline-field">{{ lang.pick("Sort", "Sortierung") }}
+    <select name="sort">
+      <option value="hits"{% if sort_value == "hits" %} selected{% endif %}>{{ lang.pick("Total hits", "Treffer gesamt") }}</option>
+      <option value="books"{% if sort_value == "books" %} selected{% endif %}>{{ lang.pick("Number of books", "Anzahl Bücher") }}</option>
+      <option value="rank"{% if sort_value == "rank" %} selected{% endif %}>{{ lang.pick("Frequency rank", "Häufigkeitsrang") }}</option>
+      <option value="word"{% if sort_value == "word" %} selected{% endif %}>{{ lang.pick("Alphabetical", "Alphabetisch") }}</option>
+    </select>
+  </label>
+  <div class="filter-actions">
+    <button class="button primary" type="submit">{{ lang.pick("Apply", "Anwenden") }}</button>
+    <a class="button" href="/study-list">{{ lang.pick("Reset", "Zurücksetzen") }}</a>
+  </div>
+</form>
+
+<div class="panel-layout">
+  <div class="panel-main">
+    {% if rows.is_empty() %}
+    <section class="empty-state">
+      <h2>{{ lang.pick("No matching words", "Keine passenden Wörter") }}</h2>
+      <p>{{ lang.pick("Nothing matches. Lower the minimums or clear a filter. Words only appear once they are in an imported book.", "Nichts passt. Senke die Mindestwerte oder entferne einen Filter. Wörter erscheinen erst, wenn sie in einem importierten Buch vorkommen.") }}</p>
+    </section>
+    {% else %}
+    <p class="vocabulary-summary">
+      {{ lang.pick("Showing", "Angezeigt") }} {{ rows.len() }}
+      {% if total_matching > rows.len() %}{{ lang.pick("of", "von") }} {{ total_matching }}{% endif %}
+      {{ lang.pick("matching words", "passende Wörter") }} · {{ total_distinct_words }} {{ lang.pick("distinct words across the library", "verschiedene Wörter in der Bibliothek") }}
+      {% if names_value == "hide" && hidden_names > 0 %}· {{ hidden_names }} {{ lang.pick("names hidden", "Namen ausgeblendet") }}{% endif %}
+    </p>
+    <div class="table-scroll">
+      <table class="table analyze-table lab-study-table">
+        <thead>
+          <tr>
+            <th>{{ lang.pick("Word", "Wort") }}</th>
+            <th>{{ lang.pick("Status", "Status") }}</th>
+            <th>{{ lang.pick("Meaning", "Bedeutung") }}</th>
+            <th>{{ lang.pick("Hits", "Treffer") }}</th>
+            <th>{{ lang.pick("Books", "Bücher") }}</th>
+            <th>{{ lang.pick("Actions", "Aktionen") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr data-status="{{ row.status_class }}">
+            <td class="analyze-word-cell">
+              <span class="analyze-status-dot {{ row.status_class }}" title="{{ row.status_label }}"></span>
+              <button type="button" class="link-button analyze-word" hx-get="{{ row.panel_url }}" hx-target="#term-panel" hx-swap="innerHTML">{{ row.text }}</button>
+              {% call ui::rank_badge(row.frequency_rank, row.frequency_rank_class, row.frequency_rank_is_base, false, lang) %}
+              {% if row.likely_name %}<span class="name-mark" title="{{ lang.pick("Likely name", "Wahrscheinlicher Name") }}">◆</span>{% endif %}
+              {% if !row.base_word.is_empty() %}<span class="hint">← {{ row.base_word }}</span>{% endif %}
+            </td>
+            <td>{% call ui::status_badge(row.status_class, row.status_label, "") %}</td>
+            <td class="analyze-meaning">
+              {% call ui::meaning_cell(row.meaning, row.meaning_missing, row.meaning_inherited, false, false, row.lookup_url, row.text, lang) %}
+            </td>
+            <td class="analyze-count">{{ row.hits }}×</td>
+            <td class="analyze-count">{{ row.book_count }}</td>
+            <td class="analyze-actions">
+              <div class="lab-row-actions">
+                <form method="post" action="/study-list/status" hx-post="/study-list/status" hx-target="closest tr" hx-swap="outerHTML">
+                  <input type="hidden" name="key" value="{{ row.key }}">
+                  <input type="hidden" name="text" value="{{ row.text }}">
+                  <button class="button small status-pill-known" type="submit" name="status" value="2">{{ lang.pick("Known", "Bekannt") }}</button>
+                  <button class="button small status-pill-learning" type="submit" name="status" value="1">{{ lang.pick("Learning", "Lernend") }}</button>
+                  <button class="button small status-pill-ignored" type="submit" name="status" value="3">{{ lang.pick("Ignore", "Ignorieren") }}</button>
+                </form>
+                <form method="post" action="/lab/review/enroll">
+                  <input type="hidden" name="key" value="{{ row.key }}">
+                  <input type="hidden" name="text" value="{{ row.text }}">
+                  <button class="button small primary" type="submit">{{ lang.pick("Review", "Wiederholen") }}</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">{{ lang.pick("Showing up to", "Angezeigt werden bis zu") }} {{ limit }} {{ lang.pick("rows. Use filters to narrow the list.", "Zeilen. Nutze Filter, um die Liste einzugrenzen.") }}</p>
+    {% endif %}
+  </div>
+  <aside id="term-panel" aria-live="polite"></aside>
+</div>
+{% endif %}
+{% endblock %}

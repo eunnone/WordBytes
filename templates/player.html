@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Player", "Abspieler") }} – WordBytes{% endblock %}
+
+{% block head_extra %}
+<script src="/static/player.js" defer></script>
+{% endblock %}
+
+{% block content %}
+{% include "partials/shortcut_config.html" %}
+<div id="player-config" hidden
+  data-msg-no-media="{{ lang.pick("Please choose a local video or audio file first.", "Bitte wähle zuerst eine lokale Video- oder Audiodatei.") }}"
+  data-msg-unsupported="{{ lang.pick("This file cannot be played in the browser. Try MP4, WebM, MP3, M4A, or OGG; MKV playback depends on browser codec support, but embedded MKV subtitles can still be loaded below.", "Diese Datei kann im Browser nicht abgespielt werden. Versuche MP4, WebM, MP3, M4A oder OGG; die MKV-Wiedergabe hängt von der Codec-Unterstützung des Browsers ab, eingebettete MKV-Untertitel können aber trotzdem unten geladen werden.") }}"
+  data-msg-subtitle-error="{{ lang.pick("The subtitles could not be loaded.", "Die Untertitel konnten nicht geladen werden.") }}"
+  data-msg-subtitle-reading="{{ lang.pick("Reading subtitles…", "Untertitel werden gelesen…") }}"
+  data-msg-subtitle-cues="{{ lang.pick("{count} subtitle cues loaded.", "{count} Untertitel geladen.") }}"
+  data-msg-translation-cues="{{ lang.pick("{count} translation cues loaded.", "{count} Übersetzungsuntertitel geladen.") }}"
+  data-msg-media-loaded="{{ lang.pick("Media ready: {name}", "Medien bereit: {name}") }}"
+  data-msg-jump-to="{{ lang.pick("Jump to {time}", "Springe zu {time}") }}"
+  data-msg-breakdown-total="{{ lang.pick("{count} distinct words in subtitles", "{count} verschiedene Wörter in den Untertiteln") }}"
+  data-msg-mkv-reading="{{ lang.pick("Reading MKV subtitle tracks…", "MKV-Untertitelspuren werden gelesen…") }}"
+  data-msg-mkv-reading-subtitles="{{ lang.pick("Reading embedded subtitles…", "Eingebettete Untertitel werden gelesen…") }}"
+  data-msg-mkv-loaded="{{ lang.pick("Embedded MKV subtitles loaded.", "Eingebettete MKV-Untertitel geladen.") }}"
+  data-msg-mkv-error="{{ lang.pick("The MKV subtitle tracks could not be read.", "Die MKV-Untertitelspuren konnten nicht gelesen werden.") }}"
+  data-msg-mkv-subtitles-error="{{ lang.pick("The selected MKV subtitles could not be loaded.", "Die gewählten MKV-Untertitel konnten nicht geladen werden.") }}"
+  data-msg-mkv-no-tracks="{{ lang.pick("No text subtitle tracks were found in this MKV. Image subtitles such as PGS or VobSub are not supported.", "In dieser MKV-Datei wurden keine Text-Untertitelspuren gefunden. Bild-Untertitel wie PGS oder VobSub werden nicht unterstützt.") }}"
+  data-msg-mkv-reason-image="{{ lang.pick("image subtitle, not supported", "Bild-Untertitel, nicht unterstützt") }}"
+  data-msg-mkv-reason-codec="{{ lang.pick("codec not supported", "Codec nicht unterstützt") }}"
+  data-msg-mkv-reason-compression="{{ lang.pick("compression not supported", "Komprimierung nicht unterstützt") }}"
+  data-label-mkv-none="{{ lang.pick("None", "Keine") }}"
+  data-label-mkv-default="{{ lang.pick("Default", "Standard") }}"
+  data-label-mkv-forced="{{ lang.pick("Forced", "Erzwungen") }}"
+  data-label-fullscreen="{{ lang.pick("Fullscreen", "Vollbild") }}"
+  data-label-exit-fullscreen="{{ lang.pick("Exit fullscreen", "Vollbild beenden") }}"
+  data-label-close="{{ lang.pick("Close", "Schließen") }}"
+></div>
+
+<div class="page-header player-header">
+  <div>
+    <h1>{{ lang.pick("Player", "Abspieler") }}</h1>
+    <p class="subtitle">{{ lang.pick("Watch with clickable subtitles. Nothing you open here gets saved.", "Mit anklickbaren Untertiteln schauen. Was du hier öffnest, wird nicht gespeichert.") }}</p>
+  </div>
+</div>
+
+<div class="panel-layout player-layout">
+  <div class="panel-main">
+    <section class="player-picker-card" aria-label="{{ lang.pick("Local media and subtitles", "Lokale Medien und Untertitel") }}">
+      <div class="player-picker-row">
+        <label class="field player-file-field" for="player-media-input">
+          <span>{{ lang.pick("Media file", "Mediendatei") }}</span>
+          <input id="player-media-input" type="file" accept="video/*,audio/*,.mkv,.mka,video/x-matroska,audio/x-matroska" data-player-media-input>
+        </label>
+        <label class="field player-file-field" for="player-subtitle-input">
+          <span>{{ lang.pick("Subtitles", "Untertitel") }}</span>
+          <input id="player-subtitle-input" type="file" accept=".srt,.vtt,text/vtt,application/x-subrip" data-player-subtitle-input>
+        </label>
+        <label class="field player-file-field" for="player-translation-input">
+          <span>{{ lang.pick("Translation subtitles (optional)", "Übersetzungsuntertitel (optional)") }}</span>
+          <input id="player-translation-input" type="file" accept=".srt,.vtt,text/vtt,application/x-subrip" data-player-translation-input>
+        </label>
+      </div>
+      <p class="hint">{{ lang.pick("MP4, WebM, MP3, M4A and OGG play in most browsers. MKV depends on the browser's codecs. Subtitles as SRT/VTT, or tracks straight from the MKV.", "MP4, WebM, MP3, M4A und OGG laufen in den meisten Browsern. Bei MKV hängt es von den Codecs des Browsers ab. Untertitel als SRT/VTT-Datei oder als Spur direkt aus der MKV-Datei.") }}</p>
+      <section class="player-mkv-panel" data-player-mkv-panel aria-label="{{ lang.pick("Embedded MKV subtitles", "Eingebettete MKV-Untertitel") }}" hidden>
+        <h2 class="player-mkv-title">{{ lang.pick("Embedded MKV subtitles", "Eingebettete MKV-Untertitel") }}</h2>
+        <p class="hint player-mkv-hint">{{ lang.pick("Pick the German track for Subtitle 1 and, if you like, a second track as translation. Loading replaces both. Image subtitles (PGS/VobSub) are not supported.", "Wähle die deutsche Spur für Untertitel 1 und, wenn du magst, eine zweite als Übersetzung. Das ersetzt beide. Bilduntertitel (PGS/VobSub) werden nicht unterstützt.") }}</p>
+        <div class="player-mkv-selects">
+          <label class="field player-mkv-field" for="player-mkv-primary">
+            <span>{{ lang.pick("Subtitle 1", "Untertitel 1") }}</span>
+            <select id="player-mkv-primary" data-player-mkv-primary disabled></select>
+          </label>
+          <label class="field player-mkv-field" for="player-mkv-translation">
+            <span>{{ lang.pick("Translation (optional)", "Übersetzung (optional)") }}</span>
+            <select id="player-mkv-translation" data-player-mkv-translation disabled></select>
+          </label>
+          <button type="button" class="button primary small player-mkv-apply" data-player-mkv-apply disabled>{{ lang.pick("Load selected tracks", "Ausgewählte Spuren laden") }}</button>
+        </div>
+        <p class="hint player-mkv-status" data-player-mkv-status role="status" aria-live="polite"></p>
+      </section>
+      <p id="player-status" class="hint player-status" role="status" aria-live="polite"></p>
+      <p id="player-error" class="alert player-error" role="alert" hidden></p>
+    </section>
+
+    <div class="player-toolbar" data-player-toolbar role="toolbar" aria-label="{{ lang.pick("Player display controls", "Anzeigeoptionen des Players") }}">
+      <button type="button" class="player-pill" data-player-toggle-primary aria-pressed="false" disabled><span class="player-pill-dot" aria-hidden="true"></span><span>{{ lang.pick("Subtitle 1", "Untertitel 1") }}</span></button>
+      <button type="button" class="player-pill" data-player-toggle-translation aria-pressed="false" disabled><span class="player-pill-dot" aria-hidden="true"></span><span>{{ lang.pick("Translation", "Übersetzung") }}</span></button>
+      <button type="button" class="player-pill" data-player-toggle-transcript aria-pressed="false"><span class="player-pill-dot" aria-hidden="true"></span><span>{{ lang.pick("Transcript", "Untertiteltext") }}</span></button>
+      <button type="button" class="player-pill player-pill-focus" data-player-toggle-focus aria-pressed="false" disabled><span class="player-pill-dot" aria-hidden="true"></span><span>{{ lang.pick("Focus", "Fokus") }}</span></button>
+    </div>
+
+    <section class="empty-state player-empty" data-player-empty>
+      <h2>{{ lang.pick("No file open yet", "Noch keine Datei geöffnet") }}</h2>
+      <p>{{ lang.pick("Pick a video or audio file above. Add subtitles if you have them. For MKV, pick the embedded tracks once the file has loaded.", "Wähle oben eine Video- oder Audiodatei. Füge Untertitel hinzu, wenn du welche hast. Bei MKV wählst du die eingebetteten Spuren, sobald die Datei geladen ist.") }}</p>
+    </section>
+
+    <section class="player-stage" data-player-stage hidden>
+      <div class="player-media-wrap">
+        <video class="player-video" data-player-media controls playsinline preload="metadata" controlslist="nofullscreen"></video>
+        <div class="player-audio-backdrop" aria-hidden="true">
+          <span class="player-audio-icon">{% include "partials/icons/player-play.html" %}</span>
+        </div>
+        <div class="player-subtitle-stack" data-player-subtitle-stack>
+          <div class="player-subtitles player-subtitles-primary" data-player-subtitles aria-live="off" hidden></div>
+          <div class="player-subtitles player-subtitles-translation" data-player-subtitles-translation aria-live="off" hidden></div>
+        </div>
+      </div>
+      <div class="player-stage-bar">
+        <div class="player-now-playing">
+          <span class="player-title" data-player-title></span>
+          <span class="player-subtitle-info" data-player-subtitle-info></span>
+        </div>
+        <button type="button" class="button small" data-player-fullscreen hidden>{{ lang.pick("Fullscreen", "Vollbild") }}</button>
+      </div>
+    </section>
+
+    <section class="player-breakdown" data-player-breakdown aria-label="{{ lang.pick("Subtitle vocabulary breakdown", "Vokabelübersicht der Untertitel") }}" hidden>
+      <div class="player-breakdown-head">
+        <h2>{{ lang.pick("Subtitle words", "Untertitelwörter") }}</h2>
+        <p class="hint player-breakdown-total" data-player-breakdown-total></p>
+      </div>
+      <div class="status-bar player-breakdown-bar" data-player-breakdown-bar aria-hidden="true">
+        <span class="bar-seg bar-unknown" data-player-breakdown-seg="unknown" hidden></span>
+        <span class="bar-seg bar-learning" data-player-breakdown-seg="learning" hidden></span>
+        <span class="bar-seg bar-known" data-player-breakdown-seg="known" hidden></span>
+        <span class="bar-seg bar-ignored" data-player-breakdown-seg="ignored" hidden></span>
+      </div>
+      <div class="player-breakdown-legend">
+        <span class="player-breakdown-item"><span class="player-breakdown-dot player-breakdown-dot-known" aria-hidden="true"></span>{{ lang.pick("Known", "Bekannt") }} <strong data-player-breakdown-known>0</strong></span>
+        <span class="player-breakdown-item"><span class="player-breakdown-dot player-breakdown-dot-learning" aria-hidden="true"></span>{{ lang.pick("Learning", "Lernend") }} <strong data-player-breakdown-learning>0</strong></span>
+        <span class="player-breakdown-item"><span class="player-breakdown-dot player-breakdown-dot-unknown" aria-hidden="true"></span>{{ lang.pick("Unknown", "Unbekannt") }} <strong data-player-breakdown-unknown>0</strong></span>
+        <span class="player-breakdown-item"><span class="player-breakdown-dot player-breakdown-dot-ignored" aria-hidden="true"></span>{{ lang.pick("Ignored", "Ignoriert") }} <strong data-player-breakdown-ignored>0</strong></span>
+      </div>
+    </section>
+  </div>
+
+  <aside class="player-transcript" data-player-transcript aria-label="{{ lang.pick("Subtitle transcript", "Untertiteltext") }}" hidden>
+    <div class="player-transcript-head">
+      <h2>{{ lang.pick("Subtitles", "Untertitel") }}</h2>
+    </div>
+    <p class="hint player-transcript-empty" data-player-transcript-empty>{{ lang.pick("Load subtitles to see the transcript.", "Lade Untertitel, um den Untertiteltext zu sehen.") }}</p>
+    <div class="player-transcript-list" data-player-transcript-list></div>
+  </aside>
+
+  <aside id="term-panel" aria-live="polite"></aside>
+</div>
+
+<button type="button" class="button small player-focus-exit" data-player-focus-exit hidden>{% include "partials/icons/x.html" %}<span>{{ lang.pick("Exit focus", "Fokus beenden") }}</span></button>
+{% endblock %}

@@ -1,0 +1,3 @@
+<input type="hidden" name="context" value="{{ panel.context }}">
+{% if panel.text_id > 0 %}<input type="hidden" name="text_id" value="{{ panel.text_id }}">{% endif %}
+{% if !panel.sentence.is_empty() %}<input type="hidden" name="sentence" value="{{ panel.sentence }}"><input type="hidden" name="sentence_index" value="{{ panel.sentence_index }}">{% endif %}

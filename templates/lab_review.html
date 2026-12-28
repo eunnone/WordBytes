@@ -1,0 +1,165 @@
+{% import "partials/macros.html" as ui %}
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Review", "Wiederholen") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Review", "Wiederholen") }}</h1>
+    <p class="subtitle">{{ lang.pick("Go through your Learning words again. No streaks, no daily goal.", "Gehe deine lernenden Wörter noch einmal durch. Keine Serie, kein Tagesziel.") }}</p>
+  </div>
+</div>
+
+{% include "partials/lab_nav.html" %}
+
+<section class="review-summary" aria-label="{{ lang.pick("Review summary", "Übersicht") }}">
+  <span><strong>{{ counts.due }}</strong> {{ lang.pick("due now", "jetzt fällig") }}</span>
+  <span><strong>{{ counts.learning }}</strong> {{ lang.pick("Learning cards", "lernende Karten") }}</span>
+  {% if counts.suspended > 0 %}<span><strong>{{ counts.suspended }}</strong> {{ lang.pick("suspended", "pausiert") }}</span>{% endif %}
+</section>
+
+<nav class="review-controls" aria-label="{{ lang.pick("Review options", "Wiederholungsoptionen") }}">
+  <div class="review-control-group">
+    <span class="review-control-label">{{ lang.pick("Queue", "Warteschlange") }}</span>
+    <a class="lab-tool-button{% if queue_value == "due" %} is-active{% endif %}" href="/lab/review?queue=due&mode={{ mode_value }}">{{ lang.pick("Due now", "Jetzt fällig") }}</a>
+    <a class="lab-tool-button{% if queue_value == "all" %} is-active{% endif %}" href="/lab/review?queue=all&mode={{ mode_value }}">{{ lang.pick("All Learning", "Alle lernenden") }}</a>
+  </div>
+  {% if queue_value != "all" %}
+  <div class="review-control-group">
+    <span class="review-control-label">{{ lang.pick("Card mode", "Kartenmodus") }}</span>
+    <a class="lab-tool-button{% if mode_value == "reveal" %} is-active{% endif %}" href="/lab/review?queue={{ queue_value }}&mode=reveal">{{ lang.pick("Reveal", "Aufdecken") }}</a>
+    <a class="lab-tool-button{% if mode_value == "choice" %} is-active{% endif %}" href="/lab/review?queue={{ queue_value }}&mode=choice">{{ lang.pick("Multiple choice", "Multiple Choice") }}</a>
+  </div>
+  {% endif %}
+</nav>
+
+{% match notice %}
+{% when Some with (message) %}
+<div class="notice" role="status">{{ message }}</div>
+{% when None %}{% endmatch %}
+
+{% if queue_value == "all" %}
+<section class="review-learning-list" data-review-learning-list>
+  <div class="review-list-header">
+    <div>
+      <h2>{{ lang.pick("All Learning words", "Alle lernenden Wörter") }}</h2>
+      <p class="hint">{{ lang.pick("Every word currently in your SRS deck. Delete from SRS removes its card without changing its vocabulary status.", "Alle Wörter in deinem SRS-Stapel. „Aus SRS löschen“ entfernt die Karte, ohne den Vokabelstatus zu ändern.") }}</p>
+    </div>
+  </div>
+  {% if learning_cards.is_empty() %}
+  <div class="empty-state">
+    <h2>{{ lang.pick("No Learning words yet", "Noch keine lernenden Wörter") }}</h2>
+    <p>{{ lang.pick("Mark words as Learning in Vocabulary or add them from the Study List.", "Markiere Wörter in Vokabeln als lernend oder füge sie über die Lernliste hinzu.") }}</p>
+    <p><a class="button" href="/study-list">{{ lang.pick("Open Study List", "Lernliste öffnen") }}</a></p>
+  </div>
+  {% else %}
+  <div class="table-scroll">
+    <table class="table analyze-table lab-review-table">
+      <thead>
+        <tr>
+          <th>{{ lang.pick("Word", "Wort") }}</th>
+          <th>{{ lang.pick("Meaning", "Bedeutung") }}</th>
+          <th title="{{ lang.pick("FSRS difficulty (1 easy – 10 hard)", "FSRS-Schwierigkeit (1 leicht – 10 schwer)") }}">{{ lang.pick("Difficulty", "Schwierigkeit") }}</th>
+          <th class="analyze-actions">{{ lang.pick("Actions", "Aktionen") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for card in learning_cards %}
+        <tr data-card-id="{{ card.id }}">
+          <td class="analyze-word-cell">
+            {% if !card.article_class.is_empty() %}{% call ui::article_badge("", card.article_label, card.article_class) %} {% endif %}
+            <strong>{{ card.text }}</strong>
+            {% if card.suspended %}{% call ui::status_badge("status-ignored review-suspended-badge", lang.pick("Suspended", "Pausiert"), "") %}{% endif %}
+          </td>
+          <td class="analyze-meaning">{% if card.meaning != "" %}{{ card.meaning }}{% else %}<span class="meaning-missing" aria-hidden="true">–</span>{% endif %}</td>
+          <td class="analyze-count" title="{{ lang.pick("FSRS difficulty (1 easy – 10 hard)", "FSRS-Schwierigkeit (1 leicht – 10 schwer)") }}">{% if card.difficulty_display() != "" %}{{ card.difficulty_display() }}{% else %}<span class="hint">{{ lang.pick("New", "Neu") }}</span>{% endif %}</td>
+          <td class="analyze-actions">
+            <form method="post" action="/lab/review/delete" class="review-delete-form">
+              <input type="hidden" name="card_id" value="{{ card.id }}">
+              <button class="button small review-delete-button" type="submit">{{ lang.pick("Delete from SRS", "Aus SRS löschen") }}</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+{% else %}
+{% match card %}
+{% when Some with (card) %}
+<section class="review-card" data-review-card data-mode="{{ mode_value }}" aria-live="polite">
+  {% if mode_value == "reveal" %}
+  <p class="review-prompt-label">{{ lang.pick("What does this word mean?", "Was bedeutet dieses Wort?") }}</p>
+  <h2 class="review-word">{% if !card.article_class.is_empty() %}{% call ui::article_badge("", card.article_label, card.article_class) %} {% endif %}{{ card.text }}</h2>
+  {% else %}
+  <p class="review-prompt-label">{{ lang.pick("Choose the correct meaning", "Wähle die richtige Bedeutung") }}</p>
+  <h2 class="review-word">{% if !card.article_class.is_empty() %}{% call ui::article_badge("", card.article_label, card.article_class) %} {% endif %}{{ card.text }}</h2>
+  {% if choices.is_empty() %}
+  <p class="hint">{{ lang.pick("No meaning is saved yet. Use Reveal or add a meaning in Vocabulary first.", "Es ist noch keine Bedeutung gespeichert. Nutze Aufdecken oder trage zuerst eine Bedeutung in Vokabeln ein.") }}</p>
+  {% else %}
+  <div class="review-choices" data-review-choices>
+    {% for choice in choices %}
+    <button type="button" class="review-choice" data-review-choice data-correct="{% if choice.correct %}true{% else %}false{% endif %}">{{ choice.text }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endif %}
+
+  <div class="review-sentences-toolbar">
+    <a class="button small" href="/lab/review?queue={{ queue_value }}&mode={{ mode_value }}&show_sentences=1" hx-get="/lab/review/sentences?term_id={{ card.term_id }}" hx-target="#review-sentences" hx-swap="innerHTML" data-review-sentences-button>{{ lang.pick("Show sentences", "Sätze anzeigen") }}</a>
+  </div>
+  <div id="review-sentences" class="review-sentences" aria-live="polite">
+    {% if show_sentences %}{% include "partials/review_sentences.html" %}{% endif %}
+  </div>
+
+  <details class="review-reveal" data-review-reveal>
+    <summary class="button primary">{{ lang.pick("Show answer", "Antwort zeigen") }}</summary>
+    <div class="review-answer-panel">
+      <p class="review-answer">
+        {% if !card.article_class.is_empty() %}{% call ui::article_badge("", card.article_label, card.article_class) %} {% endif %}
+        <strong>{{ card.text }}</strong>
+        {% if card.meaning != "" %}— {{ card.meaning }}{% else %}<span class="hint">{{ lang.pick("No meaning saved yet.", "Noch keine Bedeutung gespeichert.") }}</span>{% endif %}
+      </p>
+      {% if !card.plural.is_empty() %}<p class="hint">{{ lang.pick("Plural", "Plural") }}: {{ card.plural }}</p>{% endif %}
+      <form method="post" action="/lab/review/grade" class="review-grade-form" data-review-grade>
+        <input type="hidden" name="card_id" value="{{ card.id }}">
+        <input type="hidden" name="queue" value="{{ queue_value }}">
+        <input type="hidden" name="mode" value="{{ mode_value }}">
+        <div class="review-grades">
+          <button class="button review-grade review-grade-again" type="submit" name="rating" value="1"><span>{{ lang.pick("Again", "Nochmal") }}</span><small>{{ again_days }}d</small></button>
+          <button class="button review-grade review-grade-hard" type="submit" name="rating" value="2"><span>{{ lang.pick("Hard", "Schwer") }}</span><small>{{ hard_days }}d</small></button>
+          <button class="button review-grade review-grade-good" type="submit" name="rating" value="3"><span>{{ lang.pick("Good", "Gut") }}</span><small>{{ good_days }}d</small></button>
+          <button class="button review-grade review-grade-easy" type="submit" name="rating" value="4"><span>{{ lang.pick("Easy", "Leicht") }}</span><small>{{ easy_days }}d</small></button>
+        </div>
+      </form>
+      <form method="post" action="/lab/review/suspend" class="review-suspend-form">
+        <input type="hidden" name="card_id" value="{{ card.id }}">
+        <input type="hidden" name="queue" value="{{ queue_value }}">
+        <input type="hidden" name="mode" value="{{ mode_value }}">
+        <input type="hidden" name="suspended" value="1">
+        <button class="button small" type="submit">{{ lang.pick("Suspend card", "Karte pausieren") }}</button>
+      </form>
+    </div>
+  </details>
+  <p class="hint review-keys">{{ lang.pick("Space: show answer · 1–4: grade", "Leertaste: Antwort zeigen · 1–4: bewerten") }}</p>
+</section>
+{% when None %}
+<section class="empty-state">
+  {% if queue_value == "due" %}
+  <h2>{{ lang.pick("Nothing due right now", "Gerade nichts fällig") }}</h2>
+  <p>{{ lang.pick("Come back later, or practice your Learning cards without changing their schedule.", "Schau später wieder rein oder übe deine lernenden Karten, ohne ihren Zeitplan zu ändern.") }}</p>
+  {% if counts.learning > 0 %}
+  <p><a class="button" href="/lab/review?queue=all&mode={{ mode_value }}">{{ lang.pick("Practice all Learning", "Alle lernenden üben") }}</a></p>
+  {% endif %}
+  {% else %}
+  <h2>{{ lang.pick("No Learning words yet", "Noch keine lernenden Wörter") }}</h2>
+  <p>{{ lang.pick("Mark words as Learning in Vocabulary or add them from the Study List, then come back here.", "Markiere Wörter in Vokabeln als lernend oder füge sie über die Lernliste hinzu und komm dann hierher zurück.") }}</p>
+  {% endif %}
+  <p><a class="button" href="/lab/study-list">{{ lang.pick("Open Study List", "Lernliste öffnen") }}</a></p>
+</section>
+{% endmatch %}
+{% endif %}
+{% endblock %}

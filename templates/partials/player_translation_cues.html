@@ -1,0 +1,7 @@
+{% for cue in cues %}
+<div class="player-cue player-cue-translation" data-start-ms="{{ cue.start_ms }}" data-end-ms="{{ cue.end_ms }}" hidden>
+  {% for line in cue.lines %}
+  <p class="player-cue-line">{{ line }}</p>
+  {% endfor %}
+</div>
+{% endfor %}

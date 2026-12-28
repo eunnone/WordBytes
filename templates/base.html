@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="{{ lang.code() }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WordBytes{% endblock %}</title>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function read(key) {
+        try { return localStorage.getItem(key); } catch (error) { return null; }
+      }
+      function pick(key, allowed) {
+        var value = read(key);
+        return allowed.indexOf(value) >= 0 ? value : null;
+      }
+      var theme = read("wordbytes.theme");
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      if (theme === "dark") {
+        root.setAttribute("data-theme", "dark");
+      }
+      var legacyFont = read("wordbytes.reader.font");
+      var fontPercent = parseInt(read("wordbytes.reader.fontPercent") || "", 10);
+      if (!isFinite(fontPercent)) {
+        fontPercent = { small: 90, medium: 100, large: 115, xlarge: 135 }[legacyFont] || 100;
+      }
+      fontPercent = Math.min(250, Math.max(70, fontPercent));
+      root.style.setProperty("--reader-font-scale", String(fontPercent / 100));
+      root.setAttribute("data-reader-font-percent", String(fontPercent));
+      var leading = pick("wordbytes.reader.leading", ["compact", "normal", "relaxed"]);
+      if (leading) { root.setAttribute("data-reader-leading", leading); }
+      var width = pick("wordbytes.reader.width", ["narrow", "normal", "wide", "xwide"]);
+      if (width) { root.setAttribute("data-reader-width", width); }
+      var fontFamily = pick("wordbytes.reader.fontFamily", ["system", "literata", "lora", "merriweather", "atkinson"]);
+      if (fontFamily && fontFamily !== "system") { root.setAttribute("data-reader-font", fontFamily); }
+      var focus = pick("wordbytes.reader.focus", ["on", "off"]);
+      if (focus === "on") { root.setAttribute("data-reader-focus", "on"); }
+      var chaptersSidebar = pick("wordbytes.reader.chaptersSidebar", ["on", "off"]);
+      if (chaptersSidebar === "on") { root.setAttribute("data-chapters-sidebar", "on"); }
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/app.css">
+  {% block head_extra %}{% endblock %}
+  <script src="/static/htmx.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  {% include "partials/app_config.html" %}
+  <header class="site-header">
+    <a class="brand" href="/">WordBytes</a>
+    <nav class="site-nav" aria-label="{{ lang.pick("Main navigation", "Hauptnavigation") }}">
+      <a href="/" data-nav="library">{% include "partials/icons/library.html" %}{{ lang.pick("Library", "Bibliothek") }}</a>
+      <a href="/vocabulary" data-nav="vocabulary">{% include "partials/icons/vocabulary.html" %}{{ lang.pick("Vocabulary", "Vokabeln") }}</a>
+      <a href="/study-list" data-nav="study-list">{% include "partials/icons/list.html" %}{{ lang.pick("Study List", "Lernliste") }}</a>
+      <a href="/player" data-nav="player">{% include "partials/icons/player-play.html" %}{{ lang.pick("Player", "Abspieler") }}</a>
+      <a href="/stats" data-nav="stats">{% include "partials/icons/chart-bar.html" %}{{ lang.pick("Statistics", "Statistik") }}</a>
+      <a href="/lab" data-nav="lab">{% include "partials/icons/flask.html" %}{{ lang.pick("Lab", "Labor") }}</a>
+      <a href="/settings" data-nav="settings">{% include "partials/icons/settings.html" %}{{ lang.pick("Settings", "Einstellungen") }}</a>
+    </nav>
+    <button type="button" class="help-toggle" data-help-toggle aria-haspopup="dialog" aria-expanded="false">{% include "partials/icons/help-circle.html" %}{{ lang.pick("Help", "Hilfe") }}</button>
+    <aside id="help-panel" class="help-panel" hidden aria-label="{{ lang.pick("Help", "Hilfe") }}"></aside>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

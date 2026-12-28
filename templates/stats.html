@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Statistics", "Statistik") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Statistics", "Statistik") }}</h1>
+  </div>
+</div>
+
+<section class="stats-summary" aria-label="{{ lang.pick("Overview", "Überblick") }}">
+  <div class="stat">
+    <h2>{{ lang.pick("Words read", "Gelesene Wörter") }}</h2>
+    <p class="stat-value">{{ words_read_label }}</p>
+    <span class="metric-note">{{ pages_progress_label }} {{ lang.pick("pages", "Seiten") }}</span>
+    {% if !daily_words_note.is_empty() %}
+    <span class="metric-note">{{ daily_words_note }}</span>
+    {% endif %}
+    {% if stats.words_read == 0 && stats.reading_seconds > 0 %}
+    <span class="metric-note metric-hint">{{ lang.pick("Mark “Page read” in the reader to count pages.", "Markiere im Leser „Seite gelesen“, um Seiten zu zählen.") }}</span>
+    {% endif %}
+  </div>
+  <div class="stat">
+    <h2>{{ lang.pick("Reading time", "Lesezeit") }}</h2>
+    <p class="stat-value">{{ reading_time }}</p>
+    <span class="metric-note">{{ lang.pick("tracked while reading", "beim Lesen erfasst") }}</span>
+    {% if !reading_speed_note.is_empty() %}
+    <span class="metric-note">{{ reading_speed_note }}</span>
+    {% endif %}
+  </div>
+  <div class="stat">
+    <h2>{{ lang.pick("Current streak", "Aktuelle Serie") }}</h2>
+    <p class="stat-value">{{ stats.current_streak }} <span class="unit">{% if stats.current_streak == 1 %}{{ lang.pick("day", "Tag") }}{% else %}{{ lang.pick("days", "Tage") }}{% endif %}</span></p>
+    <span class="metric-note">{{ lang.pick("Longest", "Längste") }}: {{ stats.longest_streak }} {% if stats.longest_streak == 1 %}{{ lang.pick("day", "Tag") }}{% else %}{{ lang.pick("days", "Tage") }}{% endif %}</span>
+    {% if !active_days_note.is_empty() %}
+    <span class="metric-note">{{ active_days_note }}</span>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section stats-section stats-growth" aria-label="{{ lang.pick("Vocabulary growth", "Wortschatzentwicklung") }}">
+  <div class="stats-section-head">
+    <div>
+      <h2>{{ lang.pick("Vocabulary growth", "Wortschatzentwicklung") }}</h2>
+      <p class="section-hint">{{ lang.pick("Known and learning base words by last update", "Bekannte und lernende Grundformen nach letzter Änderung") }} · {{ stats.growth.window_days }} {{ lang.pick("days", "Tage") }}.</p>
+    </div>
+    <div class="growth-controls">
+      <div class="growth-totals">
+        <span><i class="legend-dot known"></i>{{ stats.growth.known_total_label }} {{ lang.pick("known", "bekannt") }}</span>
+        <span><i class="legend-dot learning"></i>{{ stats.growth.learning_total_label }} {{ lang.pick("learning", "lernend") }}</span>
+        {% if !growth_velocity_label.is_empty() %}
+        <span class="growth-velocity">{{ growth_velocity_label }}</span>
+        {% endif %}
+      </div>
+      <div class="stats-toggle-row">
+        <div class="stats-toggle-group" role="group" aria-label="{{ lang.pick("Growth timeframe", "Zeitraum der Entwicklung") }}">
+          {% for option in growth_ranges %}
+          <a class="stats-toggle{% if option.active %} is-active{% endif %}" href="{{ option.href }}"{% if option.active %} aria-current="true"{% endif %}>{{ option.label }}</a>
+          {% endfor %}
+        </div>
+        <div class="stats-toggle-group" role="group" aria-label="{{ lang.pick("Growth series", "Reihen der Entwicklung") }}">
+          {% for option in growth_series_options %}
+          <a class="stats-toggle{% if option.active %} is-active{% endif %}" href="{{ option.href }}"{% if option.active %} aria-current="true"{% endif %}>{% if !option.dot_class.is_empty() %}<i class="legend-dot {{ option.dot_class }}"></i>{% endif %}{{ option.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% if stats.growth.has_data %}
+  <div class="growth-chart-wrap">
+    <div class="growth-y-axis chart-y-axis" aria-hidden="true">
+      <span>{{ stats.growth.max_label }}</span>
+      <span>{{ stats.growth.mid_label }}</span>
+      <span>0</span>
+    </div>
+    <div class="growth-chart">
+      <div class="chart-plot">
+        <svg viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="{{ lang.pick("Vocabulary growth chart", "Diagramm der Wortschatzentwicklung") }}">
+          <line class="chart-grid" x1="0" y1="8" x2="600" y2="8"></line>
+          <line class="chart-grid" x1="0" y1="78" x2="600" y2="78"></line>
+          <line class="chart-grid" x1="0" y1="148" x2="600" y2="148"></line>
+          {% if stats.growth.show_learning %}
+          <polygon class="growth-learning" points="{{ stats.growth.learning_area }}"></polygon>
+          {% endif %}
+          {% if stats.growth.show_known %}
+          <polygon class="growth-known" points="{{ stats.growth.known_area }}"></polygon>
+          {% endif %}
+          {% if stats.growth.show_learning %}
+          <path class="growth-learning-line" d="{{ stats.growth.learning_line }}"></path>
+          {% endif %}
+          {% if stats.growth.show_known %}
+          <path class="growth-known-line" d="{{ stats.growth.known_line }}"></path>
+          {% endif %}
+        </svg>
+        <div class="chart-hits">
+          {% for point in stats.growth.points %}
+          <span class="chart-hit" style="left: {{ point.left_percent }}%; width: {{ point.width_percent }}%" data-chart-tooltip="{{ point.day }} · {{ lang.pick("Known", "Bekannt") }} {{ point.known_label }} (+{{ point.known_delta_label }}) · {{ lang.pick("Learning", "Lernend") }} {{ point.learning_label }} (+{{ point.learning_delta_label }})"></span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="chart-x-axis" aria-hidden="true">
+        {% for tick in stats.growth.x_ticks %}
+        <span class="chart-x-tick" style="left: {{ tick.percent }}%">{{ tick.label }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="empty-hint">{{ lang.pick("No vocabulary changes recorded yet. Known and learning words will appear here as you work through texts.", "Noch keine Wortschatzänderungen erfasst. Bekannte und lernende Wörter erscheinen hier, sobald du Texte bearbeitest.") }}</p>
+  {% endif %}
+</section>
+
+<div class="stats-columns">
+  <section class="section stats-section stats-column-section" aria-label="{{ lang.pick("Vocabulary by status", "Wörter nach Status") }}">
+    <div class="stats-section-head">
+      <div>
+        <h2>{{ lang.pick("Vocabulary by status", "Wörter nach Status") }}</h2>
+        <p class="section-hint">{{ lang.pick("Base words and forms by status.", "Grundformen und Formen nach Status.") }}</p>
+      </div>
+    </div>
+    <div class="status-bar stats-status-bar" role="img" aria-label="{{ vocabulary_bar_label }}" title="{{ vocabulary_bar_label }}">
+      {% for segment in vocabulary_status_bar %}{% if segment.count > 0 %}<span class="bar-seg {{ segment.class }}" style="flex-grow: {{ segment.count }}" title="{{ segment.label }}: {{ segment.count_label }} ({{ segment.percent_label }})"></span>{% endif %}{% endfor %}
+    </div>
+    <div class="table-scroll">
+      <table class="table vocabulary-summary-table">
+        <thead>
+          <tr>
+            <th>{{ lang.pick("Status", "Status") }}</th>
+            <th class="numeric">{{ lang.pick("Base words", "Grundformen") }}</th>
+            <th class="numeric">{{ lang.pick("Forms", "Formen") }}</th>
+            <th class="numeric">{{ lang.pick("Total", "Gesamt") }}</th>
+            <th class="numeric">{{ lang.pick("Share", "Anteil") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in vocabulary_rows %}
+          <tr>
+            <td><span class="vocab-status-dot {{ row.class }}"></span>{{ row.label }}</td>
+            <td class="numeric">{{ row.base }}</td>
+            <td class="numeric">{{ row.forms }}</td>
+            <td class="numeric">{{ row.total }}</td>
+            <td class="numeric">{{ row.share }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section stats-section stats-column-section" aria-label="{{ lang.pick("Vocabulary coverage", "Wortschatzabdeckung") }}">
+    <div class="stats-section-head">
+      <div>
+        <h2>{{ lang.pick("Vocabulary coverage", "Wortschatzabdeckung") }}</h2>
+        <p class="section-hint">{{ lang.pick("Known base words in top frequency bands.", "Bekannte Grundwörter in den häufigsten Frequenzbändern.") }}</p>
+      </div>
+    </div>
+    <div class="coverage-list">
+      {% for band in stats.coverage %}
+      <div class="coverage-row">
+        <span class="coverage-label">{{ lang.pick("Top", "Top") }} {{ band.label }}</span>
+        <div class="coverage-track" aria-hidden="true"><span style="width: {{ band.bar_percent }}%"></span></div>
+        <span class="coverage-count">{{ band.known_label }} / {{ band.total_label }}</span>
+        <strong class="coverage-percent">{{ band.percent_label }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<section class="section stats-section stats-activity" aria-label="{{ lang.pick("Reading activity", "Leseaktivität") }}">
+  <div class="stats-section-head">
+    <div>
+      <h2>{{ lang.pick("Reading activity", "Leseaktivität") }}</h2>
+      <p class="section-hint">{% if stats.heatmap.window_days == 90 %}{{ lang.pick("Daily reading over the last 90 days.", "Tägliches Lesen der letzten 90 Tage.") }}{% else %}{{ lang.pick("Daily reading over the last year.", "Tägliches Lesen im letzten Jahr.") }}{% endif %}</p>
+    </div>
+  </div>
+
+  <div class="activity-summary">
+    <div>
+      <span>{{ lang.pick("Last 7 days", "Letzte 7 Tage") }}</span>
+      <strong>{{ words_last_7_label }}</strong> {{ lang.pick("words", "Wörter") }}
+      <span class="activity-time">· {{ stats.minutes_last_7_days }} min</span>
+    </div>
+    <div>
+      <span>{{ lang.pick("Last 30 days", "Letzte 30 Tage") }}</span>
+      <strong>{{ words_last_30_label }}</strong> {{ lang.pick("words", "Wörter") }}
+      <span class="activity-time">· {{ stats.minutes_last_30_days }} min</span>
+    </div>
+  </div>
+
+  <div class="heatmap-scroll">
+    <div class="heatmap-calendar{% if stats.heatmap.window_days == 90 %} heatmap-calendar-compact{% endif %}" style="--heatmap-weeks: {{ stats.heatmap.week_count }}">
+      <div class="heatmap-months" aria-hidden="true">
+        {% for month in stats.heatmap.months %}
+        <span class="heatmap-month" style="grid-column: {{ month.column_start }} / span {{ month.column_span }}">{{ month.label }}</span>
+        {% endfor %}
+      </div>
+      <div class="heatmap-weekdays" aria-hidden="true">
+        <span>{{ lang.pick("Mon", "Mo") }}</span><span></span><span>{{ lang.pick("Wed", "Mi") }}</span><span></span><span>{{ lang.pick("Fri", "Fr") }}</span><span></span><span></span>
+      </div>
+      <div class="heatmap" role="group" aria-label="{{ lang.pick("Daily activity heatmap", "Heatmap der täglichen Aktivität") }}">
+        {% for week in stats.heatmap.weeks %}
+        <div class="heatmap-week">
+          {% for day in week.days %}
+            {% if day.in_range %}
+            <span class="heatmap-day level-{{ day.level }}" role="img" aria-label="{{ day.day }} · {{ day.words }} {{ lang.pick("words", "Wörter") }} · {{ day.minutes }} min" data-chart-tooltip="{{ day.day }} · {{ day.words }} {{ lang.pick("words", "Wörter") }} · {{ day.minutes }} min"></span>
+            {% else %}
+            <span class="heatmap-day heatmap-blank" aria-hidden="true"></span>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="heatmap-foot">
+    <span>{{ stats.heatmap.start_label }}</span>
+    <span class="heatmap-legend" aria-hidden="true">{{ lang.pick("Less", "Weniger") }} <i class="heatmap-day level-0"></i><i class="heatmap-day level-1"></i><i class="heatmap-day level-2"></i><i class="heatmap-day level-3"></i><i class="heatmap-day level-4"></i> {{ lang.pick("More", "Mehr") }}</span>
+    <span>{{ stats.heatmap.end_label }}</span>
+  </div>
+
+  {% if stats.activity_chart_has_data %}
+  <h3 class="stats-subheading">{{ lang.pick("Words read per day", "Gelesene Wörter pro Tag") }}</h3>
+  <div class="bar-chart-wrap">
+    <div class="activity-y-axis chart-y-axis" aria-hidden="true">
+      <span>{{ stats.activity_max_label }}</span>
+      <span>{{ stats.activity_mid_label }}</span>
+      <span>0</span>
+    </div>
+    <div class="bar-chart-main">
+      <div class="activity-chart" role="img" aria-label="{{ lang.pick("Words read per day over the recent activity window", "Gelesene Wörter pro Tag im letzten Aktivitätszeitraum") }}">
+        {% for day in stats.daily %}
+        <div class="activity-day" data-chart-tooltip="{{ day.day }} · {{ day.words }} {{ lang.pick("words", "Wörter") }} · {{ day.minutes }} min" aria-label="{{ day.day }} · {{ day.words }} {{ lang.pick("words", "Wörter") }} · {{ day.minutes }} min">
+          <span class="activity-bar words" style="height: {{ day.words_percent }}%"></span>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="chart-x-axis" aria-hidden="true">
+        {% for tick in stats.activity_x_ticks %}
+        <span class="chart-x-tick" style="left: {{ tick.percent }}%">{{ tick.label }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="empty-hint">{{ lang.pick("No pages marked as read in the last 30 days yet.", "Noch keine Seiten in den letzten 30 Tagen als gelesen markiert.") }}</p>
+  {% endif %}
+</section>
+{% endblock %}

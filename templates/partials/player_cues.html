@@ -1,0 +1,7 @@
+{% for cue in cues %}
+<div class="player-cue player-cue-primary" data-start-ms="{{ cue.start_ms }}" data-end-ms="{{ cue.end_ms }}" hidden>
+  {% for line in cue.lines %}
+  <p class="player-cue-line">{% for span in line %}{% include "partials/word_span.html" %}{% endfor %}</p>
+  {% endfor %}
+</div>
+{% endfor %}

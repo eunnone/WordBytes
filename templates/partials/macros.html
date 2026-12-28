@@ -1,0 +1,27 @@
+{% macro article_badge(extra_class, article_label, article_class) %}{% if article_class != "" %}<span class="article-badge{% if extra_class != "" %} {{ extra_class }}{% endif %} {{ article_class }}">{{ article_label }}</span>{% endif %}{% endmacro %}
+{% macro status_badge(status_class, status_label, data_status) %}<span class="status-badge {{ status_class }}"{% if data_status != "" %} data-status="{{ data_status }}"{% endif %}>{{ status_label }}</span>{% endmacro %}
+{% macro rank_badge(rank_opt, rank_class, is_base, show_data, lang) %}{% match rank_opt %}{% when Some with (rank) %}<span class="term-rank {{ rank_class }}"{% if show_data %} data-frequency-rank="{{ rank }}" data-base-rank="{% if is_base %}true{% else %}false{% endif %}"{% endif %} title="{% if is_base %}{{ lang.pick("Base word frequency rank", "Häufigkeitsrang des Basisworts") }}{% else %}{{ lang.pick("Frequency rank", "Häufigkeitsrang") }}{% endif %}">#{{ rank }}</span>{% when None %}{% endmatch %}{% endmacro %}
+{% macro dict_link(lookup_url, word_text, prominent, extra_class, label, lang) %}<a class="dict-lookup {% if prominent %}dict-lookup-prominent{% else %}dict-lookup-compact{% endif %}{% if extra_class != "" %} {{ extra_class }}{% endif %}" href="{{ lookup_url }}" target="_blank" rel="noopener noreferrer" data-dict-lookup title="{{ lang.pick("Look up in dictionary", "Im Wörterbuch nachschlagen") }}" aria-label="{{ lang.pick("Look up", "Nachschlagen") }} {{ word_text }}">{% include "partials/icons/external-link.html" %}{% if label != "" %}<span>{{ label }}</span>{% endif %}</a>{% endmacro %}
+{% macro sentence_translate_link(translation_url, lang) %}<a class="dict-lookup dict-lookup-compact sentence-translate-link" href="{{ translation_url }}" target="_blank" rel="noopener noreferrer" data-sentence-translate title="{{ lang.pick("Translate sentence", "Satz übersetzen") }}" aria-label="{{ lang.pick("Translate sentence", "Satz übersetzen") }}">{% include "partials/icons/language.html" %}</a>{% endmacro %}
+{% macro meaning_cell(meaning, meaning_missing, meaning_inherited, has_example, show_example, lookup_url, word_text, lang) %}<div class="meaning-cell">
+  <span class="meaning-text">{% if meaning_missing %}<span class="meaning-missing" aria-hidden="true">–</span>{% else %}{{ meaning }}{% if meaning_inherited %} <span class="meaning-source">({{ lang.pick("base", "Basis") }})</span>{% endif %}{% endif %}{% if show_example && has_example %} <span class="example-mark" title="{{ lang.pick("Has example", "Hat Beispiel") }}">✓</span>{% endif %}</span>
+  <a class="dict-lookup {% if meaning_missing %}dict-lookup-prominent{% else %}dict-lookup-compact{% endif %}" href="{{ lookup_url }}" target="_blank" rel="noopener noreferrer" data-dict-lookup title="{{ lang.pick("Look up in dictionary", "Im Wörterbuch nachschlagen") }}" aria-label="{{ lang.pick("Look up", "Nachschlagen") }} {{ word_text }}">{% include "partials/icons/external-link.html" %}{% if meaning_missing %}<span>{{ lang.pick("Look up", "Nachschlagen") }}</span>{% endif %}</a>
+</div>{% endmacro %}
+{% macro separable_hint(hint, quick_lookup, lang) %}{% match hint %}{% when Some with (hint) %}<div class="separable-hint">
+    <p class="separable-hint-text">
+      {{ lang.pick("Separable verb:", "Trennbares Verb:") }}
+      <strong>{{ hint.verb }}</strong> + <strong>{{ hint.prefix }}</strong> →
+      <a class="link-button" href="{{ hint.open_url }}" hx-get="{{ hint.open_url }}" hx-target="#term-panel" hx-swap="innerHTML"{% if quick_lookup %} data-quick-lookup-open{% endif %}>{{ hint.combined }}</a>{% if !hint.meaning.is_empty() %}<span class="separable-hint-meaning"> — {{ hint.meaning }}</span>{% endif %}
+    </p>
+  </div>{% when None %}{% endmatch %}{% endmacro %}
+{% macro compound_hint(parts_opt, lang) %}{% match parts_opt %}{% when Some with (parts) %}<div class="compound-hint">
+    <p class="compound-hint-label">{{ lang.pick("Compound noun:", "Zusammengesetztes Nomen:") }}</p>
+    <div class="compound-parts">
+      {% for part in parts %}
+      <span class="compound-part">
+        <span class="compound-part-dot {{ part.status_class }}" title="{{ part.status_label }}"></span>
+        <strong>{{ part.text }}</strong>{% if !part.meaning.is_empty() %} <span class="compound-part-meaning">{{ part.meaning }}</span>{% endif %}
+      </span>
+      {% endfor %}
+    </div>
+  </div>{% when None %}{% endmatch %}{% endmacro %}

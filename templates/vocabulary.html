@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Vocabulary", "Vokabeln") }} – WordBytes{% endblock %}
+
+{% block content %}
+{% include "partials/shortcut_config.html" %}
+<div class="page-header vocabulary-header">
+  <div>
+    <h1>{{ lang.pick("Vocabulary", "Vokabeln") }}</h1>
+  </div>
+  <div class="page-actions">
+    <a class="button primary" href="/vocabulary/new">{% include "partials/icons/plus.html" %}{{ lang.pick("Add", "Hinzufügen") }}</a>
+    <a class="button" href="/import">{% include "partials/icons/upload.html" %}{{ lang.pick("Import CSV", "CSV importieren") }}</a>
+    <a id="export-link" class="button" href="{{ export_url }}">{% include "partials/icons/download.html" %}{{ lang.pick("Export CSV", "CSV exportieren") }}</a>
+  </div>
+</div>
+
+{% match cleaned_message %}
+{% when Some with (message) %}
+<div class="notice" role="status">{{ message }}</div>
+{% when None %}{% endmatch %}
+
+<nav id="vocab-tabs" class="vocab-tabs" aria-label="{{ lang.pick("Vocabulary sections", "Vokabelbereiche") }}">
+  <a class="vocab-tab{% if kind_value == "all" %} active{% endif %}" href="{{ all_url }}">{{ lang.pick("All", "Alle") }}</a>
+  <a class="vocab-tab{% if kind_value == "base" %} active{% endif %}" href="{{ base_url }}">{{ lang.pick("Base words", "Grundformen") }}</a>
+  <a class="vocab-tab{% if kind_value == "form" %} active{% endif %}" href="{{ form_url }}">{{ lang.pick("Forms", "Formen") }}</a>
+  <a class="vocab-tab" href="/vocabulary/frequency">{{ lang.pick("Frequency", "Häufigkeit") }}</a>
+</nav>
+
+<form class="vocabulary-filters" method="get" action="/vocabulary" data-vocabulary-filters hx-get="/vocabulary" hx-target="#vocabulary-results" hx-swap="innerHTML" hx-push-url="true" hx-sync="this:replace" hx-trigger="submit, change from:select, vocabulary-search">
+  <input type="hidden" name="kind" value="{{ kind_value }}">
+  {% if !base_value.is_empty() %}<input type="hidden" name="base" value="{{ base_value }}">{% endif %}
+  <label class="inline-field">{{ lang.pick("Search", "Suchen") }}
+    <input type="search" name="q" value="{{ q }}" placeholder='{{ lang.pick("Word, meaning, or example sentence", "Wort, Bedeutung oder Beispielsatz") }}'>
+  </label>
+  <label class="inline-field">{{ lang.pick("Status", "Status") }}
+    <select name="status">
+      {% for option in status_options %}
+      <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="inline-field">{{ lang.pick("Part of speech", "Wortart") }}
+    <select name="pos">
+      {% for option in pos_options %}
+      <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <div class="filter-actions">
+    <button class="button primary" type="submit">{{ lang.pick("Search", "Suchen") }}</button>
+    <a class="button" href="/vocabulary">{{ lang.pick("Reset", "Zurücksetzen") }}</a>
+  </div>
+</form>
+
+<div class="panel-layout">
+  <div class="panel-main">
+    <div id="vocabulary-results">
+      {{ results_html|safe }}
+    </div>
+  </div>
+
+  <aside id="term-panel" aria-live="polite"></aside>
+</div>
+{% endblock %}

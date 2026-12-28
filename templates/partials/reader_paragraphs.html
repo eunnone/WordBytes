@@ -1,0 +1,3 @@
+{% for paragraph in page.paragraphs %}
+<p>{% for span in paragraph %}{% include "partials/word_span.html" %}{% endfor %}</p>
+{% endfor %}

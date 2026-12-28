@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Most frequent words", "Häufigste Wörter") }} – WordBytes{% endblock %}
+
+{% block content %}
+{% include "partials/shortcut_config.html" %}
+<div class="page-header vocabulary-header">
+  <div>
+    <h1>{{ lang.pick("Vocabulary", "Vokabeln") }}</h1>
+    <p class="subtitle">{{ lang.pick("The 10,000 most common words. The color shows whether you have marked them yet.", "Die 10.000 häufigsten Wörter. Die Farbe zeigt, ob du sie schon markiert hast.") }}</p>
+  </div>
+  <div class="page-actions">
+    <a class="button primary" href="/vocabulary/new">{% include "partials/icons/plus.html" %}{{ lang.pick("Add", "Hinzufügen") }}</a>
+    <a class="button" href="/import">{% include "partials/icons/upload.html" %}{{ lang.pick("Import CSV", "CSV importieren") }}</a>
+    <a id="export-link" class="button" href="/export.csv">{% include "partials/icons/download.html" %}{{ lang.pick("Export CSV", "CSV exportieren") }}</a>
+  </div>
+</div>
+
+<nav id="vocab-tabs" class="vocab-tabs" aria-label="{{ lang.pick("Vocabulary sections", "Vokabelbereiche") }}">
+  <a class="vocab-tab" href="/vocabulary?kind=all">{{ lang.pick("All", "Alle") }}</a>
+  <a class="vocab-tab" href="/vocabulary?kind=base">{{ lang.pick("Base words", "Grundformen") }}</a>
+  <a class="vocab-tab" href="/vocabulary?kind=form">{{ lang.pick("Forms", "Formen") }}</a>
+  <a class="vocab-tab active" href="/vocabulary/frequency" aria-current="page">{{ lang.pick("Frequency", "Häufigkeit") }}</a>
+</nav>
+
+{% if word_count > 0 %}
+<div class="frequency-levels" data-frequency-levels aria-label="{{ lang.pick("Starting level", "Startniveau") }}">
+  <span class="frequency-levels-label">{{ lang.pick("Starting level", "Startniveau") }}</span>
+  <div class="frequency-level-buttons">
+    <button type="button" class="frequency-level-button" data-mark-preset data-cutoff="650" data-mark-label="Top 650 (~A1)">Top 650 <span class="frequency-level-tag">~A1</span></button>
+    <button type="button" class="frequency-level-button" data-mark-preset data-cutoff="1250" data-mark-label="Top 1250 (~A2)">Top 1250 <span class="frequency-level-tag">~A2</span></button>
+    <button type="button" class="frequency-level-button" data-mark-preset data-cutoff="2500" data-mark-label="Top 2500 (~B1)">Top 2500 <span class="frequency-level-tag">~B1</span></button>
+    <button type="button" class="frequency-level-button" data-mark-preset data-cutoff="5000" data-mark-label="Top 5000 (~B2)">Top 5000 <span class="frequency-level-tag">~B2</span></button>
+  </div>
+  <div class="frequency-starting-confirm" data-frequency-confirm-slot></div>
+</div>
+<div data-frequency-i18n hidden
+  data-msg-base-one="{{ lang.pick("1 Unknown base word will be marked Known.", "1 unbekanntes Grundwort wird als „Bekannt“ markiert.") }}"
+  data-msg-base-other="{{ lang.pick("{count} Unknown base words will be marked Known.", "{count} unbekannte Grundwörter werden als „Bekannt“ markiert.") }}"
+  data-msg-marked-one="{{ lang.pick("Marked 1 base word as Known.", "1 Grundwort als „Bekannt“ markiert.") }}"
+  data-msg-marked-other="{{ lang.pick("Marked {count} base words as Known.", "{count} Grundwörter als „Bekannt“ markiert.") }}"
+  data-msg-marked-none="{{ lang.pick("No Unknown base words were marked.", "Keine unbekannten Grundwörter markiert.") }}"
+  data-msg-label-known="{{ lang.pick("Known", "Bekannt") }}"
+  data-msg-error-mark="{{ lang.pick("Could not mark words as Known. Please try again.", "Die Wörter konnten nicht als „Bekannt“ markiert werden. Bitte versuche es erneut.") }}"
+  data-msg-error-preview="{{ lang.pick("Could not count these words. Please try again.", "Die Anzahl konnte nicht ermittelt werden. Bitte versuche es erneut.") }}"
+></div>
+{% endif %}
+
+<div class="frequency-toolbar">
+  <label class="frequency-search">
+    {% include "partials/icons/search.html" %}
+    <input type="search" data-frequency-search placeholder="{{ lang.pick("Search for a word…", "Nach einem Wort suchen…") }}" aria-label="{{ lang.pick("Search for a word", "Nach einem Wort suchen") }}" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="frequency-filters" role="group" aria-label="{{ lang.pick("Filter by status", "Nach Status filtern") }}">
+    <button class="frequency-filter is-active" type="button" data-status-filter="all">
+      {{ lang.pick("All", "Alle") }} <span class="frequency-count" data-frequency-count="all">{{ word_count }}</span>
+    </button>
+    <button class="frequency-filter" type="button" data-status-filter="unknown">
+      <span class="frequency-filter-dot dot-unknown" aria-hidden="true"></span>
+      {{ lang.pick("Unknown", "Unbekannt") }} <span class="frequency-count" data-frequency-count="unknown">{{ unknown }}</span>
+    </button>
+    <button class="frequency-filter" type="button" data-status-filter="learning">
+      <span class="frequency-filter-dot dot-learning" aria-hidden="true"></span>
+      {{ lang.pick("Learning", "Lernend") }} <span class="frequency-count" data-frequency-count="learning">{{ learning }}</span>
+    </button>
+    <button class="frequency-filter" type="button" data-status-filter="known">
+      <span class="frequency-filter-dot dot-known" aria-hidden="true"></span>
+      {{ lang.pick("Known", "Bekannt") }} <span class="frequency-count" data-frequency-count="known">{{ known }}</span>
+    </button>
+    <button class="frequency-filter" type="button" data-status-filter="ignored">
+      <span class="frequency-filter-dot dot-ignored" aria-hidden="true"></span>
+      {{ lang.pick("Ignored", "Ignoriert") }} <span class="frequency-count" data-frequency-count="ignored">{{ ignored }}</span>
+    </button>
+  </div>
+  <p class="frequency-summary hint">{{ lang.pick("Showing", "Angezeigt") }} <span data-frequency-visible>{{ word_count }}</span> {{ lang.pick("words", "Wörter") }} · {{ lang.pick("ranks", "Ränge") }} {{ min_rank }}–{{ max_rank }}</p>
+</div>
+
+<template data-frequency-confirm-template>
+  <div class="frequency-confirm" data-frequency-confirm role="group">
+    <p class="frequency-confirm-title" data-confirm-title></p>
+    <p class="frequency-confirm-count" data-confirm-count aria-live="polite"></p>
+    <p class="hint frequency-confirm-note">{{ lang.pick("Linked forms update with their family. Learning, Known, and Ignored words will not be changed.", "Verknüpfte Formen werden mit ihrer Wortfamilie aktualisiert. Lernende, bekannte und ignorierte Wörter bleiben unverändert.") }}</p>
+    <div class="frequency-confirm-actions">
+      <button type="button" class="button small primary" data-confirm-apply>{{ lang.pick("Mark Known", "Als bekannt markieren") }}</button>
+      <button type="button" class="button small" data-confirm-cancel>{{ lang.pick("Cancel", "Abbrechen") }}</button>
+    </div>
+  </div>
+</template>
+
+<div class="panel-layout">
+  <div class="panel-main">
+    {% if word_count == 0 %}
+    <section class="empty-state">
+      <h2>{{ lang.pick("No ranked words yet", "Noch keine Rangwörter") }}</h2>
+      <p>{{ lang.pick("Import a vocabulary CSV with frequency ranks to see the ranked list.", "Importiere eine Vokabel-CSV mit Häufigkeitsrängen, um die Rangliste zu sehen.") }}</p>
+    </section>
+    {% else %}
+    <div class="frequency-list" data-frequency-list data-word-count="{{ word_count }}">
+      {% for group in groups %}
+      <section class="frequency-group" data-frequency-group aria-label="{{ lang.pick("Top", "Top") }} {{ group.label }}">
+        <div class="frequency-group-head">
+          <h2 class="frequency-group-header">{{ lang.pick("Top", "Top") }} {{ group.label }}</h2>
+          <button type="button" class="frequency-block-mark" data-mark-block data-block-index="{{ loop.index0 }}" data-mark-label="{{ lang.pick("Top", "Top") }} {{ group.label }}">{{ lang.pick("Mark block Known", "Block als bekannt markieren") }}</button>
+        </div>
+        <div data-frequency-confirm-slot></div>
+        <div class="frequency-words">
+          {% for word in group.words %}
+          <button type="button" class="frequency-word {{ word.status_class }}" data-frequency-word data-key="{{ word.key }}" data-text="{{ word.text }}" data-status="{{ word.status_key }}" data-meaning="{{ word.meaning }}" data-panel-url="{{ word.panel_url }}" title="{{ word.title }}"><span class="frequency-rank">{{ word.rank }}.</span>{{ word.text }}</button>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  <aside id="term-panel" aria-live="polite"></aside>
+</div>
+{% endblock %}

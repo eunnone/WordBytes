@@ -1,0 +1,16 @@
+/target
+/data
+/temp
+__pycache__/
+*.pyc
+*.db
+.env
+.superpowers/
+/Word List/
+/books/
+
+.worktrees/
+/.playwright-mcp/
+/ui-screenshots/
+/.release-cache/
+/dist/

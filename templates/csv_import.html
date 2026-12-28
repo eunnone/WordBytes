@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Import CSV", "CSV importieren") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Import CSV", "CSV importieren") }}</h1>
+  </div>
+</div>
+
+{% if has_preview %}
+<section class="section csv-preview">
+  {% if committed %}
+  <h2>{{ lang.pick("Import complete", "Import abgeschlossen") }}</h2>
+  <p>{{ lang.pick("The vocabulary was saved.", "Die Vokabeln wurden gespeichert.") }}</p>
+  {% else %}
+  <h2>{{ lang.pick("Preview", "Vorschau") }}</h2>
+  <p>{{ lang.pick("The database has not been changed yet. Check the numbers, then start the import.", "Die Datenbank wurde noch nicht verändert. Prüfe die Zahlen und starte dann den Import.") }}</p>
+  {% endif %}
+
+  <dl class="csv-summary">
+    <div><dt>{{ lang.pick("Rows read", "Zeilen gelesen") }}</dt><dd>{{ total_rows }}</dd></div>
+    <div><dt>{{ lang.pick("New", "Neu") }}</dt><dd>{{ inserted }}</dd></div>
+    <div><dt>{{ lang.pick("Updated", "Aktualisiert") }}</dt><dd>{{ updated }}</dd></div>
+    <div><dt>{{ lang.pick("Skipped", "Übersprungen") }}</dt><dd>{{ skipped }}</dd></div>
+    <div><dt>{{ lang.pick("Multiword entries", "Mehrteilige Wörter") }}</dt><dd>{{ non_single_token }}</dd></div>
+  </dl>
+
+  {% if !sample.is_empty() %}
+  <h3>{{ lang.pick("Examples", "Beispiele") }}</h3>
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ lang.pick("Word", "Wort") }}</th>
+          <th>{{ lang.pick("Meaning", "Bedeutung") }}</th>
+          <th>{{ lang.pick("Frequency", "Häufigkeit") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in sample %}
+        <tr>
+          <td>{{ row.word }}</td>
+          <td>{% if row.meaning.is_empty() %}–{% else %}{{ row.meaning }}{% endif %}</td>
+          <td>{% match row.frequency_rank %}{% when Some with (rank) %}{{ rank }}{% when None %}–{% endmatch %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if !warnings.is_empty() %}
+  <h3>{{ lang.pick("Notes", "Hinweise") }}</h3>
+  <ul class="csv-warnings">
+    {% for warning in warnings %}
+    <li>{{ warning }}</li>
+    {% endfor %}
+  </ul>
+  {% if has_warning_overflow %}
+  <p class="hint">{{ lang.pick("… and", "… und") }} {{ warning_overflow }} {{ lang.pick("more warnings.", "weitere Warnungen.") }}</p>
+  {% endif %}
+  {% endif %}
+
+  {% if has_import_id %}
+  <form method="post" action="/import/commit">
+    <input type="hidden" name="import_id" value="{{ import_id }}">
+    <div class="form-actions">
+      <button class="button primary" type="submit">{{ lang.pick("Import", "Importieren") }}</button>
+    </div>
+  </form>
+  {% endif %}
+
+  {% if committed %}
+  <div class="form-actions">
+    <a class="button primary" href="/vocabulary">{{ lang.pick("Go to vocabulary", "Zu den Vokabeln") }}</a>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<form class="stack form-panel" method="post" action="/import/preview" enctype="multipart/form-data">
+  <h2>{{ lang.pick("Choose CSV", "CSV auswählen") }}</h2>
+  <label class="field">
+    <span>{{ lang.pick("CSV file", "CSV-Datei") }}</span>
+    <input type="file" name="file" accept=".csv,text/csv">
+  </label>
+  <label class="field">
+    <span>{{ lang.pick("Or paste CSV text", "Oder CSV-Text einfügen") }}</span>
+    <textarea name="paste" rows="10" placeholder="word,meaning&#10;Haus,house"></textarea>
+  </label>
+  <p class="hint">{{ lang.pick("Choose a file or paste CSV text. Max 20 MB. If both are filled in, the file is used.", "Wähle eine Datei oder füge CSV-Text ein. Maximal 20 MB. Sind beide ausgefüllt, wird die Datei verwendet.") }}</p>
+  <div class="form-actions">
+    <button class="button primary" type="submit">{{ lang.pick("Preview", "Vorschau") }}</button>
+  </div>
+</form>
+{% endblock %}
