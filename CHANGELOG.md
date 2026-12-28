@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-28
+
+### Added
+
+- **Linux x86_64 support** — self-contained `WordBytes-v<version>-linux-x86_64.tar.gz`
+  release with bundled Python/spaCy lemmatizer, starter seed database, and
+  SHA-256 checksum. Data stays beside the app when the folder is writable and
+  falls back to `${XDG_DATA_HOME:-$HOME/.local/share}/wordbytes` otherwise.
+- **Apple Silicon macOS support (source builds)** — platform-aware bundled
+  Python path, `python3` as the default interpreter on macOS/Linux, and CI
+  coverage on macOS arm64.
+- **Cross-platform CI** — GitHub Actions workflow runs the Rust suite and a
+  multi-worker lemmatizer smoke test on macOS arm64 and Ubuntu 22.04, builds
+  and verifies the Linux tarball, and tests the read-only XDG fallback.
+
 ## [0.1.0] - 2026-12-28
 
 First public release.

@@ -29,7 +29,10 @@ fn version_prints_version_and_exits_zero() {
     let stderr = String::from_utf8_lossy(&output.stderr);
 
     assert_eq!(output.status.code(), Some(0), "stderr: {stderr}");
-    assert!(stdout.contains("wordbytes 0.1.0"), "stdout: {stdout}");
+    assert!(
+        stdout.contains(&format!("wordbytes {}", env!("CARGO_PKG_VERSION"))),
+        "stdout: {stdout}"
+    );
     assert!(!stdout.contains("Error:"), "stdout: {stdout}");
     assert!(!stderr.contains("Error:"), "stderr: {stderr}");
 }

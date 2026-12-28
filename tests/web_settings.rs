@@ -244,7 +244,7 @@ async fn settings_page_shows_diagnostics_and_key_capture_hints() {
     );
     // Diagnostics card: version, database, lemmatizer configuration.
     assert!(body.contains("About and diagnostics"), "body: {body}");
-    assert!(body.contains("0.1.0"), "body: {body}");
+    assert!(body.contains(env!("CARGO_PKG_VERSION")), "body: {body}");
     assert!(body.contains("test.db"), "body: {body}");
     // The single download button sits in the database row, after the path.
     let db_at = body.find("test.db").unwrap();

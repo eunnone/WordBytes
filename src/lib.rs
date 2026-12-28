@@ -19,7 +19,7 @@ pub mod web;
 
 /// Starts the local HTTP server and blocks until it is shut down.
 pub async fn run(config: Config) -> anyhow::Result<()> {
-    ensure_seed_database(&config.db_path)?;
+    ensure_seed_database(&config.db_path, config.seed_db_path.as_deref())?;
     let pool = db::init_pool(&config.db_path)?;
     let (lang, shortcuts, hover_meaning, stretch_multiplier_tenths, dictionary_settings) = {
         let mut conn = pool
@@ -97,8 +97,11 @@ pub async fn run(config: Config) -> anyhow::Result<()> {
 
 /// Copies a shipped `wordbytes.seed.db` to the live DB path on first launch
 /// (only when the live DB does not exist yet). Existing databases are never
-/// touched, so upgrades keep user vocabulary and progress.
-pub fn ensure_seed_database(db_path: &Path) -> anyhow::Result<bool> {
+/// touched, so upgrades keep user vocabulary and progress. When
+/// `seed_db_path` is `Some`, the seed is read from that location (used when
+/// the live DB lives in a separate user-data directory); otherwise it is
+/// looked up beside the live DB.
+pub fn ensure_seed_database(db_path: &Path, seed_db_path: Option<&Path>) -> anyhow::Result<bool> {
     if db_path.exists() {
         return Ok(false);
     }
@@ -106,7 +109,10 @@ pub fn ensure_seed_database(db_path: &Path) -> anyhow::Result<bool> {
         Some(parent) if !parent.as_os_str().is_empty() => parent,
         _ => Path::new("."),
     };
-    let seed = dir.join("wordbytes.seed.db");
+    let seed = match seed_db_path {
+        Some(path) => path.to_path_buf(),
+        None => dir.join("wordbytes.seed.db"),
+    };
     if seed == db_path || !seed.exists() {
         return Ok(false);
     }
@@ -192,11 +198,11 @@ mod tests {
         let live = dir.path().join("wordbytes.db");
         std::fs::write(&seed, b"seed-content").unwrap();
 
-        assert!(ensure_seed_database(&live).unwrap());
+        assert!(ensure_seed_database(&live, None).unwrap());
         assert_eq!(std::fs::read(&live).unwrap(), b"seed-content");
 
         std::fs::write(&live, b"user-content").unwrap();
-        assert!(!ensure_seed_database(&live).unwrap());
+        assert!(!ensure_seed_database(&live, None).unwrap());
         assert_eq!(std::fs::read(&live).unwrap(), b"user-content");
     }
 
@@ -204,7 +210,20 @@ mod tests {
     fn missing_seed_database_is_fine() {
         let dir = tempfile::tempdir().unwrap();
         let live = dir.path().join("wordbytes.db");
-        assert!(!ensure_seed_database(&live).unwrap());
+        assert!(!ensure_seed_database(&live, None).unwrap());
         assert!(!live.exists());
+    }
+
+    #[test]
+    fn seed_database_can_live_outside_the_target_data_directory() {
+        let app = tempfile::tempdir().unwrap();
+        let data = tempfile::tempdir().unwrap();
+        let seed = app.path().join("wordbytes.seed.db");
+        let live = data.path().join("nested").join("wordbytes.db");
+        std::fs::write(&seed, b"portable-seed").unwrap();
+
+        assert!(ensure_seed_database(&live, Some(&seed)).unwrap());
+        assert_eq!(std::fs::read(&live).unwrap(), b"portable-seed");
+        assert!(!ensure_seed_database(&live, Some(&seed)).unwrap());
     }
 }

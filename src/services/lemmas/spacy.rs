@@ -296,10 +296,20 @@ impl Lemmatizer for SpaCyLemmatizer {
 mod tests {
     use super::*;
 
+    /// Interpreter used by the subprocess fixtures. Windows installs expose
+    /// `python`; most macOS/Linux installs expose `python3`.
+    fn test_python() -> &'static str {
+        if cfg!(windows) {
+            "python"
+        } else {
+            "python3"
+        }
+    }
+
     #[test]
     fn runs_a_fixture_script_through_the_jsonl_protocol() {
         // Skip when python is unavailable (CI without Python).
-        let python_ok = Command::new("python")
+        let python_ok = Command::new(test_python())
             .arg("--version")
             .output()
             .map(|output| output.status.success())
@@ -321,7 +331,7 @@ mod tests {
         )
         .unwrap();
         let lemmatizer = SpaCyLemmatizer::new(
-            "python",
+            test_python(),
             "test-model",
             Some(script),
             dir.path().join("tmp"),
@@ -351,7 +361,7 @@ mod tests {
             .unwrap_or(0);
         assert_eq!(leftover, 0, "spawn error must clean script and input");
 
-        let python_ok = Command::new("python")
+        let python_ok = Command::new(test_python())
             .arg("--version")
             .output()
             .map(|output| output.status.success())
@@ -363,7 +373,7 @@ mod tests {
         std::fs::write(&script, "import time\ntime.sleep(5)\n").unwrap();
         let tmp = dir.path().join("tmp-timeout");
         let lemmatizer = SpaCyLemmatizer::new(
-            "python",
+            test_python(),
             "test-model",
             Some(script),
             &tmp,
@@ -378,7 +388,7 @@ mod tests {
 
     #[test]
     fn detects_the_large_model_through_the_script_check_flag() {
-        let python_ok = Command::new("python")
+        let python_ok = Command::new(test_python())
             .arg("--version")
             .output()
             .map(|output| output.status.success())
@@ -400,7 +410,7 @@ mod tests {
         )
         .unwrap();
         let lemmatizer = SpaCyLemmatizer::new(
-            "python",
+            test_python(),
             "de_core_news_sm",
             Some(script),
             dir.path(),
@@ -424,7 +434,7 @@ mod tests {
 
     #[test]
     fn lemmatize_with_uses_the_selected_model() {
-        let python_ok = Command::new("python")
+        let python_ok = Command::new(test_python())
             .arg("--version")
             .output()
             .map(|output| output.status.success())
@@ -447,7 +457,7 @@ mod tests {
         )
         .unwrap();
         let lemmatizer = SpaCyLemmatizer::new(
-            "python",
+            test_python(),
             "de_core_news_sm",
             Some(script),
             dir.path().join("tmp"),
@@ -460,7 +470,7 @@ mod tests {
     }
     #[test]
     fn large_model_check_is_cached_per_provider() {
-        let python_ok = Command::new("python")
+        let python_ok = Command::new(test_python())
             .arg("--version")
             .output()
             .map(|output| output.status.success())
@@ -480,7 +490,7 @@ mod tests {
         )
         .unwrap();
         let lemmatizer = SpaCyLemmatizer::new(
-            "python",
+            test_python(),
             "de_core_news_sm",
             Some(script),
             dir.path(),
