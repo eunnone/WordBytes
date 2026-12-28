@@ -122,6 +122,15 @@ pub fn ensure_seed_database(db_path: &Path, seed_db_path: Option<&Path>) -> anyh
     let _ = std::fs::remove_file(&temp);
     std::fs::copy(&seed, &temp)
         .with_context(|| format!("Seed-Datenbank {} konnte nicht kopiert werden", seed.display()))?;
+    // `fs::copy` also copies permission bits. A seed shipped inside a
+    // read-only app folder (for example /opt or a macOS .app bundle) is
+    // therefore read-only itself; the live database must still be writable.
+    let mut permissions = std::fs::metadata(&temp)
+        .with_context(|| format!("Seed-Datenbank {} konnte nicht gelesen werden", temp.display()))?
+        .permissions();
+    permissions.set_readonly(false);
+    std::fs::set_permissions(&temp, permissions)
+        .with_context(|| format!("Seed-Datenbank {} konnte nicht beschreibbar gemacht werden", temp.display()))?;
     std::fs::rename(&temp, db_path)
         .with_context(|| format!("Seed-Datenbank konnte nicht nach {} kopiert werden", db_path.display()))?;
     Ok(true)
@@ -225,5 +234,28 @@ mod tests {
         assert!(ensure_seed_database(&live, Some(&seed)).unwrap());
         assert_eq!(std::fs::read(&live).unwrap(), b"portable-seed");
         assert!(!ensure_seed_database(&live, Some(&seed)).unwrap());
+    }
+
+    #[test]
+    fn read_only_seed_creates_a_writable_live_database() {
+        let dir = tempfile::tempdir().unwrap();
+        let seed = dir.path().join("wordbytes.seed.db");
+        let live = dir.path().join("data").join("wordbytes.db");
+        std::fs::write(&seed, b"readonly-seed").unwrap();
+        let mut seed_permissions = std::fs::metadata(&seed).unwrap().permissions();
+        seed_permissions.set_readonly(true);
+        std::fs::set_permissions(&seed, seed_permissions).unwrap();
+
+        assert!(ensure_seed_database(&live, Some(&seed)).unwrap());
+        assert_eq!(std::fs::read(&live).unwrap(), b"readonly-seed");
+        let live_permissions = std::fs::metadata(&live).unwrap().permissions();
+        assert!(
+            !live_permissions.readonly(),
+            "the live database must be writable even when the seed is read-only"
+        );
+
+        let mut seed_permissions = std::fs::metadata(&seed).unwrap().permissions();
+        seed_permissions.set_readonly(false);
+        std::fs::set_permissions(&seed, seed_permissions).unwrap();
     }
 }
