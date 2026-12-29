@@ -42,7 +42,8 @@ For the full feature reference, see [FEATURES.md](FEATURES.md).
 
 ### Windows
 
-1. Download the latest `WordBytes-v<version>-windows.zip` from GitHub Releases.
+1. Download the latest `WordBytes-v<version>-windows.zip` from the
+   [GitHub Releases page](https://github.com/eunnone/WordBytes/releases).
 2. Extract the zip folder somewhere convenient and double-click
    `wordbytes.exe`.
 3. Your browser opens at http://localhost:8787/ (if not, open it yourself).
