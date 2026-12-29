@@ -21,7 +21,7 @@
     <ol class="chapter-menu-list">
       {% for chapter in page.chapters %}
       <li>
-        <a class="chapter-menu-link{% if chapter.active %} is-current{% endif %}" href="/texts/{{ page.text_id }}/pages/{{ chapter.start_page }}{% if peek %}?peek=1{% endif %}"{% if chapter.active %} aria-current="page"{% endif %}>
+        <a class="chapter-menu-link{% if chapter.active %} is-current{% endif %}" href="/texts/{{ page.text_id }}/pages/{{ chapter.start_page }}{% if peek %}?peek=1{% endif %}" data-chapter-link data-chapter-start="{{ chapter.start_page }}"{% if chapter.active %} aria-current="page"{% endif %}>
           <span class="chapter-menu-number">{{ chapter.number }}</span>
           <span class="chapter-menu-name">{{ chapter.title }}</span>
         </a>
@@ -85,6 +85,15 @@
                 <option value="xwide">{{ lang.pick("Extra wide", "Extra breit") }}</option>
               </select>
             </label>
+            {% if !peek && !page.is_guide && page.page_count > 1 %}
+            <label class="reader-display-field" for="reader-reading-mode">
+              <span class="reader-control-label">{{ lang.pick("Reading mode", "Lesemodus") }}</span>
+              <select id="reader-reading-mode" class="reader-select" data-reader-mode-select>
+                <option value="pages" selected>{{ lang.pick("Pages", "Seiten") }}</option>
+                <option value="scroll">{{ lang.pick("Continuous", "Fortlaufend") }}</option>
+              </select>
+            </label>
+            {% endif %}
             <div class="reader-display-toggles">
               <label class="reader-toggle" for="reader-dark">
                 <input type="checkbox" id="reader-dark" data-reader-dark>
@@ -113,14 +122,6 @@
       </div>
     </div>
 
-    {% match page.chapter %}
-    {% when Some with (chapter) %}
-    <div class="reader-chapter-heading">
-      <span class="reader-chapter-label">{{ lang.pick("Chapter", "Kapitel") }}</span>
-      <span class="reader-chapter-title">{{ chapter.title }}</span>
-    </div>
-    {% when None %}
-    {% endmatch %}
     {% if page.is_guide %}
     <section class="guide-instructions" data-guide-instructions aria-label="Guide Book instructions">
       <p class="guide-lead">Welcome to WordBytes! This Guide Book works like a normal book in your library.</p>
@@ -141,39 +142,27 @@
       <p class="guide-finish"><strong>You are ready!</strong> Go back to the Library tab and choose <strong>Import text</strong> to add your own book. Your word status changes are saved automatically.</p>
       <p class="guide-finish"><strong>Already know common German words?</strong> Open <strong>Vocabulary → Frequency</strong> and use <strong>Starting level</strong> to mark them as Known.</p>
     </section>
+    {% include "partials/reader_footer.html" %}
     {% else %}
-    <article class="reader-text"{% if hover_meaning %} data-hover-compound="on"{% endif %}>
-      {% include "partials/reader_paragraphs.html" %}
-    </article>
+    <div class="reader-stream"
+      data-reader-stream
+      data-text-id="{{ page.text_id }}"
+      data-page-count="{{ page.page_count }}"
+      data-start-page="{{ page.page_number }}"
+      data-continuous-available="{% if !peek && page.page_count > 1 %}true{% else %}false{% endif %}"
+      data-label-page="{{ lang.pick("Page", "Seite") }}"
+      data-label-retry="{{ lang.pick("Retry", "Erneut versuchen") }}"
+      data-msg-loading-next="{{ lang.pick("Loading next page…", "Nächste Seite wird geladen…") }}"
+      data-msg-error-next="{{ lang.pick("Couldn't load the next page.", "Die nächste Seite konnte nicht geladen werden.") }}"
+      data-msg-loading-page="{{ lang.pick("Loading page…", "Seite wird geladen…") }}"
+      data-msg-error-page="{{ lang.pick("Couldn't load this page.", "Diese Seite konnte nicht geladen werden.") }}">
+      {% include "partials/reader_page.html" %}
+      <div class="reader-stream-status" data-reader-load-status role="status" aria-live="polite" hidden>
+        <span data-reader-load-message></span>
+        <button type="button" class="button small" data-reader-retry hidden>{{ lang.pick("Retry", "Erneut versuchen") }}</button>
+      </div>
+    </div>
     {% endif %}
-    <footer class="reader-footer">
-      {% if !page.is_guide %}
-      <div class="reader-footer-main">
-        <div class="reader-nav">
-          {% if has_prev %}<a id="prev-page" class="button" href="{{ prev_url }}">{% include "partials/icons/arrow-left.html" %}{{ lang.pick("Previous", "Zurück") }}</a>{% else %}<span></span>{% endif %}
-          {% if has_next %}<a id="next-page" class="button" href="{{ next_url }}">{{ lang.pick("Next", "Weiter") }}{% include "partials/icons/arrow-right.html" %}</a>{% else %}<span></span>{% endif %}
-        </div>
-        <form method="post" action="/texts/{{ page.text_id }}/pages/{{ page.page_number }}/read" class="mark-read-form">
-          <label class="mark-read-label">
-            <input type="checkbox" name="set_unknowns_known" value="true">
-            {{ lang.pick("Also mark unknown words as known", "Auch unbekannte Wörter als bekannt markieren") }}
-          </label>
-          <button class="button primary" type="submit">{% include "partials/icons/check.html" %}{{ lang.pick("Page read", "Seite gelesen") }}</button>
-        </form>
-      </div>
-      {% endif %}
-      {% if page.source != "epub" || has_prev_chapter || has_next_chapter %}
-      <div class="reader-footer-secondary">
-        {% if page.source != "epub" %}<a class="reader-footer-link" href="/texts/{{ page.text_id }}/pages/{{ page.page_number }}/edit">{% include "partials/icons/pencil.html" %}{{ lang.pick("Edit page", "Seite bearbeiten") }}</a>{% endif %}
-        {% if has_prev_chapter || has_next_chapter %}
-        <div class="reader-chapter-nav">
-          {% if has_prev_chapter %}<a class="reader-footer-link" href="{{ prev_chapter_url }}">{% include "partials/icons/arrow-left.html" %}{{ lang.pick("Previous chapter", "Vorheriges Kapitel") }}</a>{% else %}<span></span>{% endif %}
-          {% if has_next_chapter %}<a class="reader-footer-link" href="{{ next_chapter_url }}">{{ lang.pick("Next chapter", "Nächstes Kapitel") }}{% include "partials/icons/arrow-right.html" %}</a>{% else %}<span></span>{% endif %}
-        </div>
-        {% endif %}
-      </div>
-      {% endif %}
-    </footer>
   </div>
 
   <aside id="term-panel" aria-live="polite"></aside>

@@ -1,8 +1,10 @@
 //! Handlers for page editing and marking a page as read.
 
 use axum::extract::{Form, Path, State};
+use axum::http::{header, HeaderMap};
 use axum::response::{Html, IntoResponse, Redirect, Response};
-use serde::Deserialize;
+use axum::Json;
+use serde::{Deserialize, Serialize};
 
 use crate::i18n::Lang;
 use crate::repo::{TermRepo, TextRepo};
@@ -153,22 +155,45 @@ pub async fn save_page_edit(
     Ok(Redirect::to(&format!("/texts/{id}/pages/{page_number}")).into_response())
 }
 
-/// Marks a page as read and redirects to the next page.
+/// One word status that changed while marking a page as read.
+#[derive(Debug, Serialize)]
+pub struct InlineReadUpdate {
+    pub key: String,
+    pub status: &'static str,
+}
+
+/// JSON response for the continuous reader's in-place page-read action.
+#[derive(Debug, Serialize)]
+pub struct InlineReadResponse {
+    pub ok: bool,
+    pub next_page: i64,
+    pub updates: Vec<InlineReadUpdate>,
+}
+
+/// Marks a page as read and redirects to the next page. Requests that accept
+/// JSON (the continuous reader) get the new state instead, so the in-place
+/// page separator can update without losing the scroll position.
 pub async fn mark_page_read(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Path((id, page_number)): Path<(i64, i64)>,
     Form(form): Form<MarkReadForm>,
-) -> Result<Redirect, AppError> {
+) -> Result<Response, AppError> {
     let lang = state.lang();
     let set_unknowns_known = form
         .set_unknowns_known
         .as_deref()
         .is_some_and(checkbox_checked);
+    let wants_json = headers
+        .get(header::ACCEPT)
+        .and_then(|value| value.to_str().ok())
+        .is_some_and(|value| value.contains("application/json"));
 
-    let next_page = with_conn_lang(&state, lang, move |conn| {
+    let result = with_conn_lang(&state, lang, move |conn| {
+        let mut keys: Vec<String> = Vec::new();
         if set_unknowns_known {
             if let Some(page) = TextRepo::new(&*conn).get_page(id, page_number)? {
-                let keys = crate::text::segment_keys(&page.content);
+                keys = crate::text::segment_keys(&page.content);
                 let ids: Vec<i64> = TermRepo::new(&*conn)
                     .find_by_lcs(&keys)?
                     .into_iter()
@@ -181,11 +206,24 @@ pub async fn mark_page_read(
             }
         }
         let now = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
-        mark_page_read_db(conn, id, page_number, &now, set_unknowns_known)
+        let next_page = mark_page_read_db(conn, id, page_number, &now, set_unknowns_known)?;
+        let updates = if wants_json && next_page.is_some() && set_unknowns_known {
+            TermRepo::new(&*conn)
+                .find_by_lcs(&keys)?
+                .into_iter()
+                .map(|term| InlineReadUpdate {
+                    key: term.text_lc.clone(),
+                    status: term.status.css_class(),
+                })
+                .collect()
+        } else {
+            Vec::new()
+        };
+        Ok(next_page.map(|next| (next, updates)))
     })
     .await?;
 
-    let Some(next_page) = next_page else {
+    let Some((next_page, updates)) = result else {
         return Err(AppError::not_found(
             lang,
             match lang {
@@ -194,5 +232,13 @@ pub async fn mark_page_read(
             },
         ));
     };
-    Ok(Redirect::to(&format!("/texts/{id}/pages/{next_page}")))
+    if wants_json {
+        return Ok(Json(InlineReadResponse {
+            ok: true,
+            next_page,
+            updates,
+        })
+        .into_response());
+    }
+    Ok(Redirect::to(&format!("/texts/{id}/pages/{next_page}")).into_response())
 }

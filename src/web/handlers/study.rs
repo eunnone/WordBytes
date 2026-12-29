@@ -70,7 +70,6 @@ struct StudyListTemplate {
     book_scope: bool,
     selected_book_id: i64,
     text_id: i64,
-    book_title: String,
     // Library scope.
     rows: Vec<StudyListRow>,
     total_matching: usize,
@@ -188,7 +187,6 @@ pub async fn study_list_page(
             book_scope: false,
             selected_book_id: 0,
             text_id: 0,
-            book_title: String::new(),
             rows: result.rows,
             total_matching: result.total_matching,
             total_distinct_words: result.total_distinct_words,
@@ -247,15 +245,15 @@ async fn study_book_page(
     let sort = AnalyzeSortSpec::parse(query.sort.as_deref(), query.dir.as_deref());
 
     let loaded = with_conn_lang(&state, lang, move |conn| {
-        let Some(text) = TextRepo::new(conn).get(book_id)? else {
+        if TextRepo::new(conn).get(book_id)?.is_none() {
             return Ok(None);
-        };
+        }
         let books = book_options(conn, Some(book_id))?;
         let analysis = analyze_book(conn, book_id, status_filter, min_count, name_filter, limit, sort)?;
-        Ok(analysis.map(|analysis| (text, books, analysis)))
+        Ok(analysis.map(|analysis| (books, analysis)))
     })
     .await?;
-    let Some((text, books, analysis)) = loaded else {
+    let Some((books, analysis)) = loaded else {
         return Err(AppError::not_found(
             lang,
             match lang {
@@ -322,7 +320,6 @@ async fn study_book_page(
             book_scope: true,
             selected_book_id: book_id,
             text_id: book_id,
-            book_title: text.title,
             rows: Vec::new(),
             total_matching: analysis.total_matching,
             total_distinct_words: 0,

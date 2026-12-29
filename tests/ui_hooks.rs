@@ -90,6 +90,9 @@ fn stylesheet_keeps_shared_selectors() {
 #[test]
 fn reader_template_keeps_toolbar_panel_and_footer_hooks() {
     let reader = include_str!("../templates/reader.html");
+    let page = include_str!("../templates/partials/reader_page.html");
+    let footer = include_str!("../templates/partials/reader_footer.html");
+    let all = format!("{reader}\n{page}\n{footer}");
     for hook in [
         "class=\"reader-toolbar\"",
         "class=\"reader-footer\"",
@@ -100,22 +103,31 @@ fn reader_template_keeps_toolbar_panel_and_footer_hooks() {
         "data-reader-font-input",
         "data-reader-leading",
         "data-reader-width",
+        "data-reader-mode-select",
         "data-reader-dark",
         "data-reader-focus-toggle",
         "data-chapters-toggle",
         "data-chapters-close",
+        "data-chapter-link",
         "data-read-aloud",
         "data-read-aloud-label",
         "data-page-jump",
         "data-page-jump-trigger",
         "data-page-jump-form",
         "data-page-jump-input",
+        "data-reader-stream",
+        "data-reader-page",
+        "data-reader-load-status",
+        "data-reader-inline-read",
         "id=\"prev-page\"",
         "id=\"next-page\"",
         "class=\"mark-read-form\"",
         "id=\"term-panel\"",
     ] {
-        assert!(reader.contains(hook), "missing hook in reader.html: {hook}");
+        assert!(
+            all.contains(hook),
+            "missing reader hook in reader/page/footer templates: {hook}"
+        );
     }
     let paragraphs = include_str!("../templates/partials/reader_paragraphs.html");
     assert!(

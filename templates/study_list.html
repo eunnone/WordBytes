@@ -12,19 +12,17 @@
 </div>
 
 <nav class="study-scope-switch" aria-label="{{ lang.pick("Study list scope", "Bereich der Lernliste") }}">
-  <a class="vocab-tab{% if !book_scope %} active{% endif %}" href="/study-list" aria-current="{% if !book_scope %}page{% else %}false{% endif %}">{{ lang.pick("Whole library", "Gesamte Bibliothek") }}</a>
-  <form class="study-book-picker" method="get" action="/study-list">
-    <label class="inline-field">{{ lang.pick("By book", "Nach Buch") }}
-      <select name="book" data-study-book-select>
-        <option value="">{{ lang.pick("Choose a book…", "Buch wählen…") }}</option>
-        {% for book in books %}
-        <option value="{{ book.id }}"{% if book.selected %} selected{% endif %}>{{ book.title }}</option>
-        {% endfor %}
-      </select>
-    </label>
+  <a class="vocab-tab{% if !book_scope %} active{% endif %}" href="/study-list"{% if !book_scope %} aria-current="page"{% endif %}>{{ lang.pick("Whole library", "Gesamte Bibliothek") }}</a>
+  <form class="study-book-picker{% if book_scope %} active{% endif %}" method="get" action="/study-list">
+    <label class="study-book-label" for="study-book-select">{{ lang.pick("By book", "Nach Buch") }}</label>
+    <select id="study-book-select" name="book" data-study-book-select>
+      <option value="">{{ lang.pick("Choose a book…", "Buch wählen…") }}</option>
+      {% for book in books %}
+      <option value="{{ book.id }}"{% if book.selected %} selected{% endif %}>{{ book.title }}</option>
+      {% endfor %}
+    </select>
     <noscript><button class="button small" type="submit">{{ lang.pick("Show", "Anzeigen") }}</button></noscript>
   </form>
-  {% if book_scope %}<span class="hint">{{ book_title }}</span>{% endif %}
 </nav>
 
 {% if book_scope %}

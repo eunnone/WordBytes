@@ -29,9 +29,31 @@ pub(crate) struct ReaderTemplate {
     pub(crate) has_prev_chapter: bool,
     pub(crate) next_chapter_url: String,
     pub(crate) has_next_chapter: bool,
+    pub(crate) show_chapter_heading: bool,
+    pub(crate) include_footer: bool,
+    pub(crate) show_page_nav: bool,
     pub(crate) peek: bool,
     pub(crate) lang: Lang,
     pub(crate) shortcuts: Shortcuts,
+    pub(crate) hover_meaning: bool,
+}
+
+#[derive(Template)]
+#[template(path = "partials/reader_page.html")]
+pub(crate) struct ReaderPageSectionTemplate {
+    pub(crate) page: ReaderPage,
+    pub(crate) prev_url: String,
+    pub(crate) has_prev: bool,
+    pub(crate) next_url: String,
+    pub(crate) has_next: bool,
+    pub(crate) prev_chapter_url: String,
+    pub(crate) has_prev_chapter: bool,
+    pub(crate) next_chapter_url: String,
+    pub(crate) has_next_chapter: bool,
+    pub(crate) show_chapter_heading: bool,
+    pub(crate) include_footer: bool,
+    pub(crate) show_page_nav: bool,
+    pub(crate) lang: Lang,
     pub(crate) hover_meaning: bool,
 }
 

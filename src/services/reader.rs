@@ -60,6 +60,8 @@ pub struct ReaderPage {
     pub next_page: Option<i64>,
     pub read_at: Option<String>,
     pub chapter: Option<ChapterView>,
+    /// First page of the current chapter, when the text has chapters.
+    pub chapter_start: Option<i64>,
     pub chapters: Vec<ChapterView>,
     pub chapter_count: i64,
     /// True for the one-page onboarding Guide Book (smaller, wider reader layout).
@@ -152,6 +154,7 @@ pub fn load_reader_page(
         })
         .collect::<Vec<_>>();
     let chapter = current_index.map(|index| chapter_views[index].clone());
+    let chapter_start = chapter.as_ref().map(|chapter| chapter.start_page);
     let chapter_count = chapter_views.len() as i64;
     let prev_chapter_page = current_index
         .and_then(|index| index.checked_sub(1))
@@ -173,6 +176,7 @@ pub fn load_reader_page(
         next_page,
         read_at: page.read_at,
         chapter,
+        chapter_start,
         chapters: chapter_views,
         chapter_count,
         prev_chapter_page,

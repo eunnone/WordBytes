@@ -39,6 +39,8 @@
       if (focus === "on") { root.setAttribute("data-reader-focus", "on"); }
       var chaptersSidebar = pick("wordbytes.reader.chaptersSidebar", ["on", "off"]);
       if (chaptersSidebar === "on") { root.setAttribute("data-chapters-sidebar", "on"); }
+      var readerMode = read("wordbytes.reader.mode");
+      if (readerMode === "scroll") { root.setAttribute("data-reader-mode", "scroll"); }
     })();
   </script>
   <link rel="stylesheet" href="/static/app.css">

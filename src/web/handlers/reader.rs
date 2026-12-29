@@ -1,6 +1,7 @@
 //! Handler for the reader, the vocabulary panel, and marking as read.
 
 use axum::extract::{Path, Query, State};
+use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use axum::Json;
 use serde::{Deserialize, Serialize};
@@ -11,7 +12,7 @@ use crate::repo::TextRepo;
 use crate::services::load_reader_page;
 use crate::web::error::{render_with_lang as render, with_conn_lang, AppError};
 use crate::web::state::AppState;
-use crate::web::views::ReaderTemplate;
+use crate::web::views::{ReaderPageSectionTemplate, ReaderTemplate};
 
 pub use crate::web::handlers::page_edit::{edit_page_form, mark_page_read, save_page_edit};
 pub(crate) use crate::web::handlers::reader_panel::link_error_message;
@@ -29,23 +30,32 @@ pub struct ReaderParams {
     pub no_progress: Option<String>,
     /// Optional source marker (e.g. `review`).
     pub from: Option<String>,
+    /// `?heading=1`: a continuous-scroll fragment should include its chapter
+    /// heading even when it is not the chapter's first page (used when a
+    /// previously loaded page is restored).
+    pub heading: Option<String>,
 }
 
 impl ReaderParams {
+    fn truthy(value: &Option<String>) -> bool {
+        value.as_deref().is_some_and(|raw| {
+            crate::web::forms::is_truthy(raw) || crate::web::forms::checkbox_checked(raw)
+        })
+    }
+
     /// True when this page view must not count as reading progress.
     pub fn is_peek(&self) -> bool {
-        let truthy = |value: &Option<String>| {
-            value.as_deref().is_some_and(|raw| {
-                crate::web::forms::is_truthy(raw) || crate::web::forms::checkbox_checked(raw)
-            })
-        };
-        truthy(&self.peek)
-            || truthy(&self.preview)
-            || truthy(&self.no_progress)
+        Self::truthy(&self.peek)
+            || Self::truthy(&self.preview)
+            || Self::truthy(&self.no_progress)
             || self
                 .from
                 .as_deref()
                 .is_some_and(|value| matches!(value.trim(), "review" | "sentences" | "anki"))
+    }
+
+    fn show_heading(&self) -> bool {
+        Self::truthy(&self.heading)
     }
 }
 
@@ -110,6 +120,44 @@ pub async fn reader_page(
         ));
     };
 
+    let links = reader_page_links(&page, peek);
+    let show_chapter_heading = page.chapter.is_some();
+    render(
+        ReaderTemplate {
+            page,
+            prev_url: links.prev_url,
+            has_prev: links.has_prev,
+            next_url: links.next_url,
+            has_next: links.has_next,
+            prev_chapter_url: links.prev_chapter_url,
+            has_prev_chapter: links.has_prev_chapter,
+            next_chapter_url: links.next_chapter_url,
+            has_next_chapter: links.has_next_chapter,
+            show_chapter_heading,
+            include_footer: true,
+            show_page_nav: true,
+            peek,
+            lang,
+            shortcuts: state.shortcuts(),
+            hover_meaning: state.hover_meaning(),
+        },
+        lang,
+    )
+    .await
+}
+
+struct ReaderPageLinks {
+    prev_url: String,
+    has_prev: bool,
+    next_url: String,
+    has_next: bool,
+    prev_chapter_url: String,
+    has_prev_chapter: bool,
+    next_chapter_url: String,
+    has_next_chapter: bool,
+}
+
+fn reader_page_links(page: &crate::services::ReaderPage, peek: bool) -> ReaderPageLinks {
     let suffix = if peek { "?peek=1" } else { "" };
     let prev_url = page
         .prev_page
@@ -119,8 +167,6 @@ pub async fn reader_page(
         .next_page
         .map(|number| format!("/texts/{}/pages/{number}{suffix}", page.text_id))
         .unwrap_or_default();
-    let has_prev = page.prev_page.is_some();
-    let has_next = page.next_page.is_some();
     let prev_chapter_url = page
         .prev_chapter_page
         .map(|number| format!("/texts/{}/pages/{number}{suffix}", page.text_id))
@@ -129,28 +175,100 @@ pub async fn reader_page(
         .next_chapter_page
         .map(|number| format!("/texts/{}/pages/{number}{suffix}", page.text_id))
         .unwrap_or_default();
-    let has_prev_chapter = page.prev_chapter_page.is_some();
-    let has_next_chapter = page.next_chapter_page.is_some();
+    ReaderPageLinks {
+        prev_url,
+        has_prev: page.prev_page.is_some(),
+        next_url,
+        has_next: page.next_page.is_some(),
+        prev_chapter_url,
+        has_prev_chapter: page.prev_chapter_page.is_some(),
+        next_chapter_url,
+        has_next_chapter: page.next_chapter_page.is_some(),
+    }
+}
 
-    render(
-        ReaderTemplate {
-            page,
-            prev_url,
-            has_prev,
-            next_url,
-            has_next,
-            prev_chapter_url,
-            has_prev_chapter,
-            next_chapter_url,
-            has_next_chapter,
-            peek,
+/// Side-effect-free HTML fragment for one page, used by continuous reading.
+pub async fn reader_page_fragment(
+    State(state): State<AppState>,
+    Path((id, page_number)): Path<(i64, i64)>,
+    Query(params): Query<ReaderParams>,
+) -> Result<Html<String>, AppError> {
+    let lang = state.lang();
+    let peek = params.is_peek();
+    let heading_requested = params.show_heading();
+    let page = with_conn_lang(&state, lang, move |conn| {
+        Ok(load_reader_page(conn, id, page_number)?)
+    })
+    .await?;
+    let Some(page) = page else {
+        return Err(AppError::not_found(
             lang,
-            shortcuts: state.shortcuts(),
+            match lang {
+                Lang::En => format!("Page {page_number} of text {id} was not found."),
+                Lang::De => format!("Seite {page_number} von Text {id} wurde nicht gefunden."),
+            },
+        ));
+    };
+    let links = reader_page_links(&page, peek);
+    let show_chapter_heading =
+        heading_requested || page.chapter_start == Some(page.page_number);
+    render(
+        ReaderPageSectionTemplate {
+            include_footer: page.next_page.is_none(),
+            page,
+            prev_url: links.prev_url,
+            has_prev: links.has_prev,
+            next_url: links.next_url,
+            has_next: links.has_next,
+            prev_chapter_url: links.prev_chapter_url,
+            has_prev_chapter: links.has_prev_chapter,
+            next_chapter_url: links.next_chapter_url,
+            has_next_chapter: links.has_next_chapter,
+            show_chapter_heading,
+            show_page_nav: false,
+            lang,
             hover_meaning: state.hover_meaning(),
         },
         lang,
     )
     .await
+}
+
+/// Records that a page became the reader's active page in continuous mode.
+/// Prefetched fragments stay side-effect-free until this is called.
+pub async fn visit_reader_page(
+    State(state): State<AppState>,
+    Path((id, page_number)): Path<(i64, i64)>,
+) -> Result<StatusCode, AppError> {
+    let lang = state.lang();
+    let visited = with_conn_lang(&state, lang, move |conn| {
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        if TextRepo::new(&tx).get_page(id, page_number)?.is_none() {
+            return Ok(false);
+        }
+        let now = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+        let previous = TextRepo::new(&tx)
+            .get(id)?
+            .map(|record| record.current_page)
+            .unwrap_or(0);
+        if page_number > previous && previous >= 1 {
+            crate::services::complete_page_if_due(&tx, id, previous, &now)?;
+        }
+        TextRepo::new(&tx).touch_read(id, page_number, &now)?;
+        tx.commit()?;
+        Ok(true)
+    })
+    .await?;
+    if !visited {
+        return Err(AppError::not_found(
+            lang,
+            match lang {
+                Lang::En => format!("Page {page_number} of text {id} was not found."),
+                Lang::De => format!("Seite {page_number} von Text {id} wurde nicht gefunden."),
+            },
+        ));
+    }
+    Ok(StatusCode::NO_CONTENT)
 }
 
 /// One restored family member in the JSON undo response.

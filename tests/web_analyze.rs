@@ -16,6 +16,14 @@ async fn analyze_page_shows_rows_and_defaults_to_unknown_min_five() {
     assert!(body.contains("Gesamte Bibliothek"), "scope switch missing: {body}");
     assert!(body.contains("Beispiel"), "book title missing: {body}");
     assert!(
+        body.contains("class=\"study-book-picker active\""),
+        "book picker missing active scope state: {body}"
+    );
+    assert!(
+        !body.contains("<span class=\"hint\">Beispiel</span>"),
+        "scope switch repeats the selected book title: {body}"
+    );
+    assert!(
         !body.contains("Häufigste Wörter in diesem Buch"),
         "body: {body}"
     );

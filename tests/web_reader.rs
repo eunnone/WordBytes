@@ -1817,6 +1817,126 @@ async fn reader_renders_prev_next_links_for_keyboard_shortcuts() {
 }
 
 #[tokio::test]
+async fn continuous_mode_is_offered_only_for_normal_multi_page_books() {
+    let t = test_app().await;
+    {
+        let mut conn = t.state.pool.get().unwrap();
+        import_text(&mut conn, "Zwei Seiten", "Eins zwei. Drei vier.", 2).unwrap();
+    }
+    let (_s, _h, body) = send(router(t.state.clone()), get("/texts/1/pages/1")).await;
+    assert!(body.contains("data-reader-mode-select"), "body: {body}");
+    assert!(body.contains("data-reader-stream"), "body: {body}");
+    assert!(
+        body.contains("data-continuous-available=\"true\""),
+        "body: {body}"
+    );
+    let (_s, _h, peek) = send(router(t.state), get("/texts/1/pages/1?peek=1")).await;
+    assert!(
+        !peek.contains("data-reader-mode-select"),
+        "peek reader must not offer continuous mode: {peek}"
+    );
+    assert!(
+        peek.contains("data-continuous-available=\"false\""),
+        "peek reader stream must stay inactive: {peek}"
+    );
+
+    let single = seeded_reader_app().await;
+    let (_s, _h, one_page) = send(router(single.state), get("/texts/1/pages/1")).await;
+    assert!(
+        !one_page.contains("data-reader-mode-select"),
+        "single-page reader must not offer continuous mode: {one_page}"
+    );
+    assert!(
+        one_page.contains("data-continuous-available=\"false\""),
+        "single-page stream must stay inactive: {one_page}"
+    );
+}
+
+#[tokio::test]
+async fn continuous_fragments_are_side_effect_free_until_visited() {
+    let t = test_app().await;
+    {
+        let mut conn = t.state.pool.get().unwrap();
+        import_text(&mut conn, "Zwei Seiten", "Eins zwei. Drei vier.", 2).unwrap();
+    }
+    // Opening page 1 normally is the active visit.
+    let (_s, _h, _body) = send(router(t.state.clone()), get("/texts/1/pages/1")).await;
+
+    // Prefetching the next fragment must not move progress or read the page.
+    let (status, _h, fragment) =
+        send(router(t.state.clone()), get("/texts/1/pages/2/fragment")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(fragment.contains("data-reader-page"), "fragment: {fragment}");
+    assert!(fragment.contains("data-page-number=\"2\""), "fragment: {fragment}");
+    assert!(!fragment.contains("class=\"reader-toolbar\""), "fragment: {fragment}");
+    assert!(!fragment.contains("id=\"term-panel\""), "fragment: {fragment}");
+    {
+        let conn = t.state.pool.get().unwrap();
+        let current: i64 = conn
+            .query_row("SELECT current_page FROM texts WHERE id=1", [], |row| row.get(0))
+            .unwrap();
+        let (read_at, seconds): (Option<String>, i64) = conn
+            .query_row(
+                "SELECT read_at, seconds_viewed FROM pages WHERE text_id=1 AND page_number=2",
+                [],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(current, 1, "fragment prefetch changed current_page");
+        assert!(read_at.is_none(), "fragment prefetch marked page 2 read");
+        assert_eq!(seconds, 0, "fragment prefetch counted reading time");
+    }
+
+    // Becoming the active page is what records progress.
+    let (status, _h, _body) = send(
+        router(t.state.clone()),
+        post_form("/texts/1/pages/2/visit", ""),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let conn = t.state.pool.get().unwrap();
+    let current: i64 = conn
+        .query_row("SELECT current_page FROM texts WHERE id=1", [], |row| row.get(0))
+        .unwrap();
+    assert_eq!(current, 2);
+}
+
+#[tokio::test]
+async fn inline_page_read_returns_json_updates_without_redirect() {
+    let t = seeded_reader_app().await;
+    let mut req = post_form("/texts/1/pages/1/read", "set_unknowns_known=true");
+    req.headers_mut()
+        .insert("accept", "application/json".parse().unwrap());
+    let (status, _headers, body) = send(router(t.state.clone()), req).await;
+    assert_eq!(status, StatusCode::OK);
+    let json: serde_json::Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(json["ok"], true);
+    assert_eq!(json["next_page"], 1);
+    let updates = json["updates"].as_array().unwrap();
+    assert!(
+        updates
+            .iter()
+            .any(|update| update["key"] == "baum" && update["status"] == "status-known"),
+        "unknown words should be reported as known: {json}"
+    );
+    let conn = t.state.pool.get().unwrap();
+    let read_at: Option<String> = conn
+        .query_row(
+            "SELECT read_at FROM pages WHERE text_id=1 AND page_number=1",
+            [],
+            |row| row.get(0),
+        )
+        .unwrap();
+    assert!(read_at.is_some());
+    let baum: i64 = conn
+        .query_row("SELECT status FROM terms WHERE text_lc='baum'", [], |row| {
+            row.get(0)
+        })
+        .unwrap();
+    assert_eq!(baum, 2);
+}
+
+#[tokio::test]
 async fn single_page_reader_has_no_page_jump_control() {
     let t = seeded_reader_app().await;
     let (_s, _h, body) = send(router(t.state), get("/texts/1/pages/1")).await;

@@ -28,6 +28,14 @@ pub fn router(state: AppState) -> Router {
         .route("/texts/{id}/analyze", get(handlers::analyze::analyze_redirect))
         .route("/texts/{id}/pages/{n}", get(handlers::reader::reader_page))
         .route(
+            "/texts/{id}/pages/{n}/fragment",
+            get(handlers::reader::reader_page_fragment),
+        )
+        .route(
+            "/texts/{id}/pages/{n}/visit",
+            post(handlers::reader::visit_reader_page),
+        )
+        .route(
             "/texts/{id}/pages/{n}/read",
             post(handlers::reader::mark_page_read),
         )
