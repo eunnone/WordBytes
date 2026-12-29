@@ -27,7 +27,7 @@ Word forms such as Häuser and Haus are matched automatically.
 DOWNLOAD AND START
 ------------------
 
-1. Download the latest WordBytes-...-win64.zip file from the Releases page.
+1. Download the latest WordBytes-...-windows.zip file from the Releases page.
 2. Extract the whole zip folder somewhere convenient, for example
    Documents\WordBytes. Keep all files and folders together.
 3. Double-click wordbytes.exe.

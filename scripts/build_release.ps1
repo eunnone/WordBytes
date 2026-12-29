@@ -4,7 +4,7 @@
     Build a self-contained WordBytes Windows release folder and zip.
 
 .DESCRIPTION
-    Produces dist\WordBytes-v<Version>-win64\ and .zip containing:
+    Produces dist\WordBytes-v<Version>-windows\ and .zip containing:
       - wordbytes.exe (release build)
       - data\wordbytes.seed.db (vocabulary kept, statuses reset, user data cleared)
       - lemmatizer\python\ (embedded CPython + spaCy + German model, default MD)
@@ -98,7 +98,7 @@ try {
         if (-not $match.Success) { throw "Could not read version from Cargo.toml" }
         $Version = $match.Groups[1].Value
     }
-    $releaseName = "WordBytes-v$Version-win64"
+    $releaseName = "WordBytes-v$Version-windows"
     $outputRoot = Join-Path $repoRoot $OutputDir
     $stage = Join-Path $outputRoot $releaseName
     $zipPath = Join-Path $outputRoot "$releaseName.zip"

@@ -160,11 +160,11 @@ jobs:
           curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases?per_page=20" \
             -o "$RUNNER_TEMP/releases.json"
-          url="$(jq -r '[.[] | .assets[] | select(.name | endswith("win64.zip"))][0].browser_download_url // empty' "$RUNNER_TEMP/releases.json")"
+          url="$(jq -r '[.[] | .assets[] | select(.name | (endswith("-windows.zip") or endswith("-win64.zip")))][0].browser_download_url // empty' "$RUNNER_TEMP/releases.json")"
           if [ -n "$url" ]; then
             echo "Fetching starter vocabulary from $url"
-            curl -fL --retry 3 "$url" -o "$RUNNER_TEMP/win64.zip"
-            python3 - "$RUNNER_TEMP/win64.zip" "$seed" <<'PY'
+            curl -fL --retry 3 "$url" -o "$RUNNER_TEMP/windows-release.zip"
+            python3 - "$RUNNER_TEMP/windows-release.zip" "$seed" <<'PY'
           import sys
           import zipfile
 
@@ -179,7 +179,7 @@ jobs:
           PY
             echo "WORDBYTES_SEED_SOURCE=$seed" >> "$GITHUB_ENV"
           else
-            echo "No win64 release seed found; building a package with an empty vocabulary."
+            echo "No Windows release seed found; building a package with an empty vocabulary."
             echo "WORDBYTES_SEED_SOURCE=" >> "$GITHUB_ENV"
           fi
 

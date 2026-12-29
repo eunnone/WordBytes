@@ -42,7 +42,7 @@ For the full feature reference, see [FEATURES.md](FEATURES.md).
 
 ### Windows
 
-1. Download the latest `WordBytes-v<version>-win64.zip` from GitHub Releases.
+1. Download the latest `WordBytes-v<version>-windows.zip` from GitHub Releases.
 2. Extract the zip folder somewhere convenient and double-click
    `wordbytes.exe`.
 3. Your browser opens at http://localhost:8787/ (if not, open it yourself).
@@ -125,7 +125,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1 -Version 0.1.
 ```
 
 This runs the tests and release build, creates a clean seed database, bundles
-the cached lemmatizer runtime, and writes `dist\WordBytes-v<version>-win64.zip`
+the cached lemmatizer runtime, and writes `dist\WordBytes-v<version>-windows.zip`
 with a `.sha256` checksum. Use `-SkipTests`, `-SkipBuild`, `-SkipLemmatizer`,
 or `-RefreshLemmatizer` to adjust the build.
 
