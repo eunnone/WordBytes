@@ -10,7 +10,8 @@ use askama::Template;
 use crate::i18n::Lang;
 use crate::repo::{TextDifficulty, TextSummary, TextWordStats};
 use crate::services::{
-    ImportSummary, PlayerCueView, QuickLookupView, ReaderPage, SubtitleCue, TermPanelView,
+    CompoundPartView, ImportSummary, PlayerCueView, QuickLookupView, ReaderPage, SubtitleCue,
+    TermPanelView,
 };
 use crate::shortcuts::Shortcuts;
 use crate::web::handlers::library::LibraryRow;
@@ -77,6 +78,12 @@ pub(crate) struct TermPanelTemplate {
 pub(crate) struct QuickLookupTemplate {
     pub(crate) lookup: QuickLookupView,
     pub(crate) lang: Lang,
+}
+
+#[derive(Template)]
+#[template(path = "partials/compound_hover.html")]
+pub(crate) struct CompoundHoverTemplate {
+    pub(crate) parts: Vec<CompoundPartView>,
 }
 
 /// Display form of a CEFR half level, such as `B1.2`.

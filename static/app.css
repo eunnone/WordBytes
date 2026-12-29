@@ -2574,6 +2574,26 @@ textarea {
   justify-content: flex-end;
 }
 
+/* Plain-hover compound hint (reader): compact preview of stored compound
+   parts for words without a hover meaning. */
+
+.compound-hover-tip {
+  position: fixed;
+  z-index: 55;
+  max-width: min(24rem, calc(100vw - 16px));
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  pointer-events: none;
+}
+
+.compound-hover-tip[hidden] {
+  display: none;
+}
+
 /* Help panel toggled from the navigation (? button). */
 
 .help-panel {

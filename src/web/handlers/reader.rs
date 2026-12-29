@@ -16,8 +16,8 @@ use crate::web::views::ReaderTemplate;
 pub use crate::web::handlers::page_edit::{edit_page_form, mark_page_read, save_page_edit};
 pub(crate) use crate::web::handlers::reader_panel::link_error_message;
 pub use crate::web::handlers::reader_panel::{
-    base_suggestions, create_term, delete_term, detach_term_parent, quick_lookup, quick_status,
-    set_term_parent, term_panel, term_panel_by_key, update_status, update_term,
+    base_suggestions, compound_hint, create_term, delete_term, detach_term_parent, quick_lookup,
+    quick_status, set_term_parent, term_panel, term_panel_by_key, update_status, update_term,
 };
 
 /// Query flags of the reader page.
@@ -80,7 +80,7 @@ pub async fn reader_page(
     let lang = state.lang();
     let peek = params.is_peek();
     let page = with_conn_lang(&state, lang, move |conn| {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let page = load_reader_page(&tx, id, page_number)?;
         if let Some(page) = &page {
             if !peek {

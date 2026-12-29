@@ -302,7 +302,7 @@ pub async fn new_term_form(State(state): State<AppState>) -> Result<Html<String>
 pub async fn cleanup_unknown_terms(State(state): State<AppState>) -> Result<Redirect, AppError> {
     let lang = state.lang();
     let removed = with_conn_lang(&state, lang, move |conn| {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let removed = TermRepo::new(&tx).delete_untouched_unknowns()?;
         if removed > 0 {
             crate::services::library_stats::mark_all_texts_dirty(&tx, true, true)?;
@@ -494,7 +494,7 @@ pub async fn bulk_status(
             form.term_ids
         };
         if !ids.is_empty() {
-            let tx = conn.transaction()?;
+            let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
             let snapshot = crate::services::families::snapshot_statuses(&tx, &ids)?;
             crate::repo::HistoryRepo::new(&tx).record("bulk_status", &snapshot)?;
             crate::services::families::set_status_for_ids(&tx, &ids, status)?;

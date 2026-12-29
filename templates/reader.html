@@ -134,7 +134,7 @@
       <p class="guide-shortcuts-note">You can change these shortcuts at any time in <strong>Settings</strong>.</p>
       <p class="guide-try"><strong>Try it:</strong> hover over a repeated word like <strong>Hund</strong> or <strong>Katze</strong> and press <kbd>{{ shortcuts.learning }}</kbd> to watch all copies update together.</p>
       <div class="guide-story-card">
-        <article class="reader-text reader-guide-story" data-guide-story>
+        <article class="reader-text reader-guide-story" data-guide-story{% if hover_meaning %} data-hover-compound="on"{% endif %}>
           {% include "partials/reader_paragraphs.html" %}
         </article>
       </div>
@@ -142,7 +142,7 @@
       <p class="guide-finish"><strong>Already know common German words?</strong> Open <strong>Vocabulary → Frequency</strong> and use <strong>Starting level</strong> to mark them as Known.</p>
     </section>
     {% else %}
-    <article class="reader-text">
+    <article class="reader-text"{% if hover_meaning %} data-hover-compound="on"{% endif %}>
       {% include "partials/reader_paragraphs.html" %}
     </article>
     {% endif %}

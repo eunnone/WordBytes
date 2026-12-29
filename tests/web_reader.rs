@@ -35,6 +35,10 @@ async fn turning_hover_meaning_off_removes_only_the_plain_hover_tooltip() {
         body.contains("title=\"house\""),
         "default hover tooltip: {body}"
     );
+    assert!(
+        body.contains("data-hover-compound=\"on\""),
+        "compound hover should default on: {body}"
+    );
 
     let (status, _h, _) = send(
         router(t.state.clone()),
@@ -47,6 +51,10 @@ async fn turning_hover_meaning_off_removes_only_the_plain_hover_tooltip() {
     assert!(
         !body.contains("title=\"house\""),
         "tooltip should be gone: {body}"
+    );
+    assert!(
+        !body.contains("data-hover-compound=\"on\""),
+        "compound hover should be off: {body}"
     );
     // The word still links to its panel, and the deliberate quick lookup
     // (hover + modifier key) still shows the meaning.
@@ -72,6 +80,10 @@ async fn turning_hover_meaning_off_removes_only_the_plain_hover_tooltip() {
     assert!(
         body.contains("title=\"house\""),
         "tooltip should return: {body}"
+    );
+    assert!(
+        body.contains("data-hover-compound=\"on\""),
+        "compound hover should return: {body}"
     );
 }
 
@@ -710,6 +722,75 @@ async fn compound_hint_lists_stored_parts() {
         body.contains("compound-part-dot status-known"),
         "known part dot missing: {body}"
     );
+}
+
+#[tokio::test]
+async fn compound_hover_hint_returns_compact_parts() {
+    let t = seeded_reader_app().await;
+    seed_terms(
+        &t,
+        &[
+            ("Bahn", "railway", Some(800), Status::Known),
+            ("Hof", "yard", Some(1_200), Status::Unknown),
+        ],
+    )
+    .await;
+    let (_s, _h, body) = send(
+        router(t.state),
+        get("/terms/compound-hint?key=bahnhof&text=Bahnhof"),
+    )
+    .await;
+    assert!(body.contains(">Bahn</strong>"), "body: {body}");
+    assert!(body.contains(">Hof</strong>"), "body: {body}");
+    assert!(body.contains("railway"), "body: {body}");
+    assert!(body.contains("compound-part-dot status-known"), "body: {body}");
+    assert!(
+        !body.contains("Zusammengesetztes Nomen:"),
+        "hover hint should stay compact: {body}"
+    );
+}
+
+#[tokio::test]
+async fn compound_hover_hint_is_empty_for_ignored_and_non_candidates() {
+    let t = seeded_reader_app().await;
+    seed_terms(
+        &t,
+        &[
+            ("Bahn", "railway", None, Status::Known),
+            ("Hof", "yard", None, Status::Unknown),
+            ("Bahnhof", "station", None, Status::Ignored),
+        ],
+    )
+    .await;
+
+    let (status, _h, body) = send(
+        router(t.state.clone()),
+        get("/terms/compound-hint?key=bahnhof&text=Bahnhof"),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT, "body: {body}");
+    assert!(body.is_empty(), "ignored word body: {body}");
+
+    let (status, _h, _) = send(
+        router(t.state.clone()),
+        get("/terms/compound-hint?key=bahnhof&text=bahnhof"),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+
+    let (status, _h, _) = send(
+        router(t.state.clone()),
+        get("/terms/compound-hint?key=haus&text=Haus"),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+
+    let (status, _h, _) = send(
+        router(t.state),
+        get("/terms/compound-hint?key=&text="),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
 }
 
 #[tokio::test]

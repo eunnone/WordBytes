@@ -14,3 +14,5 @@ __pycache__/
 /ui-screenshots/
 /.release-cache/
 /dist/
+/build.bat
+/build-fast.bat

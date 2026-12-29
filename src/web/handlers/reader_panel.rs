@@ -16,7 +16,7 @@ use crate::text::{normalize_key, normalize_text};
 use crate::web::error::{render_with_lang as render, with_conn_lang, AppError};
 use crate::web::forms::{parse_frequency_rank, parse_status};
 use crate::web::state::AppState;
-use crate::web::views::{QuickLookupTemplate, TermPanelTemplate};
+use crate::web::views::{CompoundHoverTemplate, QuickLookupTemplate, TermPanelTemplate};
 
 /// Form for updating an existing vocabulary entry.
 #[derive(Debug, Deserialize)]
@@ -143,6 +143,14 @@ pub struct QuickLookupQuery {
     pub sentence_index: Option<usize>,
     #[serde(default)]
     pub text_id: Option<i64>,
+}
+
+/// Query parameters for the plain-hover compound hint.
+#[derive(Debug, Deserialize)]
+pub struct CompoundHintQuery {
+    pub key: String,
+    #[serde(default)]
+    pub text: String,
 }
 
 /// Query parameters for base-word autocomplete.
@@ -290,6 +298,33 @@ pub async fn quick_lookup(
     render(QuickLookupTemplate { lookup, lang }, lang).await
 }
 
+/// Shows the compact compound-noun hint for a plainly hovered reader word.
+/// Returns an empty 204 response when no stored-part split exists.
+pub async fn compound_hint(
+    State(state): State<AppState>,
+    Query(query): Query<CompoundHintQuery>,
+) -> Result<Response, AppError> {
+    let lang = state.lang();
+    let key = normalize_key(&query.key);
+    if key.is_empty() {
+        return Err(AppError::bad_request(
+            lang,
+            lang.pick("Missing word.", "Wort fehlt."),
+        ));
+    }
+    let surface = normalize_text(&query.text);
+    let parts = with_conn_lang(&state, lang, move |conn| {
+        crate::services::compound_hover_hint(conn, &key, &surface, lang)
+    })
+    .await?;
+    let Some(parts) = parts else {
+        return Ok(StatusCode::NO_CONTENT.into_response());
+    };
+    Ok(render(CompoundHoverTemplate { parts }, lang)
+        .await?
+        .into_response())
+}
+
 /// Returns JSON suggestions of existing base words for a typed prefix.
 /// The query is debounced by the client and answered from an indexed prefix
 /// range; forms are not offered as base words.
@@ -347,7 +382,7 @@ pub async fn delete_term(
 ) -> Result<Html<String>, AppError> {
     let lang = state.lang();
     let deleted = with_conn_lang(&state, lang, move |conn| {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         if TermRepo::new(&tx).find_by_ids(&[id])?.is_empty() {
             return Ok(false);
         }
@@ -385,7 +420,7 @@ pub async fn update_term(
     let sentence = form.sentence.clone();
     let sentence_index = form.sentence_index;
     let panel = with_conn_lang(&state, lang, move |conn| {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let conn = &tx;
         let repo = TermRepo::new(conn);
         let Some(existing) = repo.find_by_ids(&[id])?.into_iter().next() else {
@@ -609,7 +644,7 @@ pub async fn update_status(
         ));
     };
     let result = with_conn_lang(&state, lang, move |conn| {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let (previous, term) = {
             let repo = TermRepo::new(&tx);
             let Some(existing) = repo.find_by_ids(&[id])?.into_iter().next() else {
@@ -690,7 +725,7 @@ pub async fn quick_status(
     };
 
     let (previous, term) = with_conn_lang(&state, lang, move |conn| {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let repo = TermRepo::new(&tx);
         let (id, previous) = match repo.find_by_lc(&key)? {
             Some(term) => {
@@ -746,7 +781,7 @@ pub async fn set_term_parent(
     let sentence = form.sentence.clone();
     let sentence_index = form.sentence_index;
     let result = with_conn_lang(&state, lang, move |conn| {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let conn = &tx;
         let repo = TermRepo::new(conn);
         let Some(term) = repo.find_by_ids(&[id])?.into_iter().next() else {
@@ -838,7 +873,7 @@ pub async fn detach_term_parent(
     let sentence = form.sentence;
     let sentence_index = form.sentence_index;
     let panel = with_conn_lang(&state, lang, move |conn| {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let conn = &tx;
         let repo = TermRepo::new(conn);
         if repo.find_by_ids(&[id])?.is_empty() {

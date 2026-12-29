@@ -49,3 +49,11 @@ tower = { version = "0.5", features = ["util"] }
 
 [profile.release]
 strip = true
+
+# Keep dev/test artifacts small: line tables only for backtraces, no debug
+# info for dependencies. Test inherits these settings from dev.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

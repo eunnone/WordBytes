@@ -2,6 +2,7 @@
 
 pub mod analyze;
 pub mod csv;
+pub mod ext;
 pub mod help;
 pub mod lab;
 pub mod lemmatize;

@@ -59,6 +59,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/terms/panel", get(handlers::reader::term_panel_by_key))
         .route("/terms/quick-lookup", get(handlers::reader::quick_lookup))
+        .route("/terms/compound-hint", get(handlers::reader::compound_hint))
         .route(
             "/terms/base-suggestions",
             get(handlers::reader::base_suggestions),
@@ -170,6 +171,23 @@ pub fn router(state: AppState) -> Router {
         .route("/lab/review/suspend", post(handlers::lab::review::suspend))
         .route("/lab/review/enroll", post(handlers::lab::review::enroll))
         .route("/static/{*path}", get(static_asset))
+        .merge(
+            Router::new()
+                .route(
+                    "/api/ext/tokenize",
+                    post(handlers::ext::tokenize)
+                        .layer(DefaultBodyLimit::max(2 * 1024 * 1024)),
+                )
+                .route("/api/ext/panel", get(handlers::ext::panel))
+                .route("/api/ext/quick-lookup", get(handlers::ext::quick_lookup_ext))
+                .route("/api/ext/terms", post(handlers::ext::create_term_ext))
+                .route("/api/ext/terms/{id}", post(handlers::ext::update_term_ext))
+                .route(
+                    "/api/ext/quick-status",
+                    post(handlers::ext::quick_status_ext),
+                )
+                .layer(axum::middleware::from_fn(handlers::ext::ext_cors)),
+        )
         .fallback(unknown_route)
         .with_state(state)
 }

@@ -373,7 +373,7 @@ pub async fn record_reading_time(
     let day = now.format("%Y-%m-%d").to_string();
     let updated_at = now.to_rfc3339_opts(SecondsFormat::Secs, true);
     match with_conn(&state.pool, move |conn| {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         if seconds > 0 {
             StatsRepo::new(&tx).add_reading_seconds(&day, seconds, &updated_at)?;
         }

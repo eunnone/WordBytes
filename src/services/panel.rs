@@ -865,6 +865,22 @@ pub(crate) fn find_base_hint(
     Ok(None)
 }
 
+/// Builds the compact compound hint used by plain hover in the reader.
+/// Ignored words stay hint-free, matching the panel and quick lookup.
+pub fn compound_hover_hint(
+    conn: &rusqlite::Connection,
+    word_lc: &str,
+    surface: &str,
+    lang: Lang,
+) -> anyhow::Result<Option<Vec<CompoundPartView>>> {
+    if let Some(term) = TermRepo::new(conn).find_by_lc(word_lc)? {
+        if term.status == Status::Ignored {
+            return Ok(None);
+        }
+    }
+    compound_hint_view(conn, word_lc, surface, lang)
+}
+
 /// Builds the template-friendly compound hint for an unknown word.
 pub(crate) fn compound_hint_view(
     conn: &rusqlite::Connection,

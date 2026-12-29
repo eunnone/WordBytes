@@ -82,7 +82,10 @@ pub use frequency::{
     MarkKnownPreview, MarkKnownResult, MarkKnownScope, FREQUENCY_BLOCK_COUNT,
     FREQUENCY_GROUP_SIZE, FREQUENCY_WORD_LIMIT,
 };
-pub use panel::{article_for_gender, build_panel, panel_view, PanelTarget, TermPanelView};
+pub use panel::{
+    article_for_gender, build_panel, compound_hover_hint, panel_view, CompoundPartView,
+    PanelTarget, TermPanelView,
+};
 pub use player::{build_player_cues, PlayerCueView};
 pub use pos::sync_term_positions;
 pub use quick_lookup::{quick_lookup, QuickLookupView};
