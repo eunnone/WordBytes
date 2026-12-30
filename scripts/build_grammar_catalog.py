@@ -21,7 +21,7 @@ FILES = ["a1.md", "a2.md", "b1.md", "b2c1a.md", "b2c1b.md"]
 LEVEL_RANK = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5}
 FIELD_RE = re.compile(r"^- (Pattern|Source|Use|Formation|Examples|Watch out|Related):\s*(.*)$")
 HEADING_RE = re.compile(r"^##\s+(\S+)\s+—\s+(.*)$")
-LEVEL_RE = re.compile(r"\((A1|A2|B1|B2|C1[^)]*)\)\s*$")
+LEVEL_RE = re.compile(r"\((A1|A2|B1|B2/C1|B2|C1)\)\s*$")
 
 
 def parse_example(raw: str) -> dict:
@@ -89,7 +89,23 @@ def parse_section(heading: str, body: str, source_file: str) -> dict:
     }
 
 
+def fold_match_words(value):
+    """Lowercase and fold ß->ss in every word list the Rust detector compares
+    against folded sentence tokens."""
+    word_keys = {"words", "aux", "suffixes", "exclude", "prefixes", "parts"}
+    if isinstance(value, str):
+        return value.lower().replace("ß", "ss")
+    if isinstance(value, list):
+        return [fold_match_words(item) for item in value]
+    if isinstance(value, dict):
+        return {key: (fold_match_words(item) if key in word_keys else item)
+                for key, item in value.items()}
+    return value
+
+
 def main() -> int:
+    from grammar_match_specs import SPECS
+
     topics = []
     for fname in FILES:
         text = (AUTHORED / fname).read_text(encoding="utf-8")
@@ -111,8 +127,17 @@ def main() -> int:
     print(f"dangling related refs: {dangling}")
     print(f"topics missing pattern/examples: {thin}")
 
+    unknown_specs = sorted(set(SPECS) - set(slugs))
+    if unknown_specs:
+        print(f"match specs for unknown slugs: {unknown_specs}")
+    for topic in topics:
+        spec = SPECS.get(topic["slug"])
+        topic["match"] = fold_match_words(spec) if spec else None
+    covered = sum(1 for t in topics if t["match"])
+    print(f"match specs: {covered}/{len(topics)} topics")
+
     catalog = {
-        "version": 1,
+        "version": 2,
         "generated_by": "scripts/build_grammar_catalog.py",
         "source_files": FILES,
         "topic_count": len(topics),

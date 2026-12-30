@@ -1,0 +1,56 @@
+mod common;
+
+use axum::http::StatusCode;
+use common::{get, seeded_reader_app, send, test_app};
+use wordbytes::web::router;
+
+fn panel_url(sentence: &str) -> String {
+    format!(
+        "/terms/panel?key=baum&text=Baum&sentence={}&sentence_index=1&context=reader&text_id=1",
+        urlencoding::encode(sentence)
+    )
+}
+
+#[tokio::test]
+async fn word_panel_shows_grammar_chips_for_the_clicked_sentence() {
+    let t = seeded_reader_app().await;
+    let sentence = "Der Baum wird gepflanzt.";
+    let (status, _headers, body) = send(router(t.state), get(&panel_url(sentence))).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("Grammatik in diesem Satz"), "body: {body}");
+    assert!(body.contains("grammar-matches"), "body: {body}");
+    assert!(
+        body.contains("href=\"/grammar/passiv-grundlagen\""),
+        "expected passive chip: {body}"
+    );
+    assert!(body.contains("<mark>"), "expected highlighted top match: {body}");
+}
+
+#[tokio::test]
+async fn word_panel_without_grammar_matches_renders_no_chip_section() {
+    let t = test_app().await;
+    let (status, _headers, body) = send(router(t.state), get(&panel_url("Hallo."))).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(!body.contains("Grammatik in diesem Satz"), "body: {body}");
+}
+
+#[tokio::test]
+async fn grammar_topic_page_shows_notes_and_examples() {
+    let t = test_app().await;
+    let (status, _headers, body) =
+        send(router(t.state), get("/grammar/passiv-grundlagen")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("Passive: werden + participle"), "body: {body}");
+    assert!(body.contains("Grammatik-Notiz"), "body: {body}");
+    assert!(body.contains("Beispiele"), "body: {body}");
+    assert!(body.contains(">A1<") || body.contains("A1"), "body: {body}");
+}
+
+#[tokio::test]
+async fn unknown_grammar_topic_is_a_404() {
+    let t = test_app().await;
+    let (status, _headers, body) =
+        send(router(t.state), get("/grammar/gibt-es-nicht")).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    assert!(body.contains("Grammatikthema"), "error page should still render: {body}");
+}

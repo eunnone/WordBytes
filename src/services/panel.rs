@@ -116,6 +116,10 @@ pub struct TermPanelView {
     pub lookup_url: String,
     /// Google Translate URL for the clicked word's sentence (empty when absent).
     pub translation_url: String,
+    /// Ranked grammar chips for the clicked word's sentence.
+    pub grammar_matches: Vec<crate::grammar::GrammarMatchView>,
+    /// The sentence split around the top grammar match for highlighting.
+    pub grammar_sentence: Option<crate::grammar::GrammarSentenceView>,
 }
 
 /// Builds the POS choices of the panel form: unknown first, then all
@@ -496,11 +500,14 @@ pub fn panel_view(
         sentence_index,
     )?;
     let meaning_missing = term.meaning.trim().is_empty();
+    let (grammar_matches, grammar_sentence) = crate::grammar::detect_grammar_for_panel(sentence);
     Ok(TermPanelView {
         term,
         attributes,
         action_url,
         is_new: false,
+        grammar_matches,
+        grammar_sentence,
         statuses,
         pos_options,
         siblings,
@@ -622,11 +629,14 @@ fn new_panel_view(
             check_likely_name: true,
         },
     )?;
+    let (grammar_matches, grammar_sentence) = crate::grammar::detect_grammar_for_panel(sentence);
     Ok(TermPanelView {
         term,
         attributes: Vec::new(),
         action_url: "/terms".to_string(),
         is_new: true,
+        grammar_matches,
+        grammar_sentence,
         statuses: status_options(status, lang),
         pos_options: pos_options_for(None, lang),
         siblings: Vec::new(),

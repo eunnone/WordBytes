@@ -22,6 +22,7 @@ pub fn router(state: AppState) -> Router {
     Router::new()
         .route("/health", get(health))
         .route("/help", get(handlers::help::help))
+        .route("/grammar/{slug}", get(handlers::grammar::grammar_topic))
         .route("/", get(handlers::library::library))
         .route("/texts/new", get(handlers::library_import::new_text_form))
         .route("/texts/{id}", get(handlers::reader::open_text))

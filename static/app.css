@@ -4394,6 +4394,112 @@ html[data-reader-continuous="on"] .reader-footer .reader-nav {
   gap: 0.7rem;
 }
 
+/* Grammar in this sentence: ranked chips inside the word panel */
+.grammar-matches {
+  margin: 0 0 0.7rem;
+  padding: 0.55rem 0.65rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+}
+
+.grammar-matches-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.grammar-sentence {
+  margin: 0 0 0.45rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.grammar-sentence mark {
+  padding: 0 0.15em;
+  border-radius: 3px;
+  background: var(--accent-soft-bg);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.grammar-match-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.grammar-match-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.grammar-match-chip:hover,
+.grammar-match-chip:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft-bg);
+  text-decoration: none;
+}
+
+.grammar-match-chip.is-solid {
+  border-left-color: var(--accent);
+}
+
+.grammar-match-chip.is-likely {
+  border-left-color: var(--amber);
+}
+
+.grammar-match-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.grammar-match-chip.is-likely .grammar-match-title {
+  font-weight: 500;
+}
+
+.grammar-match-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.grammar-match-level {
+  padding: 0 0.3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.grammar-match-evidence {
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.grammar-match-likely {
+  color: var(--amber);
+  font-weight: 600;
+}
+
 .term-panel-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -8174,4 +8280,124 @@ body.player-focus-mode .player-layout:has(#term-panel:not(:empty)) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr);
   }
+}
+
+/* Grammar topic notes page (destination of word-panel grammar chips) */
+.grammar-topic {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.grammar-topic-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.grammar-topic-level {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--accent-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.grammar-topic h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.grammar-topic-pattern {
+  margin: 0 0 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-alt);
+  font-size: 1.02rem;
+}
+
+.grammar-topic-source {
+  margin: 0 0 1.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.grammar-topic-section {
+  margin: 0 0 1.15rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.grammar-topic-section h2 {
+  margin: 0 0 0.55rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.grammar-topic-section ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.grammar-topic-section ul.grammar-topic-examples {
+  list-style: none;
+  padding-left: 0;
+  gap: 0.7rem;
+}
+
+.grammar-topic-example {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.grammar-topic-gloss {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.grammar-topic-watchout {
+  border-left: 3px solid var(--amber);
+}
+
+.grammar-topic-watchout p {
+  margin: 0;
+}
+
+.grammar-topic-section ul.grammar-topic-related {
+  list-style: none;
+  padding-left: 0;
+}
+
+.grammar-topic-related a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-strong);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.grammar-topic-related a:hover {
+  text-decoration: underline;
 }

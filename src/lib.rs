@@ -9,6 +9,7 @@ use crate::config::Config;
 pub mod config;
 pub mod db;
 pub mod domain;
+pub mod grammar;
 pub mod i18n;
 pub mod models;
 pub mod repo;

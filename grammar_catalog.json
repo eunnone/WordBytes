@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "generated_by": "scripts/build_grammar_catalog.py",
  "source_files": [
   "a1.md",
@@ -52,7 +52,8 @@
     "dativ"
    ],
    "_source_file": "a1.md",
-   "order": 1
+   "order": 1,
+   "match": null
   },
   {
    "slug": "praesens-endungen",
@@ -94,7 +95,8 @@
     "sein-haben-sonderverben"
    ],
    "_source_file": "a1.md",
-   "order": 2
+   "order": 2,
+   "match": null
   },
   {
    "slug": "sein-haben-sonderverben",
@@ -137,7 +139,8 @@
     "modalverb-form-position"
    ],
    "_source_file": "a1.md",
-   "order": 3
+   "order": 3,
+   "match": null
   },
   {
    "slug": "vokalwechsel",
@@ -179,7 +182,8 @@
     "praesens-endungen"
    ],
    "_source_file": "a1.md",
-   "order": 4
+   "order": 4,
+   "match": null
   },
   {
    "slug": "modalverb-form-position",
@@ -222,7 +226,43 @@
     "satzklammer"
    ],
    "_source_file": "a1.md",
-   "order": 5
+   "order": 5,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "aux",
+      "aux": [
+       "kann",
+       "kannst",
+       "können",
+       "könnt",
+       "muss",
+       "musst",
+       "müssen",
+       "müsst",
+       "darf",
+       "darfst",
+       "dürfen",
+       "dürft",
+       "will",
+       "willst",
+       "wollen",
+       "wollt",
+       "soll",
+       "sollst",
+       "sollen",
+       "sollt",
+       "möchte",
+       "möchtest",
+       "möchten",
+       "möchtet"
+      ],
+      "tail": "infinitive",
+      "window": 12
+     }
+    ]
+   }
   },
   {
    "slug": "modalverb-bedeutung-1",
@@ -262,7 +302,29 @@
     "modalverb-bedeutung-2"
    ],
    "_source_file": "a1.md",
-   "order": 6
+   "order": 6,
+   "match": {
+    "confidence": 0.65,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "kann",
+       "kannst",
+       "können",
+       "könnt",
+       "will",
+       "willst",
+       "wollen",
+       "wollt",
+       "möchte",
+       "möchtest",
+       "möchten",
+       "möchtet"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "modalverb-bedeutung-2",
@@ -303,7 +365,29 @@
     "modalverb-bedeutung-1"
    ],
    "_source_file": "a1.md",
-   "order": 7
+   "order": 7,
+   "match": {
+    "confidence": 0.65,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "muss",
+       "musst",
+       "müssen",
+       "müsst",
+       "darf",
+       "darfst",
+       "dürfen",
+       "dürft",
+       "soll",
+       "sollst",
+       "sollen",
+       "sollt"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "trennbare-verben",
@@ -345,7 +429,8 @@
     "satzklammer"
    ],
    "_source_file": "a1.md",
-   "order": 8
+   "order": 8,
+   "match": null
   },
   {
    "slug": "imperativ",
@@ -388,7 +473,8 @@
     "vokalwechsel"
    ],
    "_source_file": "a1.md",
-   "order": 9
+   "order": 9,
+   "match": null
   },
   {
    "slug": "w-fragen",
@@ -429,7 +515,35 @@
     "fragen-wer-wen-wem-was"
    ],
    "_source_file": "a1.md",
-   "order": 10
+   "order": 10,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "start_word",
+      "words": [
+       "wer",
+       "wie",
+       "was",
+       "wo",
+       "wohin",
+       "woher",
+       "wann",
+       "warum",
+       "weshalb",
+       "wieso",
+       "welcher",
+       "welche",
+       "welches",
+       "welchem",
+       "welchen",
+       "wem",
+       "wen",
+       "wessen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "ja-nein-fragen",
@@ -470,7 +584,15 @@
     "position-2"
    ],
    "_source_file": "a1.md",
-   "order": 11
+   "order": 11,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "yes_no_question"
+     }
+    ]
+   }
   },
   {
    "slug": "position-2",
@@ -506,7 +628,8 @@
     "w-fragen"
    ],
    "_source_file": "a1.md",
-   "order": 12
+   "order": 12,
+   "match": null
   },
   {
    "slug": "satzklammer",
@@ -551,7 +674,8 @@
     "perfekt-haben"
    ],
    "_source_file": "a1.md",
-   "order": 13
+   "order": 13,
+   "match": null
   },
   {
    "slug": "plural",
@@ -591,7 +715,8 @@
     "artikel-system"
    ],
    "_source_file": "a1.md",
-   "order": 14
+   "order": 14,
+   "match": null
   },
   {
    "slug": "artikel-system",
@@ -628,7 +753,8 @@
     "negation"
    ],
    "_source_file": "a1.md",
-   "order": 15
+   "order": 15,
+   "match": null
   },
   {
    "slug": "negation",
@@ -669,7 +795,25 @@
     "artikel-system"
    ],
    "_source_file": "a1.md",
-   "order": 16
+   "order": 16,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "nicht",
+       "kein",
+       "keine",
+       "keinen",
+       "keinem",
+       "keiner",
+       "keines",
+       "keins"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "akkusativ",
@@ -712,7 +856,25 @@
     "verben-akkusativ-dativ"
    ],
    "_source_file": "a1.md",
-   "order": 17
+   "order": 17,
+   "match": {
+    "confidence": 0.6,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "einen",
+       "keinen",
+       "meinen",
+       "deinen",
+       "seinen",
+       "ihren",
+       "unseren",
+       "euren"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "dativ",
@@ -755,7 +917,8 @@
     "verben-mit-dativ"
    ],
    "_source_file": "a1.md",
-   "order": 18
+   "order": 18,
+   "match": null
   },
   {
    "slug": "possessivartikel",
@@ -791,7 +954,44 @@
     "negation"
    ],
    "_source_file": "a1.md",
-   "order": 19
+   "order": 19,
+   "match": {
+    "confidence": 0.72,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "mein",
+       "meine",
+       "meinen",
+       "meinem",
+       "meiner",
+       "meines",
+       "dein",
+       "deine",
+       "deinen",
+       "deinem",
+       "deiner",
+       "deines",
+       "seine",
+       "seinen",
+       "seinem",
+       "seiner",
+       "seines",
+       "unser",
+       "unsere",
+       "unseren",
+       "unserem",
+       "unserer",
+       "euer",
+       "eure",
+       "euren",
+       "eurem",
+       "eurer"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "welcher-dieser",
@@ -826,7 +1026,27 @@
     "dativ"
    ],
    "_source_file": "a1.md",
-   "order": 20
+   "order": 20,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "welcher",
+       "welche",
+       "welches",
+       "welchem",
+       "welchen",
+       "dieser",
+       "diese",
+       "dieses",
+       "diesem",
+       "diesen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "personalpronomen-akk-dat",
@@ -869,7 +1089,26 @@
     "dativ"
    ],
    "_source_file": "a1.md",
-   "order": 21
+   "order": 21,
+   "match": {
+    "confidence": 0.72,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "mich",
+       "mir",
+       "dich",
+       "dir",
+       "ihn",
+       "ihm",
+       "ihnen",
+       "uns",
+       "euch"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "verben-akkusativ-dativ",
@@ -907,7 +1146,8 @@
     "verben-mit-dativ"
    ],
    "_source_file": "a1.md",
-   "order": 22
+   "order": 22,
+   "match": null
   },
   {
    "slug": "verben-mit-dativ",
@@ -948,7 +1188,55 @@
     "verben-akkusativ-dativ"
    ],
    "_source_file": "a1.md",
-   "order": 23
+   "order": 23,
+   "match": {
+    "confidence": 0.82,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "helfe",
+       "hilfst",
+       "hilft",
+       "helfen",
+       "helft",
+       "geholfen",
+       "hilf",
+       "danke",
+       "dankst",
+       "dankt",
+       "danken",
+       "dankte",
+       "gedankt",
+       "antworte",
+       "antwortest",
+       "antwortet",
+       "antworten",
+       "geantwortet",
+       "gratuliere",
+       "gratulierst",
+       "gratuliert",
+       "gratulieren",
+       "gefällt",
+       "gefallen",
+       "gehöre",
+       "gehörst",
+       "gehört",
+       "gehören",
+       "gehörte",
+       "gehörten",
+       "passen",
+       "passt",
+       "passe",
+       "schmeckt",
+       "schmecken",
+       "schmeckte",
+       "zuhören",
+       "zuhört"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "fragen-wer-wen-wem-was",
@@ -987,7 +1275,27 @@
     "dativ"
    ],
    "_source_file": "a1.md",
-   "order": 24
+   "order": 24,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "wem"
+      ]
+     },
+     {
+      "type": "start_word",
+      "words": [
+       "wer",
+       "wen",
+       "wem",
+       "was"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "praeteritum-sein-haben",
@@ -1021,7 +1329,25 @@
     "perfekt-vs-praeteritum"
    ],
    "_source_file": "a1.md",
-   "order": 25
+   "order": 25,
+   "match": {
+    "confidence": 0.82,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "war",
+       "warst",
+       "waren",
+       "wart",
+       "hatte",
+       "hattest",
+       "hatten",
+       "hattet"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "perfekt-haben",
@@ -1057,7 +1383,24 @@
     "satzklammer"
    ],
    "_source_file": "a1.md",
-   "order": 26
+   "order": 26,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "aux",
+      "aux": [
+       "habe",
+       "hast",
+       "hat",
+       "haben",
+       "habt"
+      ],
+      "tail": "participle",
+      "window": 12
+     }
+    ]
+   }
   },
   {
    "slug": "perfekt-sein",
@@ -1098,7 +1441,24 @@
     "partizip2-bildung"
    ],
    "_source_file": "a1.md",
-   "order": 27
+   "order": 27,
+   "match": {
+    "confidence": 0.84,
+    "rules": [
+     {
+      "type": "aux",
+      "aux": [
+       "bin",
+       "bist",
+       "ist",
+       "sind",
+       "seid"
+      ],
+      "tail": "participle",
+      "window": 12
+     }
+    ]
+   }
   },
   {
    "slug": "partizip2-bildung",
@@ -1135,7 +1495,15 @@
     "perfekt-sein"
    ],
    "_source_file": "a1.md",
-   "order": 28
+   "order": 28,
+   "match": {
+    "confidence": 0.62,
+    "rules": [
+     {
+      "type": "participle"
+     }
+    ]
+   }
   },
   {
    "slug": "praeteritum-modalverben",
@@ -1176,7 +1544,37 @@
     "modalverb-form-position"
    ],
    "_source_file": "a1.md",
-   "order": 29
+   "order": 29,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "konnte",
+       "konntest",
+       "konnten",
+       "konntet",
+       "musste",
+       "musstest",
+       "mussten",
+       "musstet",
+       "durfte",
+       "durftest",
+       "durften",
+       "durftet",
+       "wollte",
+       "wolltest",
+       "wollten",
+       "wolltet",
+       "sollte",
+       "solltest",
+       "sollten",
+       "solltet"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "perfekt-vs-praeteritum",
@@ -1213,7 +1611,8 @@
     "perfekt-haben"
    ],
    "_source_file": "a1.md",
-   "order": 30
+   "order": 30,
+   "match": null
   },
   {
    "slug": "reflexive-verben",
@@ -1255,7 +1654,18 @@
     "personalpronomen-akk-dat"
    ],
    "_source_file": "a1.md",
-   "order": 31
+   "order": 31,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "sich"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "temporale-praep1",
@@ -1303,7 +1713,8 @@
     "praep-mit-dativ"
    ],
    "_source_file": "a2.md",
-   "order": 32
+   "order": 32,
+   "match": null
   },
   {
    "slug": "praep-mit-dativ",
@@ -1350,7 +1761,24 @@
     "lokale-praep-wo"
    ],
    "_source_file": "a2.md",
-   "order": 33
+   "order": 33,
+   "match": {
+    "confidence": 0.6,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "aus",
+       "bei",
+       "mit",
+       "nach",
+       "seit",
+       "von",
+       "zu"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "praep-mit-akkusativ",
@@ -1395,7 +1823,22 @@
     "wechselpraep-wo-wohin"
    ],
    "_source_file": "a2.md",
-   "order": 34
+   "order": 34,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "für",
+       "um",
+       "durch",
+       "ohne",
+       "gegen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "wechselpraep-wo",
@@ -1435,7 +1878,8 @@
     "wechselpraep-wo-wohin"
    ],
    "_source_file": "a2.md",
-   "order": 35
+   "order": 35,
+   "match": null
   },
   {
    "slug": "wechselpraep-wo-wohin",
@@ -1475,7 +1919,8 @@
     "wechselpraep-wo"
    ],
    "_source_file": "a2.md",
-   "order": 36
+   "order": 36,
+   "match": null
   },
   {
    "slug": "lokale-praep-wohin",
@@ -1515,7 +1960,8 @@
     "lokale-praep-woher"
    ],
    "_source_file": "a2.md",
-   "order": 37
+   "order": 37,
+   "match": null
   },
   {
    "slug": "lokale-praep-wo",
@@ -1554,7 +2000,8 @@
     "lokale-praep-woher"
    ],
    "_source_file": "a2.md",
-   "order": 38
+   "order": 38,
+   "match": null
   },
   {
    "slug": "lokale-praep-woher",
@@ -1590,7 +2037,8 @@
     "praep-mit-dativ"
    ],
    "_source_file": "a2.md",
-   "order": 39
+   "order": 39,
+   "match": null
   },
   {
    "slug": "adj-deklination-nom-akk",
@@ -1626,7 +2074,8 @@
     "adj-deklination-dativ"
    ],
    "_source_file": "a2.md",
-   "order": 40
+   "order": 40,
+   "match": null
   },
   {
    "slug": "adj-deklination-dativ",
@@ -1668,7 +2117,8 @@
     "adj-deklination-ohne-artikel"
    ],
    "_source_file": "a2.md",
-   "order": 41
+   "order": 41,
+   "match": null
   },
   {
    "slug": "komparativ-vergleichssaetze",
@@ -1705,7 +2155,18 @@
     "vergleichssaetze-je-desto"
    ],
    "_source_file": "a2.md",
-   "order": 42
+   "order": 42,
+   "match": {
+    "confidence": 0.62,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "als"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "superlativ",
@@ -1740,7 +2201,42 @@
     "komparativ-vergleichssaetze"
    ],
    "_source_file": "a2.md",
-   "order": 43
+   "order": 43,
+   "match": {
+    "confidence": 0.7,
+    "rules": [
+     {
+      "type": "suffix",
+      "suffixes": [
+       "sten",
+       "ste",
+       "ster",
+       "stes",
+       "stem"
+      ],
+      "min_len": 6,
+      "exclude": [
+       "fenster",
+       "meister",
+       "beste",
+       "besten",
+       "bester",
+       "bestes",
+       "bestem",
+       "nächstes",
+       "nächste",
+       "nächsten",
+       "nächster",
+       "nächstem",
+       "wusste",
+       "musste",
+       "müsste",
+       "könnte",
+       "wüsste"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "hauptsaetze-position0",
@@ -1775,7 +2271,20 @@
     "nebensaetze-weil-wenn-dass"
    ],
    "_source_file": "a2.md",
-   "order": 44
+   "order": 44,
+   "match": {
+    "confidence": 0.62,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "aber",
+       "denn",
+       "oder"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "hauptsaetze-position1",
@@ -1816,7 +2325,24 @@
     "position-2"
    ],
    "_source_file": "a2.md",
-   "order": 45
+   "order": 45,
+   "match": {
+    "confidence": 0.82,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "deshalb",
+       "deswegen",
+       "darum",
+       "sonst",
+       "dann",
+       "danach",
+       "anschliessend"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "nebensaetze-weil-wenn-dass",
@@ -1853,7 +2379,20 @@
     "finalsaetze"
    ],
    "_source_file": "a2.md",
-   "order": 46
+   "order": 46,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "weil",
+       "wenn",
+       "dass"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "komposita",
@@ -1891,7 +2430,8 @@
     "wortbildung"
    ],
    "_source_file": "a2.md",
-   "order": 47
+   "order": 47,
+   "match": null
   },
   {
    "slug": "zusammengesetzte-verben",
@@ -1928,7 +2468,8 @@
     "trennbare-verben"
    ],
    "_source_file": "a2.md",
-   "order": 48
+   "order": 48,
+   "match": null
   },
   {
    "slug": "genusregeln",
@@ -1965,7 +2506,8 @@
     "artikel-system"
    ],
    "_source_file": "a2.md",
-   "order": 49
+   "order": 49,
+   "match": null
   },
   {
    "slug": "partikeln",
@@ -2008,7 +2550,20 @@
     "hauptsaetze-position0"
    ],
    "_source_file": "a2.md",
-   "order": 50
+   "order": 50,
+   "match": {
+    "confidence": 0.6,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "denn",
+       "doch",
+       "mal"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "wortbildung",
@@ -2047,7 +2602,30 @@
     "komposita"
    ],
    "_source_file": "a2.md",
-   "order": 51
+   "order": 51,
+   "match": {
+    "confidence": 0.65,
+    "rules": [
+     {
+      "type": "suffix",
+      "suffixes": [
+       "chen",
+       "lein",
+       "ung",
+       "ungen",
+       "heit",
+       "heiten",
+       "keit",
+       "keiten",
+       "erin",
+       "innen",
+       "schaft",
+       "schaften"
+      ],
+      "min_len": 5
+     }
+    ]
+   }
   },
   {
    "slug": "negationswoerter-erweitert",
@@ -2084,7 +2662,24 @@
     "negation"
    ],
    "_source_file": "a2.md",
-   "order": 52
+   "order": 52,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "nie",
+       "niemals",
+       "niemand",
+       "niemanden",
+       "niemandem",
+       "nichts",
+       "ohne"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "lokale-adverbien",
@@ -2121,7 +2716,27 @@
     "praep-mit-dativ"
    ],
    "_source_file": "a2.md",
-   "order": 53
+   "order": 53,
+   "match": {
+    "confidence": 0.72,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "oben",
+       "unten",
+       "links",
+       "rechts",
+       "vorne",
+       "vorn",
+       "hinten",
+       "dorthin",
+       "dahin",
+       "dort"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "praeteritum-system",
@@ -2158,7 +2773,59 @@
     "passiv-vergangenheit"
    ],
    "_source_file": "b1.md",
-   "order": 54
+   "order": 54,
+   "match": {
+    "confidence": 0.7,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "ging",
+       "gingst",
+       "gingen",
+       "gingt",
+       "kam",
+       "kamst",
+       "kamen",
+       "kamt",
+       "sah",
+       "sahen",
+       "sahst",
+       "gab",
+       "gaben",
+       "gabst",
+       "stand",
+       "standen",
+       "lag",
+       "lagen",
+       "fuhr",
+       "fuhren",
+       "lief",
+       "liefen",
+       "blieb",
+       "blieben",
+       "fand",
+       "fanden",
+       "sprach",
+       "sprachen",
+       "nahm",
+       "nahmen",
+       "hieß",
+       "hiessen",
+       "wusste",
+       "wussten",
+       "sagte",
+       "sagten",
+       "machte",
+       "machten",
+       "arbeitete",
+       "arbeiteten",
+       "wohnte",
+       "wohnten"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "plusquamperfekt",
@@ -2193,7 +2860,27 @@
     "perfekt-haben"
    ],
    "_source_file": "b1.md",
-   "order": 55
+   "order": 55,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "aux",
+      "aux": [
+       "hatte",
+       "hattest",
+       "hatten",
+       "hattet",
+       "war",
+       "warst",
+       "waren",
+       "wart"
+      ],
+      "tail": "participle",
+      "window": 12
+     }
+    ]
+   }
   },
   {
    "slug": "reflexivpronomen-dat",
@@ -2228,7 +2915,8 @@
     "reflexive-verben"
    ],
    "_source_file": "b1.md",
-   "order": 56
+   "order": 56,
+   "match": null
   },
   {
    "slug": "trennbare-untrennbare-vergleichen",
@@ -2271,7 +2959,8 @@
     "partizip2-bildung"
    ],
    "_source_file": "b1.md",
-   "order": 57
+   "order": 57,
+   "match": null
   },
   {
    "slug": "verben-mit-praep",
@@ -2312,7 +3001,8 @@
     "praep-mit-dativ"
    ],
    "_source_file": "b1.md",
-   "order": 58
+   "order": 58,
+   "match": null
   },
   {
    "slug": "praepositionaladverbien",
@@ -2348,7 +3038,38 @@
     "verben-mit-praep"
    ],
    "_source_file": "b1.md",
-   "order": 59
+   "order": 59,
+   "match": {
+    "confidence": 0.82,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "dafür",
+       "daran",
+       "darauf",
+       "davon",
+       "darüber",
+       "damit",
+       "dabei",
+       "dagegen",
+       "danach",
+       "daneben",
+       "daraus",
+       "darunter",
+       "womit",
+       "woran",
+       "worauf",
+       "worüber",
+       "wofür",
+       "woher",
+       "wohin",
+       "worin",
+       "wovon"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "konjunktiv2-formen",
@@ -2383,7 +3104,52 @@
     "konjunktiv2-gebrauch"
    ],
    "_source_file": "b1.md",
-   "order": 60
+   "order": 60,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "wäre",
+       "wären",
+       "wärst",
+       "hätte",
+       "hätten",
+       "hättest",
+       "würde",
+       "würden",
+       "würdest",
+       "könnte",
+       "könnten",
+       "könntest",
+       "müsste",
+       "müssten",
+       "müsstest",
+       "dürfte",
+       "dürften",
+       "dürftest",
+       "sollte",
+       "sollten",
+       "solltest",
+       "wollte",
+       "wollten",
+       "wolltest",
+       "ginge",
+       "gäbe",
+       "fände",
+       "bräuchte",
+       "wüsste",
+       "ließe",
+       "liesse",
+       "käme",
+       "kämen",
+       "bliebe",
+       "sähe"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "konjunktiv2-gebrauch",
@@ -2419,7 +3185,8 @@
     "konjunktiv2-formen"
    ],
    "_source_file": "b1.md",
-   "order": 61
+   "order": 61,
+   "match": null
   },
   {
    "slug": "passiv-grundlagen",
@@ -2454,7 +3221,24 @@
     "praeteritum-system"
    ],
    "_source_file": "b1.md",
-   "order": 62
+   "order": 62,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "aux",
+      "aux": [
+       "werde",
+       "wirst",
+       "wird",
+       "werden",
+       "werdet"
+      ],
+      "tail": "participle",
+      "window": 10
+     }
+    ]
+   }
   },
   {
    "slug": "passiv-vergangenheit",
@@ -2491,7 +3275,29 @@
     "werden-funktionen"
    ],
    "_source_file": "b1.md",
-   "order": 63
+   "order": 63,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "aux",
+      "aux": [
+       "wurde",
+       "wurdest",
+       "wurden",
+       "wurdet"
+      ],
+      "tail": "participle",
+      "window": 10
+     },
+     {
+      "type": "word",
+      "words": [
+       "worden"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "futur1",
@@ -2525,7 +3331,24 @@
     "werden-funktionen"
    ],
    "_source_file": "b1.md",
-   "order": 64
+   "order": 64,
+   "match": {
+    "confidence": 0.72,
+    "rules": [
+     {
+      "type": "aux",
+      "aux": [
+       "werde",
+       "wirst",
+       "wird",
+       "werden",
+       "werdet"
+      ],
+      "tail": "infinitive",
+      "window": 12
+     }
+    ]
+   }
   },
   {
    "slug": "werden-funktionen",
@@ -2562,7 +3385,24 @@
     "futur1"
    ],
    "_source_file": "b1.md",
-   "order": 65
+   "order": 65,
+   "match": {
+    "confidence": 0.7,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "werde",
+       "wirst",
+       "wird",
+       "werden",
+       "werdet",
+       "geworden",
+       "worden"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "lassen",
@@ -2604,7 +3444,24 @@
     "infinitiv-ohne-zu"
    ],
    "_source_file": "b1.md",
-   "order": 66
+   "order": 66,
+   "match": {
+    "confidence": 0.84,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "lasse",
+       "lässt",
+       "lasst",
+       "lassen",
+       "ließ",
+       "liessen",
+       "gelassen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "positions-direktionsverben",
@@ -2646,7 +3503,51 @@
     "wechselpraep-wo-wohin"
    ],
    "_source_file": "b1.md",
-   "order": 67
+   "order": 67,
+   "match": {
+    "confidence": 0.74,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "stehen",
+       "steht",
+       "stand",
+       "standen",
+       "gestanden",
+       "sitzen",
+       "sitzt",
+       "saß",
+       "saßen",
+       "gesessen",
+       "liegen",
+       "liegt",
+       "lag",
+       "lagen",
+       "gelegen",
+       "hängen",
+       "hängt",
+       "hing",
+       "gehangen",
+       "stellen",
+       "stellt",
+       "stellte",
+       "stellten",
+       "gestellt",
+       "setzen",
+       "setzt",
+       "setzte",
+       "setzten",
+       "gesetzt",
+       "legen",
+       "legt",
+       "legte",
+       "legten",
+       "gelegt"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "genitiv",
@@ -2683,7 +3584,25 @@
     "praep-mit-genitiv"
    ],
    "_source_file": "b1.md",
-   "order": 68
+   "order": 68,
+   "match": {
+    "confidence": 0.68,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "des",
+       "dessen",
+       "deren",
+       "eines",
+       "meinetwegen",
+       "deinetwegen",
+       "seinetwegen",
+       "unseretwegen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "n-deklination",
@@ -2718,7 +3637,34 @@
     "genitiv"
    ],
    "_source_file": "b1.md",
-   "order": 69
+   "order": 69,
+   "match": {
+    "confidence": 0.82,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "herrn",
+       "kollegen",
+       "jungen",
+       "studenten",
+       "menschen",
+       "nachbarn",
+       "helden",
+       "prinzen",
+       "herren",
+       "grafen",
+       "bauern",
+       "bären",
+       "löwen",
+       "namen",
+       "gedanken",
+       "glaubens",
+       "friedens"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "adj-als-nomen-personen",
@@ -2755,7 +3701,41 @@
     "adj-als-nomen-sachlich"
    ],
    "_source_file": "b1.md",
-   "order": 70
+   "order": 70,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "jugendliche",
+       "jugendlicher",
+       "jugendlichen",
+       "jugendlichem",
+       "erwachsene",
+       "erwachsener",
+       "erwachsenen",
+       "erwachsenem",
+       "angestellte",
+       "angestellter",
+       "angestellten",
+       "angestelltem",
+       "arbeitslose",
+       "arbeitsloser",
+       "arbeitslosen",
+       "verliebte",
+       "verliebter",
+       "verliebten",
+       "verletzte",
+       "verletzter",
+       "verletzten",
+       "obdachlose",
+       "obdachloser",
+       "obdachlosen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "adj-als-nomen-sachlich",
@@ -2789,7 +3769,8 @@
     "adj-als-nomen-personen"
    ],
    "_source_file": "b1.md",
-   "order": 71
+   "order": 71,
+   "match": null
   },
   {
    "slug": "indirekte-fragen",
@@ -2829,7 +3810,18 @@
     "nebensaetze-weil-wenn-dass"
    ],
    "_source_file": "b1.md",
-   "order": 72
+   "order": 72,
+   "match": {
+    "confidence": 0.82,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "ob"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "infinitiv-mit-zu",
@@ -2868,7 +3860,15 @@
     "infinitiv-ohne-zu"
    ],
    "_source_file": "b1.md",
-   "order": 73
+   "order": 73,
+   "match": {
+    "confidence": 0.82,
+    "rules": [
+     {
+      "type": "zu_infinitive"
+     }
+    ]
+   }
   },
   {
    "slug": "infinitiv-ohne-zu",
@@ -2903,7 +3903,8 @@
     "lassen"
    ],
    "_source_file": "b1.md",
-   "order": 74
+   "order": 74,
+   "match": null
   },
   {
    "slug": "relativsaetze-1",
@@ -2937,7 +3938,8 @@
     "relativsaetze-2"
    ],
    "_source_file": "b1.md",
-   "order": 75
+   "order": 75,
+   "match": null
   },
   {
    "slug": "relativsaetze-2",
@@ -2973,7 +3975,18 @@
     "relativsaetze-1"
    ],
    "_source_file": "b1.md",
-   "order": 76
+   "order": 76,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "denen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "wenn-als",
@@ -3008,7 +4021,19 @@
     "temporale-nebensaetze"
    ],
    "_source_file": "b1.md",
-   "order": 77
+   "order": 77,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "wenn",
+       "als"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "temporale-nebensaetze",
@@ -3045,7 +4070,21 @@
     "wenn-als"
    ],
    "_source_file": "b1.md",
-   "order": 78
+   "order": 78,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "bevor",
+       "nachdem",
+       "während",
+       "seitdem"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "finalsaetze",
@@ -3082,7 +4121,30 @@
     "nebensaetze-weil-wenn-dass"
    ],
    "_source_file": "b1.md",
-   "order": 79
+   "order": 79,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "um"
+       ],
+       [
+        "zu"
+       ]
+      ],
+      "window": 14
+     },
+     {
+      "type": "word",
+      "words": [
+       "damit"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "doppelkonnektoren",
@@ -3120,7 +4182,66 @@
     "hauptsaetze-position1"
    ],
    "_source_file": "b1.md",
-   "order": 80
+   "order": 80,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "weder"
+       ],
+       [
+        "noch"
+       ]
+      ],
+      "window": 16
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "sowohl"
+       ],
+       [
+        "als"
+       ]
+      ],
+      "window": 16
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "entweder"
+       ],
+       [
+        "oder"
+       ]
+      ],
+      "window": 16
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "nicht"
+       ],
+       [
+        "sondern"
+       ]
+      ],
+      "window": 16
+     },
+     {
+      "type": "word",
+      "words": [
+       "sondern"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "vergleichssaetze-je-desto",
@@ -3154,7 +4275,36 @@
     "komparativ-vergleichssaetze"
    ],
    "_source_file": "b1.md",
-   "order": 81
+   "order": 81,
+   "match": {
+    "confidence": 0.92,
+    "rules": [
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "je"
+       ],
+       [
+        "desto"
+       ]
+      ],
+      "window": 14
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "je"
+       ],
+       [
+        "umso"
+       ]
+      ],
+      "window": 14
+     }
+    ]
+   }
   },
   {
    "slug": "praep-mit-genitiv",
@@ -3193,7 +4343,24 @@
     "praep-mit-dativ"
    ],
    "_source_file": "b1.md",
-   "order": 82
+   "order": 82,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "während",
+       "wegen",
+       "trotz",
+       "innerhalb",
+       "ausserhalb",
+       "aufgrund",
+       "statt"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "temporale-praep2",
@@ -3237,7 +4404,8 @@
     "temporale-praep1"
    ],
    "_source_file": "b1.md",
-   "order": 83
+   "order": 83,
+   "match": null
   },
   {
    "slug": "adj-deklination-ohne-artikel",
@@ -3274,7 +4442,8 @@
     "adj-deklination-dativ"
    ],
    "_source_file": "b1.md",
-   "order": 84
+   "order": 84,
+   "match": null
   },
   {
    "slug": "partizip1-als-adjektiv",
@@ -3309,7 +4478,30 @@
     "adj-als-nomen-personen"
    ],
    "_source_file": "b1.md",
-   "order": 85
+   "order": 85,
+   "match": {
+    "confidence": 0.7,
+    "rules": [
+     {
+      "type": "suffix",
+      "suffixes": [
+       "end",
+       "ende",
+       "ender",
+       "enden",
+       "endem",
+       "endes"
+      ],
+      "min_len": 6,
+      "exclude": [
+       "abend",
+       "abends",
+       "jugend",
+       "gegend"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "verbposition-einfach",
@@ -3354,7 +4546,8 @@
     "satzklammer"
    ],
    "_source_file": "b2c1a.md",
-   "order": 86
+   "order": 86,
+   "match": null
   },
   {
    "slug": "verbposition-satzverbindung",
@@ -3391,7 +4584,8 @@
     "hauptsaetze-position1"
    ],
    "_source_file": "b2c1a.md",
-   "order": 87
+   "order": 87,
+   "match": null
   },
   {
    "slug": "objektposition",
@@ -3428,7 +4622,8 @@
     "personalpronomen-akk-dat"
    ],
    "_source_file": "b2c1a.md",
-   "order": 88
+   "order": 88,
+   "match": null
   },
   {
    "slug": "tekamolo",
@@ -3463,7 +4658,8 @@
     "nicht-position"
    ],
    "_source_file": "b2c1a.md",
-   "order": 89
+   "order": 89,
+   "match": null
   },
   {
    "slug": "verbgefaehrten",
@@ -3498,7 +4694,8 @@
     "reflexivpronomen-dat"
    ],
    "_source_file": "b2c1a.md",
-   "order": 90
+   "order": 90,
+   "match": null
   },
   {
    "slug": "nicht-position",
@@ -3534,7 +4731,8 @@
     "auch-fokuspartikeln"
    ],
    "_source_file": "b2c1a.md",
-   "order": 91
+   "order": 91,
+   "match": null
   },
   {
    "slug": "auch-fokuspartikeln",
@@ -3571,7 +4769,24 @@
     "modalpartikeln"
    ],
    "_source_file": "b2c1a.md",
-   "order": 92
+   "order": 92,
+   "match": {
+    "confidence": 0.62,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "auch",
+       "sogar",
+       "lediglich",
+       "bloß",
+       "ausgerechnet",
+       "nur",
+       "selbst"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "informationsverteilung",
@@ -3607,7 +4822,8 @@
     "verbposition-einfach"
    ],
    "_source_file": "b2c1a.md",
-   "order": 93
+   "order": 93,
+   "match": null
   },
   {
    "slug": "konjunktiv2-formen-vertiefung",
@@ -3644,7 +4860,28 @@
     "konjunktiv2-gebrauch"
    ],
    "_source_file": "b2c1a.md",
-   "order": 94
+   "order": 94,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "ginge",
+       "gäbe",
+       "fände",
+       "bräuchte",
+       "wüsste",
+       "ließe",
+       "liesse",
+       "käme",
+       "kämen",
+       "bliebe",
+       "sähe"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "konjunktiv2-vergangenheit",
@@ -3679,7 +4916,25 @@
     "perfekt-haben"
    ],
    "_source_file": "b2c1a.md",
-   "order": 95
+   "order": 95,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "aux",
+      "aux": [
+       "hätte",
+       "hätten",
+       "hättest",
+       "wäre",
+       "wären",
+       "wärst"
+      ],
+      "tail": "participle",
+      "window": 12
+     }
+    ]
+   }
   },
   {
    "slug": "hoeflichkeit-vorschlaege-vorwuerfe",
@@ -3717,13 +4972,32 @@
     "konjunktiv2-vergangenheit"
    ],
    "_source_file": "b2c1a.md",
-   "order": 96
+   "order": 96,
+   "match": {
+    "confidence": 0.72,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "würden",
+       "würde",
+       "könnten",
+       "könntest",
+       "dürfte",
+       "dürften",
+       "solltest",
+       "sollten",
+       "könnte"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "wuensche-irreale-bedingungen",
-   "title": "Wishes, unreal wishes and conditions (B2/C1)",
-   "level": "A1",
-   "level_rank": 1,
+   "title": "Wishes, unreal wishes and conditions",
+   "level": "B2/C1",
+   "level_rank": 4,
    "pattern": "Wenn ich doch Millionär **wäre**! / Hätte ich doch …!",
    "source": "Grammatik aktiv B2–C1, Einheit 12 (deepening of B1 Kap. 61)",
    "use": [
@@ -3754,7 +5028,8 @@
     "hoeflichkeit-vorschlaege-vorwuerfe"
    ],
    "_source_file": "b2c1a.md",
-   "order": 97
+   "order": 97,
+   "match": null
   },
   {
    "slug": "irreale-vergleiche-folgen",
@@ -3790,7 +5065,36 @@
     "konjunktiv2-vergangenheit"
    ],
    "_source_file": "b2c1a.md",
-   "order": 98
+   "order": 98,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "als"
+       ],
+       [
+        "ob"
+       ]
+      ],
+      "window": 2
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "als"
+       ],
+       [
+        "wenn"
+       ]
+      ],
+      "window": 2
+     }
+    ]
+   }
   },
   {
    "slug": "passiv-alle-zeiten",
@@ -3826,7 +5130,28 @@
     "passiv-modalverben"
    ],
    "_source_file": "b2c1a.md",
-   "order": 99
+   "order": 99,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "aux",
+      "aux": [
+       "werde",
+       "wirst",
+       "wird",
+       "werden",
+       "werdet",
+       "wurde",
+       "wurdest",
+       "wurden",
+       "wurdet"
+      ],
+      "tail": "participle",
+      "window": 10
+     }
+    ]
+   }
   },
   {
    "slug": "passiv-modalverben",
@@ -3862,7 +5187,53 @@
     "passiversatz-sich-lassen"
    ],
    "_source_file": "b2c1a.md",
-   "order": 100
+   "order": 100,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "aux_participle_word",
+      "aux": [
+       "kann",
+       "kannst",
+       "können",
+       "könnt",
+       "muss",
+       "musst",
+       "müssen",
+       "müsst",
+       "darf",
+       "darfst",
+       "dürfen",
+       "dürft",
+       "will",
+       "willst",
+       "wollen",
+       "wollt",
+       "soll",
+       "sollst",
+       "sollen",
+       "sollt",
+       "möchte",
+       "möchtest",
+       "möchten",
+       "möchtet",
+       "müsste",
+       "müssten",
+       "könnte",
+       "könnten",
+       "dürfte",
+       "dürften",
+       "sollte",
+       "sollten"
+      ],
+      "words": [
+       "werden"
+      ],
+      "window": 16
+     }
+    ]
+   }
   },
   {
    "slug": "passiversatz-sich-lassen",
@@ -3900,7 +5271,46 @@
     "passivbedeutung-formen"
    ],
    "_source_file": "b2c1a.md",
-   "order": 101
+   "order": 101,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "lässt",
+        "lassen",
+        "ließ",
+        "liessen",
+        "ließe",
+        "liesse"
+       ],
+       [
+        "sich"
+       ]
+      ],
+      "window": 3
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "sich"
+       ],
+       [
+        "lassen",
+        "lässt",
+        "ließ",
+        "liessen",
+        "ließe",
+        "liesse"
+       ]
+      ],
+      "window": 4
+     }
+    ]
+   }
   },
   {
    "slug": "passivbedeutung-formen",
@@ -3936,7 +5346,21 @@
     "passiversatz-sich-lassen"
    ],
    "_source_file": "b2c1a.md",
-   "order": 102
+   "order": 102,
+   "match": {
+    "confidence": 0.62,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "gehören",
+       "gehört",
+       "gehörte",
+       "gehörten"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "unpersoenliches-passiv",
@@ -3972,7 +5396,8 @@
     "passiv-moeglichkeit"
    ],
    "_source_file": "b2c1a.md",
-   "order": 103
+   "order": 103,
+   "match": null
   },
   {
    "slug": "passiv-moeglichkeit",
@@ -4009,7 +5434,8 @@
     "passiv-alle-zeiten"
    ],
    "_source_file": "b2c1a.md",
-   "order": 104
+   "order": 104,
+   "match": null
   },
   {
    "slug": "wechselpraep-vertiefung",
@@ -4046,7 +5472,8 @@
     "lokale-praep-wohin"
    ],
    "_source_file": "b2c1a.md",
-   "order": 105
+   "order": 105,
+   "match": null
   },
   {
    "slug": "lokale-praep-haeufig",
@@ -4078,7 +5505,8 @@
     "lokale-praep-woher"
    ],
    "_source_file": "b2c1a.md",
-   "order": 106
+   "order": 106,
+   "match": null
   },
   {
    "slug": "lokale-praep-weitere",
@@ -4113,7 +5541,28 @@
     "praep-mit-genitiv"
    ],
    "_source_file": "b2c1a.md",
-   "order": 107
+   "order": 107,
+   "match": {
+    "confidence": 0.82,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "innerhalb",
+       "ausserhalb",
+       "oberhalb",
+       "unterhalb",
+       "entlang",
+       "inmitten",
+       "unweit",
+       "jenseits",
+       "diesseits",
+       "beidseits",
+       "gegenüber"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "temporale-praep-wichtigsten",
@@ -4156,7 +5605,8 @@
     "temporale-praep-weitere"
    ],
    "_source_file": "b2c1a.md",
-   "order": 108
+   "order": 108,
+   "match": null
   },
   {
    "slug": "temporale-praep-weitere",
@@ -4196,7 +5646,8 @@
     "temporale-praep-wichtigsten"
    ],
    "_source_file": "b2c1a.md",
-   "order": 109
+   "order": 109,
+   "match": null
   },
   {
    "slug": "kausale-praep",
@@ -4238,13 +5689,30 @@
     "referenz-praep"
    ],
    "_source_file": "b2c1a.md",
-   "order": 110
+   "order": 110,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "aufgrund",
+       "infolge",
+       "angesichts",
+       "dank",
+       "anlässlich",
+       "kraft",
+       "mangels"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "referenz-praep",
-   "title": "Reported-speech and reference prepositions (B2/C1)",
-   "level": "A1",
-   "level_rank": 1,
+   "title": "Reported-speech and reference prepositions",
+   "level": "B2/C1",
+   "level_rank": 4,
    "pattern": "**Laut** Statistik … / Der Statistik **zufolge** … / **hinsichtlich** …",
    "source": "Grammatik aktiv B2–C1, Einheit 26",
    "use": [
@@ -4274,7 +5742,23 @@
     "kausale-praep"
    ],
    "_source_file": "b2c1a.md",
-   "order": 111
+   "order": 111,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "laut",
+       "zufolge",
+       "gemäss",
+       "hinsichtlich",
+       "bezüglich",
+       "entsprechend"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "praep-positionen",
@@ -4312,7 +5796,24 @@
     "referenz-praep"
    ],
    "_source_file": "b2c1a.md",
-   "order": 112
+   "order": 112,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "zuliebe",
+       "zufolge",
+       "halber",
+       "gegenüber",
+       "entlang",
+       "ungeachtet",
+       "gemäss"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "sprechende-praep",
@@ -4355,7 +5856,27 @@
     "kausale-praep"
    ],
    "_source_file": "b2c1a.md",
-   "order": 113
+   "order": 113,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "zuliebe",
+       "mittels",
+       "mithilfe",
+       "anhand",
+       "zwecks",
+       "entgegen",
+       "ungeachtet",
+       "seitens",
+       "vonseiten",
+       "anstelle"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "praep-bedeutungen-1",
@@ -4393,7 +5914,8 @@
     "lokale-praep-haeufig"
    ],
    "_source_file": "b2c1a.md",
-   "order": 114
+   "order": 114,
+   "match": null
   },
   {
    "slug": "praep-bedeutungen-2",
@@ -4433,7 +5955,8 @@
     "praep-bedeutungen-1"
    ],
    "_source_file": "b2c1a.md",
-   "order": 115
+   "order": 115,
+   "match": null
   },
   {
    "slug": "verben-ergaenzungen",
@@ -4469,7 +5992,8 @@
     "verben-nomen-adj-mit-praep"
    ],
    "_source_file": "b2c1a.md",
-   "order": 116
+   "order": 116,
+   "match": null
   },
   {
    "slug": "verben-mit-genitiv",
@@ -4510,7 +6034,29 @@
     "genitiv-vertiefung"
    ],
    "_source_file": "b2c1a.md",
-   "order": 117
+   "order": 117,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "bedürfen",
+       "bedarf",
+       "gedenken",
+       "gedachte",
+       "bezichtigt",
+       "bezichtigen",
+       "verdächtigt",
+       "verdächtigen",
+       "beschuldigt",
+       "beschuldigen",
+       "rühmt",
+       "rühmen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "verben-nomen-adj-mit-praep",
@@ -4547,7 +6093,28 @@
     "feste-praep-dativ"
    ],
    "_source_file": "b2c1a.md",
-   "order": 118
+   "order": 118,
+   "match": {
+    "confidence": 0.76,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "darauf",
+       "daran",
+       "darüber",
+       "davon",
+       "dafür",
+       "womit",
+       "woran",
+       "worauf",
+       "worüber",
+       "wofür",
+       "worin"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "feste-praep-akkusativ",
@@ -4584,7 +6151,8 @@
     "verben-nomen-adj-mit-praep"
    ],
    "_source_file": "b2c1a.md",
-   "order": 119
+   "order": 119,
+   "match": null
   },
   {
    "slug": "feste-praep-dativ",
@@ -4620,7 +6188,8 @@
     "feste-praep-akkusativ"
    ],
    "_source_file": "b2c1a.md",
-   "order": 120
+   "order": 120,
+   "match": null
   },
   {
    "slug": "bildung-vergangenheitszeiten",
@@ -4651,7 +6220,8 @@
     "passiv-alle-zeiten"
    ],
    "_source_file": "b2c1a.md",
-   "order": 121
+   "order": 121,
+   "match": null
   },
   {
    "slug": "besondere-perfektformen",
@@ -4687,7 +6257,22 @@
     "infinitiv-ohne-zu"
    ],
    "_source_file": "b2c1a.md",
-   "order": 122
+   "order": 122,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "double_infinitive",
+      "aux": [
+       "habe",
+       "hast",
+       "hat",
+       "haben",
+       "habt"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "gebrauch-vergangenheit",
@@ -4723,7 +6308,8 @@
     "praeteritum-system"
    ],
    "_source_file": "b2c1a.md",
-   "order": 123
+   "order": 123,
+   "match": null
   },
   {
    "slug": "futur-vermutung-zukunft",
@@ -4761,7 +6347,39 @@
     "werden-funktionen"
    ],
    "_source_file": "b2c1a.md",
-   "order": 124
+   "order": 124,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "aux_participle_word",
+      "aux": [
+       "werde",
+       "wirst",
+       "wird",
+       "werden",
+       "werdet"
+      ],
+      "words": [
+       "haben",
+       "sein"
+      ],
+      "window": 16
+     },
+     {
+      "type": "aux",
+      "aux": [
+       "werde",
+       "wirst",
+       "wird",
+       "werden",
+       "werdet"
+      ],
+      "tail": "infinitive",
+      "window": 12
+     }
+    ]
+   }
   },
   {
    "slug": "zeiten-ueberblick",
@@ -4790,7 +6408,8 @@
     "futur-vermutung-zukunft"
    ],
    "_source_file": "b2c1a.md",
-   "order": 125
+   "order": 125,
+   "match": null
   },
   {
    "slug": "modalverben-vertiefung",
@@ -4826,7 +6445,21 @@
     "modalvermutung-gegenwart"
    ],
    "_source_file": "b2c1a.md",
-   "order": 126
+   "order": 126,
+   "match": {
+    "confidence": 0.65,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "brauche",
+       "brauchst",
+       "braucht",
+       "brauchen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "modalvermutung-gegenwart",
@@ -4867,7 +6500,23 @@
     "subjektive-modalverben"
    ],
    "_source_file": "b2c1a.md",
-   "order": 127
+   "order": 127,
+   "match": {
+    "confidence": 0.72,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "dürfte",
+       "dürften",
+       "müsste",
+       "müssten",
+       "könnte",
+       "könnten"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "modalvermutung-vergangenheit",
@@ -4907,13 +6556,37 @@
     "besondere-perfektformen"
    ],
    "_source_file": "b2c1a.md",
-   "order": 128
+   "order": 128,
+   "match": {
+    "confidence": 0.92,
+    "rules": [
+     {
+      "type": "aux_participle_word",
+      "aux": [
+       "muss",
+       "müsste",
+       "müssen",
+       "dürfte",
+       "dürften",
+       "kann",
+       "könnte",
+       "könnten"
+      ],
+      "words": [
+       "sein",
+       "haben",
+       "gewesen"
+      ],
+      "window": 16
+     }
+    ]
+   }
   },
   {
    "slug": "lassen-vertiefung",
-   "title": "lassen in depth (B2/C1)",
-   "level": "A1",
-   "level_rank": 1,
+   "title": "lassen in depth",
+   "level": "B2/C1",
+   "level_rank": 4,
    "pattern": "Leben und **leben lassen**.",
    "source": "Grammatik aktiv B2–C1, Einheit 44 (deepening of B1 Kap. 66)",
    "use": [
@@ -4946,7 +6619,8 @@
     "infinitiv-ohne-zu"
    ],
    "_source_file": "b2c1a.md",
-   "order": 129
+   "order": 129,
+   "match": null
   },
   {
    "slug": "trennbare-untrennbare-1",
@@ -4981,7 +6655,8 @@
     "trennbare-untrennbare-vergleichen"
    ],
    "_source_file": "b2c1b.md",
-   "order": 130
+   "order": 130,
+   "match": null
   },
   {
    "slug": "trennbare-untrennbare-2",
@@ -5016,7 +6691,8 @@
     "trennbare-untrennbare-1"
    ],
    "_source_file": "b2c1b.md",
-   "order": 131
+   "order": 131,
+   "match": null
   },
   {
    "slug": "genusregeln-vertiefung",
@@ -5052,7 +6728,8 @@
     "artikelgebrauch"
    ],
    "_source_file": "b2c1b.md",
-   "order": 132
+   "order": 132,
+   "match": null
   },
   {
    "slug": "artikelgebrauch",
@@ -5091,7 +6768,8 @@
     "genusregeln-vertiefung"
    ],
    "_source_file": "b2c1b.md",
-   "order": 133
+   "order": 133,
+   "match": null
   },
   {
    "slug": "genitiv-vertiefung",
@@ -5131,7 +6809,25 @@
     "n-deklination-vertiefung"
    ],
    "_source_file": "b2c1b.md",
-   "order": 134
+   "order": 134,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "dessen",
+       "deren",
+       "meinetwegen",
+       "deinetwegen",
+       "seinetwegen",
+       "unseretwegen",
+       "euretwegen",
+       "derentwegen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "n-deklination-vertiefung",
@@ -5169,7 +6865,8 @@
     "drei-deklinationen"
    ],
    "_source_file": "b2c1b.md",
-   "order": 135
+   "order": 135,
+   "match": null
   },
   {
    "slug": "drei-deklinationen",
@@ -5207,7 +6904,47 @@
     "adj-als-nomen-personen"
    ],
    "_source_file": "b2c1b.md",
-   "order": 136
+   "order": 136,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "angestellte",
+       "angestellter",
+       "angestellten",
+       "erwachsene",
+       "erwachsener",
+       "erwachsenen",
+       "verwandte",
+       "verwandter",
+       "verwandten",
+       "bekannte",
+       "bekannter",
+       "bekannten",
+       "arbeitslose",
+       "arbeitsloser",
+       "arbeitslosen",
+       "berufstätige",
+       "berufstätiger",
+       "berufstätigen",
+       "kranke",
+       "kranker",
+       "kranken",
+       "verlobte",
+       "verlobter",
+       "verlobten",
+       "verrückte",
+       "verrückter",
+       "verrückten",
+       "selbstständige",
+       "selbstständiger",
+       "selbstständigen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "indefinitpronomen-deklination",
@@ -5244,7 +6981,29 @@
     "possessivartikel"
    ],
    "_source_file": "b2c1b.md",
-   "order": 137
+   "order": 137,
+   "match": {
+    "confidence": 0.68,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "irgendein",
+       "irgendeine",
+       "irgendeinen",
+       "irgendeinem",
+       "irgendeiner",
+       "irgendwelche",
+       "irgendwelchen",
+       "irgendwelcher",
+       "welche",
+       "welchem",
+       "welchen",
+       "welcher"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "indefinitpronomen-menschen",
@@ -5283,7 +7042,29 @@
     "indefinitpronomen-deklination"
    ],
    "_source_file": "b2c1b.md",
-   "order": 138
+   "order": 138,
+   "match": {
+    "confidence": 0.78,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "jemand",
+       "jemanden",
+       "jemandem",
+       "niemand",
+       "niemanden",
+       "niemandem",
+       "jeder",
+       "jede",
+       "jedes",
+       "jedem",
+       "jeden",
+       "alle"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "indefinitpronomen-dinge",
@@ -5319,7 +7100,21 @@
     "indefinitpronomen-menschen"
    ],
    "_source_file": "b2c1b.md",
-   "order": 139
+   "order": 139,
+   "match": {
+    "confidence": 0.7,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "nichts",
+       "alles",
+       "etwas",
+       "beides"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "adjektivdeklination-vertiefung",
@@ -5359,13 +7154,14 @@
     "adj-deklination-ohne-artikel"
    ],
    "_source_file": "b2c1b.md",
-   "order": 140
+   "order": 140,
+   "match": null
   },
   {
    "slug": "artikelwoerter-adjektiv",
-   "title": "Determiners + adjective declension (B2/C1)",
-   "level": "A1",
-   "level_rank": 1,
+   "title": "Determiners + adjective declension",
+   "level": "B2/C1",
+   "level_rank": 4,
    "pattern": "Alle kleinen Kinder / dieser unser bester Freund",
    "source": "Grammatik aktiv B2–C1, Einheit 56",
    "use": [
@@ -5395,7 +7191,8 @@
     "adjektivdeklination-vertiefung"
    ],
    "_source_file": "b2c1b.md",
-   "order": 141
+   "order": 141,
+   "match": null
   },
   {
    "slug": "komparation-vertiefung",
@@ -5433,7 +7230,8 @@
     "superlativ"
    ],
    "_source_file": "b2c1b.md",
-   "order": 142
+   "order": 142,
+   "match": null
   },
   {
    "slug": "partizip1-2-als-adjektiv",
@@ -5469,7 +7267,8 @@
     "passiversatzformen"
    ],
    "_source_file": "b2c1b.md",
-   "order": 143
+   "order": 143,
+   "match": null
   },
   {
    "slug": "indirekte-rede-konjuktiv1",
@@ -5507,7 +7306,20 @@
     "referenz-praep"
    ],
    "_source_file": "b2c1b.md",
-   "order": 144
+   "order": 144,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "sei",
+       "seien",
+       "seist"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "indirekte-rede-vergangenheit",
@@ -5544,7 +7356,8 @@
     "besondere-perfektformen"
    ],
    "_source_file": "b2c1b.md",
-   "order": 145
+   "order": 145,
+   "match": null
   },
   {
    "slug": "indirekte-rede-aufforderungen",
@@ -5581,7 +7394,26 @@
     "modalvermutung-gegenwart"
    ],
    "_source_file": "b2c1b.md",
-   "order": 146
+   "order": 146,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "aux_participle_word",
+      "aux": [
+       "soll",
+       "sollen",
+       "will",
+       "wollen"
+      ],
+      "words": [
+       "haben",
+       "sein"
+      ],
+      "window": 14
+     }
+    ]
+   }
   },
   {
    "slug": "temporale-nebensaetze-vertiefung",
@@ -5622,7 +7454,21 @@
     "wenn-als"
    ],
    "_source_file": "b2c1b.md",
-   "order": 147
+   "order": 147,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "sobald",
+       "solange",
+       "sooft",
+       "ehe"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "kausale-konzessive-nebensaetze",
@@ -5660,7 +7506,19 @@
     "praep-adverb-konnektor-kausal"
    ],
    "_source_file": "b2c1b.md",
-   "order": 148
+   "order": 148,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "obwohl",
+       "wobei"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "konsekutive-nebensaetze",
@@ -5696,7 +7554,21 @@
     "kausale-konzessive-nebensaetze"
    ],
    "_source_file": "b2c1b.md",
-   "order": 149
+   "order": 149,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "sodass",
+       "weshalb",
+       "weswegen",
+       "dermassen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "konditionale-adversative-nebensaetze",
@@ -5732,7 +7604,20 @@
     "kausale-konzessive-nebensaetze"
    ],
    "_source_file": "b2c1b.md",
-   "order": 150
+   "order": 150,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "falls",
+       "sofern",
+       "wohingegen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "modale-nebensaetze",
@@ -5769,13 +7654,26 @@
     "konsekutive-nebensaetze"
    ],
    "_source_file": "b2c1b.md",
-   "order": 151
+   "order": 151,
+   "match": {
+    "confidence": 0.9,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "indem",
+       "dadurch",
+       "wodurch"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "infinitiv-mit-ohne-zu-vertiefung",
-   "title": "Infinitives with/without zu in depth (B2/C1)",
-   "level": "A1",
-   "level_rank": 1,
+   "title": "Infinitives with/without zu in depth",
+   "level": "B2/C1",
+   "level_rank": 4,
    "pattern": "Wir wollen pünktlich kommen, aber fürchten, zu spät losgefahren zu sein.",
    "source": "Grammatik aktiv B2–C1, Einheit 67 (deepening of B1 Kap. 73–74)",
    "use": [
@@ -5805,7 +7703,8 @@
     "dass-oder-zuinfinitiv"
    ],
    "_source_file": "b2c1b.md",
-   "order": 152
+   "order": 152,
+   "match": null
   },
   {
    "slug": "dass-oder-zuinfinitiv",
@@ -5841,13 +7740,14 @@
     "infinitiv-mit-ohne-zu-vertiefung"
    ],
    "_source_file": "b2c1b.md",
-   "order": 153
+   "order": 153,
+   "match": null
   },
   {
    "slug": "finale-modale-infinitive",
-   "title": "Final and modal infinitive/subordinate clauses (B2/C1)",
-   "level": "A1",
-   "level_rank": 1,
+   "title": "Final and modal infinitive/subordinate clauses",
+   "level": "B2/C1",
+   "level_rank": 4,
    "pattern": "**um … zu** / **damit** / **anstatt … zu** / **ohne … zu**",
    "source": "Grammatik aktiv B2–C1, Einheit 69 (deepening of B1 Kap. 79)",
    "use": [
@@ -5878,7 +7778,55 @@
     "konsekutive-nebensaetze"
    ],
    "_source_file": "b2c1b.md",
-   "order": 154
+   "order": 154,
+   "match": {
+    "confidence": 0.86,
+    "rules": [
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "ohne"
+       ],
+       [
+        "zu"
+       ]
+      ],
+      "window": 14
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "anstatt",
+        "statt"
+       ],
+       [
+        "zu"
+       ]
+      ],
+      "window": 14
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "um"
+       ],
+       [
+        "zu"
+       ]
+      ],
+      "window": 14
+     },
+     {
+      "type": "word",
+      "words": [
+       "damit"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "relativpronomen-nom-akk-dat",
@@ -5915,7 +7863,18 @@
     "relativpronomen-genitiv"
    ],
    "_source_file": "b2c1b.md",
-   "order": 155
+   "order": 155,
+   "match": {
+    "confidence": 0.84,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "denen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "relativpronomen-genitiv",
@@ -5951,13 +7910,25 @@
     "relativpronomen-nom-akk-dat"
    ],
    "_source_file": "b2c1b.md",
-   "order": 156
+   "order": 156,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "deren",
+       "dessen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "relativpronomen-w-als",
-   "title": "Relative pronouns with w- and als (B2/C1)",
-   "level": "A1",
-   "level_rank": 1,
+   "title": "Relative pronouns with w- and als",
+   "level": "B2/C1",
+   "level_rank": 4,
    "pattern": "etwas, **was** … / nichts, **worüber** … / der Ort, **wo** …",
    "source": "Grammatik aktiv B2–C1, Einheit 72",
    "use": [
@@ -5988,7 +7959,25 @@
     "praepositionaladverbien"
    ],
    "_source_file": "b2c1b.md",
-   "order": 157
+   "order": 157,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "worüber",
+       "woran",
+       "worauf",
+       "womit",
+       "wofür",
+       "wovon",
+       "worin",
+       "wodurch"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "doppelkonnektoren-vertiefung",
@@ -6022,7 +8011,48 @@
     "doppelkonnektoren"
    ],
    "_source_file": "b2c1b.md",
-   "order": 158
+   "order": 158,
+   "match": {
+    "confidence": 0.88,
+    "rules": [
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "teils"
+       ],
+       [
+        "teils"
+       ]
+      ],
+      "window": 14
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "einerseits"
+       ],
+       [
+        "andererseits"
+       ]
+      ],
+      "window": 16
+     },
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "bald"
+       ],
+       [
+        "bald"
+       ]
+      ],
+      "window": 14
+     }
+    ]
+   }
   },
   {
    "slug": "negationswoerter-vertiefung",
@@ -6060,7 +8090,24 @@
     "nicht-position"
    ],
    "_source_file": "b2c1b.md",
-   "order": 159
+   "order": 159,
+   "match": {
+    "confidence": 0.8,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "nie",
+       "niemals",
+       "nirgends",
+       "niegendwo",
+       "niemand",
+       "niemanden",
+       "nichts"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "irgend",
@@ -6096,7 +8143,18 @@
     "indefinitpronomen-deklination"
    ],
    "_source_file": "b2c1b.md",
-   "order": 160
+   "order": 160,
+   "match": {
+    "confidence": 0.92,
+    "rules": [
+     {
+      "type": "prefix",
+      "prefixes": [
+       "irgend"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "position-direktion",
@@ -6134,7 +8192,30 @@
     "positions-direktionsverben"
    ],
    "_source_file": "b2c1b.md",
-   "order": 161
+   "order": 161,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "rauf",
+       "runter",
+       "rüber",
+       "rein",
+       "raus",
+       "draussen",
+       "drinnen",
+       "drüben",
+       "hinauf",
+       "herab",
+       "herauf",
+       "hinunter",
+       "herunter"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "es",
@@ -6173,7 +8254,8 @@
     "informationsverteilung"
    ],
    "_source_file": "b2c1b.md",
-   "order": 162
+   "order": 162,
+   "match": null
   },
   {
    "slug": "funktionsverbgefuege-1",
@@ -6211,7 +8293,24 @@
     "nominal-und-verbalstil"
    ],
    "_source_file": "b2c1b.md",
-   "order": 163
+   "order": 163,
+   "match": {
+    "confidence": 0.6,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "entscheidung",
+       "antrag",
+       "abschied",
+       "kenntnis",
+       "verfügung",
+       "rolle",
+       "kauf"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "funktionsverbgefuege-2",
@@ -6248,7 +8347,25 @@
     "funktionsverbgefuege-1"
    ],
    "_source_file": "b2c1b.md",
-   "order": 164
+   "order": 164,
+   "match": {
+    "confidence": 0.76,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "versetzen",
+       "versetzt",
+       "geraten",
+       "gerät",
+       "geriet",
+       "unterziehen",
+       "bedürfen",
+       "bedarf"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "da-woerter",
@@ -6285,7 +8402,30 @@
     "lokale-adverbien"
    ],
    "_source_file": "b2c1b.md",
-   "order": 165
+   "order": 165,
+   "match": {
+    "confidence": 0.74,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "dabei",
+       "davon",
+       "dafür",
+       "darauf",
+       "dagegen",
+       "damit",
+       "dazu",
+       "daher",
+       "daran",
+       "darüber",
+       "danach",
+       "daneben",
+       "daraus"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "modalpartikeln",
@@ -6322,7 +8462,23 @@
     "auch-fokuspartikeln"
    ],
    "_source_file": "b2c1b.md",
-   "order": 166
+   "order": 166,
+   "match": {
+    "confidence": 0.66,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "doch",
+       "mal",
+       "halt",
+       "wohl",
+       "ruhig",
+       "etwa"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "nominalisierung",
@@ -6364,7 +8520,28 @@
     "funktionsverbgefuege-1"
    ],
    "_source_file": "b2c1b.md",
-   "order": 167
+   "order": 167,
+   "match": {
+    "confidence": 0.58,
+    "rules": [
+     {
+      "type": "suffix",
+      "suffixes": [
+       "ung",
+       "ungen",
+       "heit",
+       "keiten",
+       "keit",
+       "ion",
+       "ität",
+       "schafft",
+       "schaft",
+       "massnahme"
+      ],
+      "min_len": 6
+     }
+    ]
+   }
   },
   {
    "slug": "links-rechtsattribute",
@@ -6395,7 +8572,8 @@
     "nominalisierung"
    ],
    "_source_file": "b2c1b.md",
-   "order": 168
+   "order": 168,
+   "match": null
   },
   {
    "slug": "praep-adverb-konnektor-temporal",
@@ -6427,7 +8605,8 @@
     "nominal-und-verbalstil"
    ],
    "_source_file": "b2c1b.md",
-   "order": 169
+   "order": 169,
+   "match": null
   },
   {
    "slug": "praep-adverb-konnektor-kausal",
@@ -6466,7 +8645,8 @@
     "konsekutive-nebensaetze"
    ],
    "_source_file": "b2c1b.md",
-   "order": 170
+   "order": 170,
+   "match": null
   },
   {
    "slug": "praep-adverb-konnektor-modal",
@@ -6497,7 +8677,8 @@
     "modale-nebensaetze"
    ],
    "_source_file": "b2c1b.md",
-   "order": 171
+   "order": 171,
+   "match": null
   },
   {
    "slug": "kommaregeln",
@@ -6535,7 +8716,8 @@
     "relativpronomen-nom-akk-dat"
    ],
    "_source_file": "b2c1b.md",
-   "order": 172
+   "order": 172,
+   "match": null
   },
   {
    "slug": "muendliche-sprache",
@@ -6577,13 +8759,14 @@
     "nebensaetze-weil-wenn-dass"
    ],
    "_source_file": "b2c1b.md",
-   "order": 173
+   "order": 173,
+   "match": null
   },
   {
    "slug": "subjektive-modalverben",
-   "title": "Subjective modal verbs: degrees of certainty (B2/C1)",
-   "level": "A1",
-   "level_rank": 1,
+   "title": "Subjective modal verbs: degrees of certainty",
+   "level": "B2/C1",
+   "level_rank": 4,
    "pattern": "Die Diagnose **muss** falsch sein. / Jonas **dürfte** hochbegabt sein.",
    "source": "Aspekte neu Grammatik, S. 9–11 (complements #modalvermutung-gegenwart)",
    "use": [
@@ -6616,7 +8799,8 @@
     "modalvermutung-vergangenheit"
    ],
    "_source_file": "b2c1b.md",
-   "order": 174
+   "order": 174,
+   "match": null
   },
   {
    "slug": "passiversatzformen",
@@ -6651,7 +8835,37 @@
     "passivbedeutung-formen"
    ],
    "_source_file": "b2c1b.md",
-   "order": 175
+   "order": 175,
+   "match": {
+    "confidence": 0.85,
+    "rules": [
+     {
+      "type": "sequence",
+      "parts": [
+       [
+        "lässt",
+        "lassen",
+        "ließ",
+        "liessen",
+        "ließe",
+        "liesse"
+       ],
+       [
+        "sich"
+       ]
+      ],
+      "window": 3
+     },
+     {
+      "type": "word",
+      "words": [
+       "lösbar",
+       "erklärbar",
+       "verständlich"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "modalitaetsverben",
@@ -6690,7 +8904,8 @@
     "modalvermutung-gegenwart"
    ],
    "_source_file": "b2c1b.md",
-   "order": 176
+   "order": 176,
+   "match": null
   },
   {
    "slug": "partizipialgruppen",
@@ -6725,7 +8940,26 @@
     "links-rechtsattribute"
    ],
    "_source_file": "b2c1b.md",
-   "order": 177
+   "order": 177,
+   "match": {
+    "confidence": 0.78,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "betrachtet",
+       "geschätzt",
+       "gesagt",
+       "formuliert",
+       "genommen",
+       "angenommen",
+       "abgesehen",
+       "verglichen",
+       "ausgehend"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "weiterfuehrende-nebensaetze",
@@ -6763,7 +8997,24 @@
     "konsekutive-nebensaetze"
    ],
    "_source_file": "b2c1b.md",
-   "order": 178
+   "order": 178,
+   "match": {
+    "confidence": 0.78,
+    "rules": [
+     {
+      "type": "word",
+      "words": [
+       "worüber",
+       "woran",
+       "wofür",
+       "womit",
+       "wodurch",
+       "weshalb",
+       "weswegen"
+      ]
+     }
+    ]
+   }
   },
   {
    "slug": "nominal-und-verbalstil",
@@ -6800,7 +9051,8 @@
     "praep-adverb-konnektor-kausal"
    ],
    "_source_file": "b2c1b.md",
-   "order": 179
+   "order": 179,
+   "match": null
   }
  ]
 }
