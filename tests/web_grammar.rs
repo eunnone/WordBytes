@@ -60,6 +60,27 @@ async fn grammar_tab_lists_topics_ranked_and_filterable() {
 }
 
 #[tokio::test]
+async fn existing_word_panel_is_compact_with_inline_rename_and_autosave_hooks() {
+    let t = seeded_reader_app().await;
+    let sentence = "Das Haus ist groß.";
+    let url = format!(
+        "/terms/1/panel?context=reader&text_id=1&sentence={}",
+        urlencoding::encode(sentence)
+    );
+    let (status, _headers, body) = send(router(t.state), get(&url)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("data-term-edit-toggle"), "heading edit hook missing: {body}");
+    assert!(body.contains("data-term-word-edit"), "inline rename field missing: {body}");
+    assert!(body.contains("data-term-save"), "heading save button missing: {body}");
+    assert!(body.contains("term-quick-row"), "compact POS/status row missing: {body}");
+    assert!(body.contains("status-pills"), "compact status pills missing: {body}");
+    assert!(
+        !body.contains("class=\"form-actions\""),
+        "existing words should not show the full-width save bar: {body}"
+    );
+}
+
+#[tokio::test]
 async fn word_panel_without_grammar_matches_renders_no_chip_section() {
     let t = test_app().await;
     let (status, _headers, body) = send(router(t.state), get(&panel_url("Hallo."))).await;

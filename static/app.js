@@ -1043,6 +1043,54 @@
     }
   }
 
+  // Compact panel: the heading word toggles an inline rename field, the
+  // heading check submits, and existing words auto-save changed fields.
+  document.body.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target || !target.closest) {
+      return;
+    }
+    var editToggle = target.closest("[data-term-edit-toggle]");
+    if (editToggle) {
+      var scope = editToggle.closest("#term-panel") || document;
+      var wordEdit = scope.querySelector("[data-term-word-edit]");
+      if (!wordEdit) {
+        return;
+      }
+      wordEdit.hidden = !wordEdit.hidden;
+      editToggle.setAttribute("aria-expanded", wordEdit.hidden ? "false" : "true");
+      if (!wordEdit.hidden) {
+        var input = wordEdit.querySelector('input[name="text"]');
+        if (input) {
+          input.focus();
+          input.select();
+        }
+      }
+      return;
+    }
+    var saveButton = target.closest("[data-term-save]");
+    if (saveButton) {
+      event.preventDefault();
+      var saveScope = saveButton.closest("#term-panel") || document;
+      submitTermPanel(saveScope.querySelector("#term-form"));
+    }
+  });
+
+  document.body.addEventListener("change", function (event) {
+    var target = event.target;
+    if (!target || !target.form) {
+      return;
+    }
+    var form = target.form;
+    if (form.id !== "term-form" || !form.hasAttribute("data-status-remote")) {
+      return;
+    }
+    if (target.name === "status") {
+      return; // status uses its own HTMX request above
+    }
+    submitTermPanel(form);
+  });
+
   // Clicking a status saves immediately. Existing terms use a small
   // status-only request; new terms still create the row with the full form.
   document.body.addEventListener("change", function (event) {

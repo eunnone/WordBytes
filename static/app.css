@@ -8593,3 +8593,223 @@ body.player-focus-mode .player-layout:has(#term-panel:not(:empty)) {
 .grammar-table tbody tr:nth-child(even) td {
   background: var(--surface-alt);
 }
+
+/* Compact word panel: inline rename, one-row POS + status, short fields */
+.term-panel-content {
+  gap: 0.45rem;
+}
+
+.term-title-edit-trigger {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed transparent;
+  padding: 0;
+  cursor: text;
+  text-align: left;
+}
+
+.term-title-edit-trigger:hover,
+.term-title-edit-trigger:focus-visible {
+  border-bottom-color: var(--line-strong);
+}
+
+.term-heading-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--accent-strong);
+  cursor: pointer;
+  align-self: center;
+}
+
+.term-heading-save:hover {
+  background: var(--accent-soft-bg);
+  border-color: var(--line);
+}
+
+.term-form {
+  gap: 0.45rem;
+}
+
+.term-form .field {
+  gap: 0.18rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.term-form input[type="text"],
+.term-form input[type="number"],
+.term-form select {
+  min-height: 2.1rem;
+  padding: 0.38rem 0.55rem;
+  font-size: 0.88rem;
+}
+
+.term-form textarea {
+  min-height: 2.65rem;
+  height: 2.9rem;
+  max-height: 10rem;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.term-word-edit {
+  margin: 0;
+}
+
+.term-quick-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: start;
+}
+
+.term-quick-row .field {
+  min-width: 0;
+}
+
+.term-quick-row .status-options {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.term-quick-row .status-options legend {
+  margin: 0 0 0.18rem;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+}
+
+.status-pills .status-option {
+  position: relative;
+  flex: 1 1 auto;
+  width: auto;
+  min-height: 2.1rem;
+  padding: 0.18rem 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pills .status-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.status-pills .status-option:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* Compact grammar chips in the word panel */
+.grammar-matches {
+  padding: 0.4rem 0.5rem 0.45rem;
+}
+
+.grammar-matches-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+}
+
+.grammar-match-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.grammar-match-chip {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.grammar-match-chip.is-solid {
+  border-left-color: var(--accent);
+}
+
+.grammar-match-chip.is-likely {
+  border-left-color: var(--amber);
+}
+
+.grammar-match-title {
+  max-width: 14rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grammar-match-chip.is-likely .grammar-match-title {
+  font-weight: 500;
+}
+
+.grammar-match-meta {
+  flex-wrap: nowrap;
+  gap: 0.22rem;
+  font-size: 0.66rem;
+}
+
+.grammar-match-level {
+  padding: 0 0.25rem;
+  font-size: 0.64rem;
+}
+
+.grammar-match-likely {
+  font-size: 0.62rem;
+}
+
+.grammar-sentence-details {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.grammar-sentence-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.grammar-sentence-details .grammar-sentence {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}

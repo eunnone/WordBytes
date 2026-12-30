@@ -598,7 +598,8 @@ async fn term_panel_lists_extra_attributes() {
         "pos dropdown missing: {body}"
     );
     assert!(
-        body.contains("article-badge term-article article-das\">das</span> Haus"),
+        body.contains("article-badge term-article article-das\">das</span>")
+            && body.contains(">Haus</button>"),
         "article badge missing or not colored: {body}"
     );
 }
@@ -624,7 +625,8 @@ async fn term_panel_inherits_the_base_word_article() {
     }
     let (_s, _h, body) = send(router(t.state), get(&format!("/terms/{haeuser}/panel"))).await;
     assert!(
-        body.contains("article-badge term-article article-das\">das</span> Häuser"),
+        body.contains("article-badge term-article article-das\">das</span>")
+            && body.contains(">Häuser</button>"),
         "form did not inherit the base article: {body}"
     );
 }

@@ -2,10 +2,13 @@
 <div class="term-panel-content">
   <div class="term-panel-heading">
     <div class="term-title">
-      <h2>{% if panel.article_class != "" %}{% call ui::article_badge("term-article", panel.article_label, panel.article_class) %} {% endif %}{{ panel.term.text }}{% if panel.likely_name %}<span class="name-mark term-name-mark" title="{{ lang.pick("Likely name", "Wahrscheinlicher Name") }}">◆</span>{% endif %}</h2>
+      <h2>{% if panel.article_class != "" %}{% call ui::article_badge("term-article", panel.article_label, panel.article_class) %} {% endif %}{% if panel.is_new %}{{ panel.term.text }}{% else %}<button type="button" class="term-title-word term-title-edit-trigger" data-term-edit-toggle title="{{ lang.pick("Edit word", "Wort bearbeiten") }}" aria-expanded="false">{{ panel.term.text }}</button>{% endif %}{% if panel.likely_name %}<span class="name-mark term-name-mark" title="{{ lang.pick("Likely name", "Wahrscheinlicher Name") }}">◆</span>{% endif %}</h2>
       {% call ui::rank_badge(panel.frequency_rank_display, panel.frequency_rank_class, panel.frequency_rank_is_base, true, lang) %}
     </div>
     <div class="term-heading-actions">
+      {% if !panel.is_new %}
+      <button type="button" class="term-heading-save" data-term-save title="{{ lang.pick("Save changes", "Änderungen speichern") }}" aria-label="{{ lang.pick("Save changes", "Änderungen speichern") }}">{% include "partials/icons/check.html" %}</button>
+      {% endif %}
       {% if !panel.meaning_missing %}
       {% call ui::dict_link(panel.lookup_url, panel.term.text, false, "", "", lang) %}
       {% if !panel.translation_url.is_empty() %}
@@ -92,32 +95,37 @@
     <input type="hidden" name="text" value="{{ panel.term.text }}">
     <input type="hidden" name="key" value="{{ panel.term.text_lc }}">
     {% else %}
-    <label class="field">{{ lang.pick("Word", "Wort") }}
-      <input class="term-word-input" type="text" name="text" value="{{ panel.term.text }}" required>
-    </label>
+    <div class="term-word-edit" data-term-word-edit{% if panel.form_error.is_empty() %} hidden{% endif %}>
+      <label class="sr-only" for="term-word-input-{{ panel.term.id }}">{{ lang.pick("Word", "Wort") }}</label>
+      <input id="term-word-input-{{ panel.term.id }}" class="term-word-input" type="text" name="text" value="{{ panel.term.text }}" required>
+    </div>
     {% endif %}
 
-    <label class="field">{{ lang.pick("Part of speech", "Wortart") }}
-      <select name="pos">
-        {% for option in panel.pos_options %}
-        <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
-        {% endfor %}
-      </select>
-    </label>
+    <div class="term-quick-row">
+      <label class="field term-pos-field">{{ lang.pick("Part of speech", "Wortart") }}
+        <select name="pos">
+          {% for option in panel.pos_options %}
+          <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <fieldset id="term-status" class="status-options"{% if !panel.is_new %} hx-post="/terms/{{ panel.term.id }}/status" hx-trigger="change from:input[name='status']" hx-target="#term-status" hx-swap="none" hx-include="closest form"{% endif %}>
+        <legend>{{ lang.pick("Status", "Status") }}</legend>
+        <div class="status-pills">
+          {% for option in panel.statuses %}
+          <label class="status-option {{ option.css_class }}">
+            <input type="radio" name="status" value="{{ option.value }}"{% if option.checked %} checked{% endif %}>
+            {{ option.label }}
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    </div>
 
     {% if panel.form_error != "" %}
     <div class="alert" role="alert">{{ panel.form_error }}</div>
     {% endif %}
-
-    <fieldset id="term-status" class="status-options"{% if !panel.is_new %} hx-post="/terms/{{ panel.term.id }}/status" hx-trigger="change from:input[name='status']" hx-target="#term-status" hx-swap="none" hx-include="closest form"{% endif %}>
-      <legend>{{ lang.pick("Status", "Status") }}</legend>
-      {% for option in panel.statuses %}
-      <label class="status-option {{ option.css_class }}">
-        <input type="radio" name="status" value="{{ option.value }}"{% if option.checked %} checked{% endif %}>
-        {{ option.label }}
-      </label>
-      {% endfor %}
-    </fieldset>
 
     <label class="field">{{ lang.pick("Meaning", "Bedeutung") }}
       <textarea name="meaning">{{ panel.term.meaning }}</textarea>
@@ -140,9 +148,11 @@
     </label>
     {% endif %}
 
+    {% if panel.is_new %}
     <div class="form-actions">
       <button class="button small primary" type="submit">{{ lang.pick("Save", "Speichern") }}</button>
     </div>
+    {% endif %}
   </form>
 
   {% if !panel.is_new %}
@@ -187,21 +197,22 @@
   {% if !panel.grammar_matches.is_empty() %}
   <section class="grammar-matches" aria-label="{{ lang.pick("Grammar in this sentence", "Grammatik in diesem Satz") }}">
     <h3 class="grammar-matches-title">{{ lang.pick("Grammar in this sentence", "Grammatik in diesem Satz") }}</h3>
+    <div class="grammar-match-chips">
+      {% for item in panel.grammar_matches %}
+      <a class="grammar-match-chip{% if item.solid %} is-solid{% else %} is-likely{% endif %}" href="{{ item.url }}" title="{{ item.pattern }}{% if !item.evidence.is_empty() %} — {{ item.evidence }}{% endif %}">
+        <span class="grammar-match-title">{{ item.title }}</span>
+        <span class="grammar-match-meta"><span class="grammar-match-level">{{ item.level }}</span>{% if !item.solid %}<span class="grammar-match-likely">{{ lang.pick("likely", "wahrscheinlich") }}</span>{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
     {% match panel.grammar_sentence %}
     {% when Some with (sentence) %}
-    <p class="grammar-sentence">{{ sentence.before }}<mark>{{ sentence.matched }}</mark>{{ sentence.after }}</p>
+    <details class="grammar-sentence-details">
+      <summary>{{ lang.pick("Show sentence", "Satz anzeigen") }}</summary>
+      <p class="grammar-sentence">{{ sentence.before }}<mark>{{ sentence.matched }}</mark>{{ sentence.after }}</p>
+    </details>
     {% when None %}
     {% endmatch %}
-    <ul class="grammar-match-list">
-      {% for item in panel.grammar_matches %}
-      <li>
-        <a class="grammar-match-chip{% if item.solid %} is-solid{% else %} is-likely{% endif %}" href="{{ item.url }}" title="{{ item.pattern }}">
-          <span class="grammar-match-title">{{ item.title }}</span>
-          <span class="grammar-match-meta"><span class="grammar-match-level">{{ item.level }}</span><span class="grammar-match-evidence">{{ item.evidence }}</span>{% if !item.solid %}<span class="grammar-match-likely">{{ lang.pick("likely", "wahrscheinlich") }}</span>{% endif %}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
   </section>
   {% endif %}
 </div>

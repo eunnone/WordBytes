@@ -159,6 +159,9 @@ fn term_panel_keeps_form_and_delete_hooks() {
         "data-delete-cancel",
         "class=\"status-option",
         "data-base-suggest",
+        "data-term-edit-toggle",
+        "data-term-word-edit",
+        "data-term-save",
     ] {
         assert!(
             panel.contains(hook),
