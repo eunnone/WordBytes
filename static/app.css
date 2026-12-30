@@ -4396,7 +4396,7 @@ html[data-reader-continuous="on"] .reader-footer .reader-nav {
 
 /* Grammar in this sentence: ranked chips inside the word panel */
 .grammar-matches {
-  margin: 0 0 0.7rem;
+  margin: 0;
   padding: 0.55rem 0.65rem 0.6rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -8400,4 +8400,95 @@ body.player-focus-mode .player-layout:has(#term-panel:not(:empty)) {
 
 .grammar-topic-related a:hover {
   text-decoration: underline;
+}
+
+/* Central grammar tab: ranked, filterable topic list */
+.grammar-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 0.75rem;
+}
+
+.grammar-filter-search {
+  flex: 1 1 16rem;
+  min-width: 12rem;
+}
+
+.grammar-filter-search input,
+.grammar-filter-level select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--field-bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.grammar-filter-level select {
+  width: auto;
+  min-width: 9rem;
+}
+
+.grammar-filter-reset {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.grammar-index-count {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.grammar-index {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.grammar-index-row {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.grammar-index-row:hover,
+.grammar-index-row:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+  text-decoration: none;
+}
+
+.grammar-index-rank {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.grammar-index-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.grammar-index-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.grammar-index-pattern {
+  color: var(--muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
 }

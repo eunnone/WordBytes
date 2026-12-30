@@ -12,10 +12,6 @@
   {% if !topic.pattern.is_empty() %}
   <p class="grammar-topic-pattern">{% for part in topic.pattern %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
   {% endif %}
-  {% if !topic.source.is_empty() %}
-  <p class="grammar-topic-source">{{ topic.source }}</p>
-  {% endif %}
-
   {% if !topic.use_lines.is_empty() %}
   <section class="grammar-topic-section">
     <h2>{{ lang.pick("Use", "Gebrauch") }}</h2>

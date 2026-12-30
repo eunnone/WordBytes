@@ -24,6 +24,39 @@ async fn word_panel_shows_grammar_chips_for_the_clicked_sentence() {
         "expected passive chip: {body}"
     );
     assert!(body.contains("<mark>"), "expected highlighted top match: {body}");
+    // The grammar section sits at the end of the panel, after the form.
+    let grammar_pos = body.rfind("grammar-matches").expect("grammar section");
+    let form_pos = body.rfind("id=\"term-form\"").expect("term form");
+    assert!(
+        grammar_pos > form_pos,
+        "grammar section should come after the term form: {body}"
+    );
+}
+
+#[tokio::test]
+async fn grammar_tab_lists_topics_ranked_and_filterable() {
+    let t = test_app().await;
+    let (status, _headers, body) = send(router(t.state.clone()), get("/grammar")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("data-nav=\"grammar\""), "nav entry missing: {body}");
+    assert!(body.contains("href=\"/grammar/personalpronomen\""), "first topic link missing: {body}");
+    assert!(body.contains("#1"), "ranking missing: {body}");
+    assert!(!body.contains("Grammatik aktiv"), "book reference leaked: {body}");
+    assert!(!body.contains("Aspekte neu"), "book reference leaked: {body}");
+
+    let (status, _headers, body) =
+        send(router(t.state.clone()), get("/grammar?level=A1&q=Perfekt")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("von 179"), "filter count missing: {body}");
+    assert!(body.contains("Perfekt with"), "matching topic missing: {body}");
+
+    let (status, _headers, body) =
+        send(router(t.state), get("/grammar?q=zzzz")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(
+        body.contains("Keine Grammatikthemen passen"),
+        "empty state missing: {body}"
+    );
 }
 
 #[tokio::test]
@@ -43,7 +76,10 @@ async fn grammar_topic_page_shows_notes_and_examples() {
     assert!(body.contains("Passive: werden + participle"), "body: {body}");
     assert!(body.contains("Grammatik-Notiz"), "body: {body}");
     assert!(body.contains("Beispiele"), "body: {body}");
-    assert!(body.contains(">A1<") || body.contains("A1"), "body: {body}");
+    assert!(body.contains(">B1<"), "level badge missing: {body}");
+    assert!(!body.contains("Grammatik aktiv"), "book reference leaked: {body}");
+    assert!(!body.contains("Aspekte neu"), "book reference leaked: {body}");
+    assert!(body.contains("href=\"/grammar\""), "nav link missing: {body}");
 }
 
 #[tokio::test]

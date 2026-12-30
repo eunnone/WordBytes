@@ -51,27 +51,6 @@
   </div>
   {% endif %}
 
-  {% if !panel.grammar_matches.is_empty() %}
-  <section class="grammar-matches" aria-label="{{ lang.pick("Grammar in this sentence", "Grammatik in diesem Satz") }}">
-    <h3 class="grammar-matches-title">{{ lang.pick("Grammar in this sentence", "Grammatik in diesem Satz") }}</h3>
-    {% match panel.grammar_sentence %}
-    {% when Some with (sentence) %}
-    <p class="grammar-sentence">{{ sentence.before }}<mark>{{ sentence.matched }}</mark>{{ sentence.after }}</p>
-    {% when None %}
-    {% endmatch %}
-    <ul class="grammar-match-list">
-      {% for item in panel.grammar_matches %}
-      <li>
-        <a class="grammar-match-chip{% if item.solid %} is-solid{% else %} is-likely{% endif %}" href="{{ item.url }}" title="{{ item.pattern }}">
-          <span class="grammar-match-title">{{ item.title }}</span>
-          <span class="grammar-match-meta"><span class="grammar-match-level">{{ item.level }}</span><span class="grammar-match-evidence">{{ item.evidence }}</span>{% if !item.solid %}<span class="grammar-match-likely">{{ lang.pick("likely", "wahrscheinlich") }}</span>{% endif %}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
-
   <div id="panel-hints">
   {% call ui::separable_hint(panel.separable_hint, false, lang) %}
 
@@ -203,5 +182,26 @@
     {% endif %}
     </div>
   </details>
+  {% endif %}
+
+  {% if !panel.grammar_matches.is_empty() %}
+  <section class="grammar-matches" aria-label="{{ lang.pick("Grammar in this sentence", "Grammatik in diesem Satz") }}">
+    <h3 class="grammar-matches-title">{{ lang.pick("Grammar in this sentence", "Grammatik in diesem Satz") }}</h3>
+    {% match panel.grammar_sentence %}
+    {% when Some with (sentence) %}
+    <p class="grammar-sentence">{{ sentence.before }}<mark>{{ sentence.matched }}</mark>{{ sentence.after }}</p>
+    {% when None %}
+    {% endmatch %}
+    <ul class="grammar-match-list">
+      {% for item in panel.grammar_matches %}
+      <li>
+        <a class="grammar-match-chip{% if item.solid %} is-solid{% else %} is-likely{% endif %}" href="{{ item.url }}" title="{{ item.pattern }}">
+          <span class="grammar-match-title">{{ item.title }}</span>
+          <span class="grammar-match-meta"><span class="grammar-match-level">{{ item.level }}</span><span class="grammar-match-evidence">{{ item.evidence }}</span>{% if !item.solid %}<span class="grammar-match-likely">{{ lang.pick("likely", "wahrscheinlich") }}</span>{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
   {% endif %}
 </div>

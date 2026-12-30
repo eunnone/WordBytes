@@ -30,7 +30,6 @@ pub struct Topic {
     pub level_rank: u32,
     pub order: u32,
     pub pattern: String,
-    pub source: String,
     #[serde(rename = "use", default)]
     pub use_lines: Vec<String>,
     #[serde(default)]

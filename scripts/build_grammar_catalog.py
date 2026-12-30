@@ -79,7 +79,6 @@ def parse_section(heading: str, body: str, source_file: str) -> dict:
         "level": level or "A1",
         "level_rank": rank,
         "pattern": joined("Pattern"),
-        "source": joined("Source"),
         "use": fields.get("Use", []),
         "formation": fields.get("Formation", []),
         "examples": [parse_example(e) for e in fields.get("Examples", [])],
