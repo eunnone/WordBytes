@@ -12,10 +12,10 @@
 
 <h3 class="help-sub">{{ lang.pick("Word colors", "Wortfarben") }}</h3>
 <p class="help-colors">
-  <span class="status-unknown">{{ lang.pick("Unknown", "Unbekannt") }}</span>
-  <span class="status-learning">{{ lang.pick("Learning", "Lernend") }}</span>
-  <span>{{ lang.pick("Known", "Bekannt") }}</span>
-  <span>{{ lang.pick("Ignored", "Ignoriert") }}</span>
+  <span><i class="help-dot help-dot-unknown"></i>{{ lang.pick("Unknown", "Unbekannt") }}</span>
+  <span><i class="help-dot help-dot-learning"></i>{{ lang.pick("Learning", "Lernend") }}</span>
+  <span><i class="help-dot help-dot-known"></i>{{ lang.pick("Known", "Bekannt") }}</span>
+  <span><i class="help-dot help-dot-ignored"></i>{{ lang.pick("Ignored", "Ignoriert") }}</span>
 </p>
 
 <h3 class="help-sub">{{ lang.pick("Reader shortcuts", "Tastenkürzel im Lesemodus") }}</h3>
@@ -33,4 +33,4 @@
   </tbody>
 </table>
 
-<p class="hint">{{ lang.pick("Language, theme, shortcuts, and backup live in Settings; Lemmatize builds the lemma index with spaCy.", "Sprache, Theme, Tastenkürzel und Backup findest du in den Einstellungen; Lemmatisieren baut den Lemma-Index mit spaCy auf.") }}</p>
+<p class="hint">{{ lang.pick("Language, theme, shortcuts and backup live in Settings. Under Word forms you can rebuild the word index if a scan is needed.", "Sprache, Theme, Tastenkürzel und Backup findest du in den Einstellungen. Unter Wortformen kannst du den Wortindex neu aufbauen, falls ein Scan nötig ist.") }}</p>

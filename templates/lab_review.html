@@ -13,6 +13,7 @@
 
 {% include "partials/lab_nav.html" %}
 
+<div class="review-page">
 <section class="review-summary" aria-label="{{ lang.pick("Review summary", "Übersicht") }}">
   <span><strong>{{ counts.due }}</strong> {{ lang.pick("due now", "jetzt fällig") }}</span>
   <span><strong>{{ counts.learning }}</strong> {{ lang.pick("Learning cards", "lernende Karten") }}</span>
@@ -162,4 +163,5 @@
 </section>
 {% endmatch %}
 {% endif %}
+</div>
 {% endblock %}

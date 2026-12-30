@@ -7,6 +7,7 @@ use axum::Form;
 use serde::{Deserialize, Serialize};
 
 use crate::i18n::Lang;
+use crate::repo::stats::format_count;
 use crate::services::{
     frequency_words, mark_known, preview_mark_known, MarkKnownScope,
     FREQUENCY_BLOCK_COUNT, FREQUENCY_GROUP_SIZE, FREQUENCY_WORD_LIMIT,
@@ -38,12 +39,12 @@ struct FrequencyGroupView {
 struct VocabularyFrequencyTemplate {
     groups: Vec<FrequencyGroupView>,
     word_count: usize,
-    min_rank: i64,
-    max_rank: i64,
-    unknown: usize,
-    learning: usize,
-    known: usize,
-    ignored: usize,
+    word_count_label: String,
+    max_rank_label: String,
+    unknown_label: String,
+    learning_label: String,
+    known_label: String,
+    ignored_label: String,
     shortcuts: Shortcuts,
     lang: Lang,
 }
@@ -85,7 +86,6 @@ pub async fn frequency_page(State(state): State<AppState>) -> Result<Html<String
         })
         .collect();
 
-    let min_rank = views.iter().map(|word| word.rank).min().unwrap_or(0);
     let max_rank = views.iter().map(|word| word.rank).max().unwrap_or(0);
     let groups: Vec<FrequencyGroupView> = views
         .chunks_mut(FREQUENCY_GROUP_SIZE)
@@ -105,12 +105,12 @@ pub async fn frequency_page(State(state): State<AppState>) -> Result<Html<String
         VocabularyFrequencyTemplate {
             groups,
             word_count,
-            min_rank,
-            max_rank,
-            unknown: list.unknown,
-            learning: list.learning,
-            known: list.known,
-            ignored: list.ignored,
+            word_count_label: format_count(word_count as i64),
+            max_rank_label: format_count(max_rank),
+            unknown_label: format_count(list.unknown as i64),
+            learning_label: format_count(list.learning as i64),
+            known_label: format_count(list.known as i64),
+            ignored_label: format_count(list.ignored as i64),
             shortcuts: state.shortcuts(),
             lang,
         },

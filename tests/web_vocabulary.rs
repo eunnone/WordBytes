@@ -1100,3 +1100,21 @@ async fn dictionary_lookup_buttons_are_prominent_without_meaning() {
         "every word row should have a lookup link: {body}"
     );
 }
+
+#[tokio::test]
+async fn rows_per_page_limits_the_list_and_keeps_the_setting_in_links() {
+    let t = test_app().await;
+    let mut terms: Vec<(String, String, Option<i64>, Status)> = Vec::new();
+    for index in 0..30 {
+        terms.push((format!("Wort{index:02}"), format!("meaning {index}"), None, Status::Unknown));
+    }
+    let refs: Vec<(&str, &str, Option<i64>, Status)> = terms
+        .iter()
+        .map(|(word, meaning, rank, status)| (word.as_str(), meaning.as_str(), *rank, *status))
+        .collect();
+    seed_terms(&t, &refs).await;
+    let (status, _h, body) = send(router(t.state), get("/vocabulary?per_page=25&kind=all")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("1–25 von 30"), "range missing: {body}");
+    assert!(body.contains("per_page=25"), "page size lost in links: {body}");
+}

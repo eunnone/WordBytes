@@ -36,7 +36,17 @@ pub struct VocabularyParams {
     pub kind: Option<String>,
     pub base: Option<String>,
     pub page: Option<String>,
+    pub per_page: Option<String>,
     pub cleaned: Option<String>,
+}
+
+fn parse_page_size(raw: Option<&str>) -> i64 {
+    match raw.map(str::trim) {
+        Some("25") => 25,
+        Some("50") => 50,
+        Some("100") => 100,
+        _ => PAGE_SIZE,
+    }
 }
 
 /// Form for manually creating a vocabulary entry.
@@ -114,6 +124,8 @@ pub async fn vocabulary(
         .filter(|base| !base.is_empty());
     let base_value = base.clone().unwrap_or_default();
     let page = parse_page(params.page.as_deref());
+    let per_page = parse_page_size(params.per_page.as_deref());
+    let per_page_value = per_page.to_string();
     let cleaned_count = params
         .cleaned
         .as_deref()
@@ -139,14 +151,14 @@ pub async fn vocabulary(
         kind,
         base: base.clone(),
         page,
-        per_page: PAGE_SIZE,
+        per_page,
     };
 
     let (terms, total, page, total_pages, cleanup_count, parents, form_counts, genders) =
         with_conn_lang(&state, lang, move |conn| {
             let repo = TermRepo::new(conn);
             let total = repo.count(&query)?;
-            let total_pages = ((total + PAGE_SIZE - 1) / PAGE_SIZE).max(1);
+            let total_pages = ((total + per_page - 1) / per_page).max(1);
             let mut query = query;
             // A page past the end is clamped to the last page so that existing
             // matches do not appear empty.
@@ -209,6 +221,7 @@ pub async fn vocabulary(
         dir_value,
         kind_value: &kind_value,
         base_value: &base_value,
+        per_page_value: &per_page_value,
         page,
         sort,
         descending,
@@ -216,9 +229,9 @@ pub async fn vocabulary(
     let range_start = if total == 0 {
         0
     } else {
-        (page - 1) * PAGE_SIZE + 1
+        (page - 1) * per_page + 1
     };
-    let range_end = (page * PAGE_SIZE).min(total);
+    let range_end = (page * per_page).min(total);
     let has_prev = page > 1;
     let has_next = page < total_pages;
     let is_htmx = headers.contains_key("hx-request");
@@ -240,6 +253,7 @@ pub async fn vocabulary(
         range_start: format_count(range_start),
         range_end: format_count(range_end),
         total_display: format_count(total),
+        per_page_value: per_page_value.clone(),
         sort_dir: dir_value.to_string(),
         word_sort_url: links.word_sort_url.clone(),
         pos_sort_url: links.pos_sort_url.clone(),
@@ -272,6 +286,7 @@ pub async fn vocabulary(
             q,
             kind_value,
             base_value,
+            per_page_value,
             all_url: links.all_url,
             base_url: links.base_url,
             form_url: links.form_url,

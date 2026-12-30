@@ -30,6 +30,7 @@ pub enum StudyStatusFilter {
     Unknown,
     Learning,
     Open,
+    Ignored,
     All,
 }
 
@@ -38,6 +39,7 @@ impl StudyStatusFilter {
         match raw.map(str::trim) {
             Some("learning") => Self::Learning,
             Some("open") => Self::Open,
+            Some("ignored") => Self::Ignored,
             Some("all") => Self::All,
             _ => Self::Unknown,
         }
@@ -48,6 +50,7 @@ impl StudyStatusFilter {
             Self::Unknown => "unknown",
             Self::Learning => "learning",
             Self::Open => "open",
+            Self::Ignored => "ignored",
             Self::All => "all",
         }
     }
@@ -57,6 +60,7 @@ impl StudyStatusFilter {
             Self::Unknown => status == Status::Unknown,
             Self::Learning => status == Status::Learning,
             Self::Open => matches!(status, Status::Unknown | Status::Learning),
+            Self::Ignored => status == Status::Ignored,
             Self::All => true,
         }
     }

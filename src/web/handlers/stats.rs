@@ -35,6 +35,8 @@ struct StatsTemplate {
     growth_series_options: Vec<ToggleLink>,
     words_last_7_label: String,
     words_last_30_label: String,
+    minutes_last_7_label: String,
+    minutes_last_30_label: String,
     vocabulary_rows: Vec<VocabularyStatusRow>,
     vocabulary_status_bar: Vec<StatusBarSegment>,
     vocabulary_bar_label: String,
@@ -173,6 +175,10 @@ pub async fn stats(
     let (vocabulary_status_bar, vocabulary_bar_label) = vocabulary_status_bar(&stats, lang);
     let words_last_7_label = format_count(stats.words_last_7_days);
     let words_last_30_label = format_count(stats.words_last_30_days);
+    let minutes_last_7_label =
+        format_reading_time(stats.minutes_last_7_days.saturating_mul(60), lang);
+    let minutes_last_30_label =
+        format_reading_time(stats.minutes_last_30_days.saturating_mul(60), lang);
     render(
         StatsTemplate {
             stats,
@@ -187,6 +193,8 @@ pub async fn stats(
             growth_series_options,
             words_last_7_label,
             words_last_30_label,
+            minutes_last_7_label,
+            minutes_last_30_label,
             vocabulary_rows,
             vocabulary_status_bar,
             vocabulary_bar_label,

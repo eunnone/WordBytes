@@ -30,8 +30,9 @@
 <form class="vocabulary-filters" method="get" action="/vocabulary" data-vocabulary-filters hx-get="/vocabulary" hx-target="#vocabulary-results" hx-swap="innerHTML" hx-push-url="true" hx-sync="this:replace" hx-trigger="submit, change from:select, vocabulary-search">
   <input type="hidden" name="kind" value="{{ kind_value }}">
   {% if !base_value.is_empty() %}<input type="hidden" name="base" value="{{ base_value }}">{% endif %}
+  <input type="hidden" name="per_page" value="{{ per_page_value }}">
   <label class="inline-field">{{ lang.pick("Search", "Suchen") }}
-    <input type="search" name="q" value="{{ q }}" placeholder='{{ lang.pick("Word, meaning, or example sentence", "Wort, Bedeutung oder Beispielsatz") }}'>
+    <input type="search" name="q" value="{{ q }}" placeholder='{{ lang.pick("Word, meaning, or example", "Wort, Bedeutung oder Beispiel") }}'>
   </label>
   <label class="inline-field">{{ lang.pick("Status", "Status") }}
     <select name="status">
@@ -45,6 +46,13 @@
       {% for option in pos_options %}
       <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
       {% endfor %}
+    </select>
+  </label>
+  <label class="inline-field">{{ lang.pick("Rows", "Zeilen") }}
+    <select name="per_page">
+      <option value="25"{% if per_page_value == "25" %} selected{% endif %}>25</option>
+      <option value="50"{% if per_page_value == "50" %} selected{% endif %}>50</option>
+      <option value="100"{% if per_page_value == "100" %} selected{% endif %}>100</option>
     </select>
   </label>
   <div class="filter-actions">

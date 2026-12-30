@@ -33,6 +33,7 @@
         <input type="hidden" name="dir" value="{{ sort_dir }}">
         <input type="hidden" name="kind" value="{{ kind_value }}">
         <input type="hidden" name="base" value="{{ base_value }}">
+        <input type="hidden" name="per_page" value="{{ per_page_value }}">
         <input type="hidden" name="page" value="{{ page }}">
         <div class="advanced-action-copy">
           <h3>{{ lang.pick("Set all filtered words", "Alle gefilterten Vokabeln setzen") }}</h3>
@@ -72,6 +73,7 @@
   <input type="hidden" name="dir" value="{{ sort_dir }}">
   <input type="hidden" name="kind" value="{{ kind_value }}">
   <input type="hidden" name="base" value="{{ base_value }}">
+  <input type="hidden" name="per_page" value="{{ per_page_value }}">
   <input type="hidden" name="page" value="{{ page }}">
   <div class="bulk-bar bulk-bar-compact">
     <label class="inline-field">{{ lang.pick("Status", "Status") }}
@@ -106,6 +108,7 @@
       <input type="hidden" name="sort" value="{{ sort_value }}">
       <input type="hidden" name="dir" value="{{ sort_dir }}">
       <input type="hidden" name="kind" value="{{ kind_value }}">
+      <input type="hidden" name="per_page" value="{{ per_page_value }}">
       {% if !base_value.is_empty() %}<input type="hidden" name="base" value="{{ base_value }}">{% endif %}
       <label class="sr-only" for="vocab-page-jump">{{ lang.pick("Go to page", "Zu Seite") }}</label>
       <input id="vocab-page-jump" class="pagination-jump-input" type="number" name="page" value="{{ page }}" min="1" max="{{ total_pages }}" step="1" inputmode="numeric">

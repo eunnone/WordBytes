@@ -198,7 +198,7 @@
         <fieldset class="settings-shortcut-group settings-shortcut-lookup">
           <legend class="sr-only">{{ lang.pick("Quick lookup", "Schnellansicht") }}</legend>
           <label class="field">{{ lang.pick("Quick lookup", "Schnellansicht") }}
-            <input class="shortcut-input" type="text" value="{{ shortcuts.lookup_label(lang) }}" data-modifier-capture placeholder="–" autocomplete="off" autocapitalize="off" spellcheck="false" title="{{ lang.pick("Click, then press Alt, Ctrl or Shift. Backspace turns it off.", "Klicken, dann Alt, Strg oder Umschalt drücken. Mit Rücktaste deaktivierst du sie.") }}" aria-label="{{ lang.pick("Quick lookup key", "Taste für Schnellansicht") }}">
+            <input class="shortcut-input{% if shortcuts.lookup.is_off() %} is-off{% endif %}" type="text" value="{{ shortcuts.lookup_label(lang) }}" data-modifier-capture placeholder="–" autocomplete="off" autocapitalize="off" spellcheck="false" title="{{ lang.pick("Click, then press Alt, Ctrl or Shift. Backspace turns it off.", "Klicken, dann Alt, Strg oder Umschalt drücken. Mit Rücktaste deaktivierst du sie.") }}" aria-label="{{ lang.pick("Quick lookup key", "Taste für Schnellansicht") }}">
             <input type="hidden" name="lookup" value="{{ shortcuts.lookup.as_str() }}" data-modifier-value>
           </label>
         </fieldset>
@@ -222,7 +222,7 @@
       <div class="diagnostics-db">
         <dt>{{ lang.pick("Database", "Datenbank") }}</dt>
         <dd>
-          <span class="db-path" title="{{ db_path }}">{{ db_path }} <span class="db-size">({{ db_size_label }})</span></span>
+          <span class="db-path" title="{{ db_path }}">{{ db_file_name }} <span class="db-size">({{ db_size_label }})</span></span>
           <a class="button small primary" href="/settings/backup" download>{{ lang.pick("Download", "Herunterladen") }}</a>
         </dd>
       </div>

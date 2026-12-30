@@ -2,11 +2,12 @@
 <div class="term-panel-content">
   <div class="term-panel-heading">
     <div class="term-title">
-      <h2>{% if panel.article_class != "" %}{% call ui::article_badge("term-article", panel.article_label, panel.article_class) %} {% endif %}{% if panel.is_new %}{{ panel.term.text }}{% else %}<button type="button" class="term-title-word term-title-edit-trigger" data-term-edit-toggle title="{{ lang.pick("Edit word", "Wort bearbeiten") }}" aria-expanded="false">{{ panel.term.text }}</button>{% endif %}{% if panel.likely_name %}<span class="name-mark term-name-mark" title="{{ lang.pick("Likely name", "Wahrscheinlicher Name") }}">◆</span>{% endif %}</h2>
+      <h2>{% if panel.article_class != "" %}{% call ui::article_badge("term-article", panel.article_label, panel.article_class) %} {% endif %}{% if panel.is_new %}{{ panel.term.text }}{% else %}<button type="button" class="term-title-word term-title-edit-trigger" data-term-edit-toggle title="{{ lang.pick("Edit word", "Wort bearbeiten") }}" aria-expanded="false">{{ panel.term.text }}{% include "partials/icons/pencil.html" %}</button>{% endif %}{% if panel.likely_name %}<span class="name-mark term-name-mark" title="{{ lang.pick("Likely name", "Wahrscheinlicher Name") }}">◆</span>{% endif %}</h2>
       {% call ui::rank_badge(panel.frequency_rank_display, panel.frequency_rank_class, panel.frequency_rank_is_base, true, lang) %}
     </div>
     <div class="term-heading-actions">
       {% if !panel.is_new %}
+      <span class="term-save-status" data-term-save-status data-saved-label="{{ lang.pick("Saved", "Gespeichert") }}" role="status" hidden></span>
       <button type="button" class="term-heading-save" data-term-save title="{{ lang.pick("Save changes", "Änderungen speichern") }}" aria-label="{{ lang.pick("Save changes", "Änderungen speichern") }}">{% include "partials/icons/check.html" %}</button>
       {% endif %}
       {% if !panel.meaning_missing %}
@@ -139,7 +140,10 @@
     <label class="field">{{ lang.pick("Base word (optional)", "Basiswort (optional)") }}
       <input type="text" name="parent" data-base-suggest autocomplete="off" placeholder="{{ lang.pick("Type a base word", "Basiswort eingeben") }}">
     </label>
-    <p class="hint">{{ lang.pick("Saving then links this word as a form of the base word, inheriting its meaning, example sentence and status. Leave empty to save it as a base word of its own.", "Speichern verknüpft dieses Wort danach als Form des Basisworts und übernimmt Bedeutung, Beispielsatz und Status. Leer lassen, um es als eigenes Basiswort zu speichern.") }}</p>
+    <details class="term-help-details">
+      <summary aria-label="{{ lang.pick("What does base word do?", "Wozu dient das Basiswort?") }}">?</summary>
+      <p class="hint">{{ lang.pick("Saving then links this word as a form of the base word, inheriting its meaning, example sentence and status. Leave empty to save it as a base word of its own.", "Speichern verknüpft dieses Wort danach als Form des Basisworts und übernimmt Bedeutung, Beispielsatz und Status. Leer lassen, um es als eigenes Basiswort zu speichern.") }}</p>
+    </details>
     {% endif %}
 
     {% if panel.frequency_editable %}
@@ -156,7 +160,7 @@
   </form>
 
   {% if !panel.is_new %}
-  <details class="term-parent"{% if panel.parent.is_none() && panel.parent_error.is_empty() %} open{% endif %}>
+  <details class="term-parent"{% if !panel.parent_error.is_empty() %} open{% endif %}>
     <summary class="term-parent-summary">
       <span>{{ lang.pick("Base word", "Basiswort") }}</span>
       {% match panel.parent %}
@@ -201,13 +205,14 @@
       {% for item in panel.grammar_matches %}
       <a class="grammar-match-chip{% if item.solid %} is-solid{% else %} is-likely{% endif %}" href="{{ item.url }}" title="{{ item.pattern }}{% if !item.evidence.is_empty() %} — {{ item.evidence }}{% endif %}">
         <span class="grammar-match-title">{{ item.title }}</span>
+        <span class="grammar-match-evidence">{{ item.evidence }}</span>
         <span class="grammar-match-meta"><span class="grammar-match-level">{{ item.level }}</span>{% if !item.solid %}<span class="grammar-match-likely">{{ lang.pick("likely", "wahrscheinlich") }}</span>{% endif %}</span>
       </a>
       {% endfor %}
     </div>
     {% match panel.grammar_sentence %}
     {% when Some with (sentence) %}
-    <details class="grammar-sentence-details">
+    <details class="grammar-sentence-details"{% if panel.grammar_matches.len() == 1 %} open{% endif %}>
       <summary>{{ lang.pick("Show sentence", "Satz anzeigen") }}</summary>
       <p class="grammar-sentence">{{ sentence.before }}<mark>{{ sentence.matched }}</mark>{{ sentence.after }}</p>
     </details>

@@ -78,6 +78,7 @@
       <option value="unknown"{% if status_value == "unknown" %} selected{% endif %}>{{ lang.pick("Unknown", "Unbekannt") }}</option>
       <option value="learning"{% if status_value == "learning" %} selected{% endif %}>{{ lang.pick("Learning", "Lernend") }}</option>
       <option value="open"{% if status_value == "open" %} selected{% endif %}>{{ lang.pick("Unknown + Learning", "Unbekannt + lernend") }}</option>
+      <option value="ignored"{% if status_value == "ignored" %} selected{% endif %}>{{ lang.pick("Ignored", "Ignoriert") }}</option>
       <option value="all"{% if status_value == "all" %} selected{% endif %}>{{ lang.pick("All", "Alle") }}</option>
     </select>
   </label>
@@ -102,9 +103,16 @@
       <option value="word"{% if sort_value == "word" %} selected{% endif %}>{{ lang.pick("Alphabetical", "Alphabetisch") }}</option>
     </select>
   </label>
+  <label class="inline-field">{{ lang.pick("Rows", "Zeilen") }}
+    <select name="limit">
+      <option value="100"{% if limit == 100 %} selected{% endif %}>100</option>
+      <option value="200"{% if limit == 200 %} selected{% endif %}>200</option>
+      <option value="500"{% if limit == 500 %} selected{% endif %}>500</option>
+    </select>
+  </label>
   <div class="filter-actions">
     <button class="button primary" type="submit">{{ lang.pick("Apply", "Anwenden") }}</button>
-    <a class="button" href="/study-list">{{ lang.pick("Reset", "Zurücksetzen") }}</a>
+    <a class="button ghost" href="/study-list">{{ lang.pick("Reset", "Zurücksetzen") }}</a>
   </div>
 </form>
 
@@ -118,9 +126,9 @@
     {% else %}
     <p class="vocabulary-summary">
       {{ lang.pick("Showing", "Angezeigt") }} {{ rows.len() }}
-      {% if total_matching > rows.len() %}{{ lang.pick("of", "von") }} {{ total_matching }}{% endif %}
-      {{ lang.pick("matching words", "passende Wörter") }} · {{ total_distinct_words }} {{ lang.pick("distinct words across the library", "verschiedene Wörter in der Bibliothek") }}
-      {% if names_value == "hide" && hidden_names > 0 %}· {{ hidden_names }} {{ lang.pick("names hidden", "Namen ausgeblendet") }}{% endif %}
+      {% if total_matching > rows.len() %}{{ lang.pick("of", "von") }} {{ total_matching_label }}{% endif %}
+      {{ lang.pick("matching words", "passende Wörter") }} · {{ total_distinct_words_label }} {{ lang.pick("distinct words across the library", "verschiedene Wörter in der Bibliothek") }}
+      {% if names_value == "hide" && hidden_names > 0 %}· {{ hidden_names_label }} {{ lang.pick("names hidden", "Namen ausgeblendet") }}{% endif %}
     </p>
     <div class="table-scroll">
       <table class="table analyze-table lab-study-table">
@@ -138,8 +146,7 @@
           {% for row in rows %}
           <tr data-status="{{ row.status_class }}">
             <td class="analyze-word-cell">
-              <span class="analyze-status-dot {{ row.status_class }}" title="{{ row.status_label }}"></span>
-              <button type="button" class="link-button analyze-word" hx-get="{{ row.panel_url }}" hx-target="#term-panel" hx-swap="innerHTML">{{ row.text }}</button>
+              <button type="button" class="link-button analyze-word {{ row.status_class }}" hx-get="{{ row.panel_url }}" hx-target="#term-panel" hx-swap="innerHTML">{{ row.text }}</button>
               {% call ui::rank_badge(row.frequency_rank, row.frequency_rank_class, row.frequency_rank_is_base, false, lang) %}
               {% if row.likely_name %}<span class="name-mark" title="{{ lang.pick("Likely name", "Wahrscheinlicher Name") }}">◆</span>{% endif %}
               {% if !row.base_word.is_empty() %}<span class="hint">← {{ row.base_word }}</span>{% endif %}
@@ -155,14 +162,14 @@
                 <form method="post" action="/study-list/status" hx-post="/study-list/status" hx-target="closest tr" hx-swap="outerHTML">
                   <input type="hidden" name="key" value="{{ row.key }}">
                   <input type="hidden" name="text" value="{{ row.text }}">
-                  <button class="button small status-pill-known" type="submit" name="status" value="2">{{ lang.pick("Known", "Bekannt") }}</button>
-                  <button class="button small status-pill-learning" type="submit" name="status" value="1">{{ lang.pick("Learning", "Lernend") }}</button>
-                  <button class="button small status-pill-ignored" type="submit" name="status" value="3">{{ lang.pick("Ignore", "Ignorieren") }}</button>
+                  <button class="button small status-pill-known" type="submit" name="status" value="2" title="{{ lang.pick("Mark as Known", "Als bekannt markieren") }}">{{ lang.pick("Known", "Bekannt") }}</button>
+                  <button class="button small status-pill-learning" type="submit" name="status" value="1" title="{{ lang.pick("Mark as Learning", "Als lernend markieren") }}">{{ lang.pick("Learning", "Lernend") }}</button>
+                  <button class="button small status-pill-ignored" type="submit" name="status" value="3" title="{{ lang.pick("Mark as Ignored", "Als ignoriert markieren") }}">{{ lang.pick("Ignored", "Ignoriert") }}</button>
                 </form>
                 <form method="post" action="/lab/review/enroll">
                   <input type="hidden" name="key" value="{{ row.key }}">
                   <input type="hidden" name="text" value="{{ row.text }}">
-                  <button class="button small primary" type="submit">{{ lang.pick("Review", "Wiederholen") }}</button>
+                  <button class="button small review-enroll" type="submit" title="{{ lang.pick("Adds this word to Lab Review", "Nimmt dieses Wort in die Labor-Wiederholung auf") }}">{{ lang.pick("Add to review", "Zur Wiederholung") }}</button>
                 </form>
               </div>
             </td>

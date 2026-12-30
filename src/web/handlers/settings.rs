@@ -52,6 +52,7 @@ struct SettingsTemplate {
     error: String,
     app_version: String,
     db_path: String,
+    db_file_name: String,
     db_size_label: String,
     python: String,
     spacy_model: String,
@@ -152,6 +153,12 @@ async fn settings_view_with_scan(
         error,
         app_version: env!("CARGO_PKG_VERSION").to_string(),
         db_path: state.config.db_path.display().to_string(),
+        db_file_name: state
+            .config
+            .db_path
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_else(|| state.config.db_path.display().to_string()),
         db_size_label: database_size_label(&state.config.db_path),
         python: state.config.python.clone(),
         spacy_model: state.lemmatizer.model_name().to_string(),

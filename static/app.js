@@ -1071,6 +1071,9 @@
     var saveButton = target.closest("[data-term-save]");
     if (saveButton) {
       event.preventDefault();
+      try {
+        sessionStorage.setItem("wordbytes.termSaved", "1");
+      } catch (error) {}
       var saveScope = saveButton.closest("#term-panel") || document;
       submitTermPanel(saveScope.querySelector("#term-form"));
     }
@@ -1088,7 +1091,42 @@
     if (target.name === "status") {
       return; // status uses its own HTMX request above
     }
+    try {
+      sessionStorage.setItem("wordbytes.termSaved", "1");
+    } catch (error) {}
     submitTermPanel(form);
+  });
+
+  // Shows a brief "Saved" note in the freshly swapped panel after an
+  // auto-save or heading save-button request.
+  function showTermSavedStatus() {
+    var saved;
+    try {
+      saved = sessionStorage.getItem("wordbytes.termSaved") === "1";
+      sessionStorage.removeItem("wordbytes.termSaved");
+    } catch (error) {
+      saved = false;
+    }
+    if (!saved) {
+      return;
+    }
+    var status = document.querySelector("#term-panel [data-term-save-status]");
+    if (!status) {
+      return;
+    }
+    status.textContent = status.getAttribute("data-saved-label") || "Saved";
+    status.hidden = false;
+    window.clearTimeout(status._hideTimer);
+    status._hideTimer = window.setTimeout(function () {
+      status.hidden = true;
+    }, 2200);
+  }
+
+  document.body.addEventListener("htmx:afterSwap", function (event) {
+    var target = event.target;
+    if (target && (target.id === "term-panel" || (target.closest && target.closest("#term-panel")))) {
+      showTermSavedStatus();
+    }
   });
 
   // Clicking a status saves immediately. Existing terms use a small

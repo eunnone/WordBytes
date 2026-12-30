@@ -33,7 +33,7 @@
     {% when None %}
     {% endmatch %}
     <a class="button primary" href="/texts/{{ hero.id }}">{{ lang.pick("Continue", "Weiterlesen") }}{% include "partials/icons/arrow-right.html" %}</a>
-    <a class="button" href="/study-list?book={{ hero.id }}">{% include "partials/icons/analyze.html" %}{{ lang.pick("Analyze", "Analysieren") }}</a>
+    <a class="button" href="/study-list?book={{ hero.id }}">{% include "partials/icons/analyze.html" %}{{ lang.pick("Study words", "Wörter lernen") }}</a>
   </div>
 </section>
 {% when None %}
@@ -59,6 +59,12 @@
   <a class="button primary" href="/texts/new">{{ lang.pick("Import text", "Text importieren") }}</a>
 </section>
 {% else %}
+<div class="library-legend" aria-label="{{ lang.pick("Word status colors", "Farben der Wortstatus") }}">
+  <span><i class="legend-dot status-unknown-dot"></i>{{ lang.pick("Unknown", "Unbekannt") }}</span>
+  <span><i class="legend-dot status-learning-dot"></i>{{ lang.pick("Learning", "Lernend") }}</span>
+  <span><i class="legend-dot status-known-dot"></i>{{ lang.pick("Known", "Bekannt") }}</span>
+  <span><i class="legend-dot status-ignored-dot"></i>{{ lang.pick("Ignored", "Ignoriert") }}</span>
+</div>
 <div class="table-scroll">
   <table class="table library-table">
     <thead>
@@ -87,7 +93,7 @@
             <button type="button" class="rename-cancel" data-rename-cancel="rename-form-{{ text.id }}" aria-label="{{ lang.pick("Cancel", "Abbrechen") }}" title="{{ lang.pick("Cancel", "Abbrechen") }}">{% include "partials/icons/x.html" %}</button>
           </form>
         </td>
-        <td class="library-number">{{ text.total_words }}</td>
+        <td class="library-number">{{ text.total_words_label }}</td>
         <td class="library-level-cell">
           {% match text.difficulty %}
           {% when Some with (level) %}
@@ -107,10 +113,13 @@
         </td>
         <td class="library-last-read">{{ text.last_read }}</td>
         <td class="row-actions">
-          <a class="button small analyze-book" href="/study-list?book={{ text.id }}">{% include "partials/icons/analyze.html" %}{{ lang.pick("Analyze", "Analysieren") }}</a>
           <details class="row-menu">
             <summary aria-label="{{ lang.pick("Actions", "Aktionen") }}">…</summary>
             <div class="row-menu-panel">
+              <a class="menu-item" href="/study-list?book={{ text.id }}">
+                <span class="menu-icon" aria-hidden="true">{% include "partials/icons/analyze.html" %}</span>
+                <span>{{ lang.pick("Study words", "Wörter lernen") }}</span>
+              </a>
               <form class="menu-action" method="post" action="/texts/{{ text.id }}/delete" data-delete-form>
                 <button class="menu-item menu-item-danger" type="button" data-delete-start>
                   <span class="menu-icon" aria-hidden="true">{% include "partials/icons/trash.html" %}</span>

@@ -27,6 +27,7 @@ pub(crate) struct VocabularyLinkInput<'a> {
     pub(crate) dir_value: &'a str,
     pub(crate) kind_value: &'a str,
     pub(crate) base_value: &'a str,
+    pub(crate) per_page_value: &'a str,
     pub(crate) page: i64,
     pub(crate) sort: TermSort,
     pub(crate) descending: bool,
@@ -41,6 +42,7 @@ impl VocabularyLinks {
         let dir = input.dir_value;
         let kind = input.kind_value;
         let base = input.base_value;
+        let per_page = input.per_page_value;
         let sort_link = |column: TermSort, key: &str| {
             filter_url(
                 "/vocabulary",
@@ -51,6 +53,7 @@ impl VocabularyLinks {
                 next_dir(input.sort, input.descending, column),
                 kind,
                 base,
+                per_page,
             )
         };
         Self {
@@ -59,10 +62,10 @@ impl VocabularyLinks {
             meaning_sort_url: sort_link(TermSort::Meaning, "meaning"),
             status_sort_url: sort_link(TermSort::Status, "status"),
             frequency_sort_url: sort_link(TermSort::Frequency, "frequency"),
-            export_url: filter_url("/export.csv", q, status, pos, sort, dir, kind, base),
-            all_url: filter_url("/vocabulary", q, status, pos, sort, dir, "all", ""),
-            base_url: filter_url("/vocabulary", q, status, pos, sort, dir, "base", ""),
-            form_url: filter_url("/vocabulary", q, status, pos, sort, dir, "form", ""),
+            export_url: filter_url("/export.csv", q, status, pos, sort, dir, kind, base, ""),
+            all_url: filter_url("/vocabulary", q, status, pos, sort, dir, "all", "", per_page),
+            base_url: filter_url("/vocabulary", q, status, pos, sort, dir, "base", "", per_page),
+            form_url: filter_url("/vocabulary", q, status, pos, sort, dir, "form", "", per_page),
             prev_url: page_url(
                 input.page.saturating_sub(1).max(1),
                 q,
@@ -72,6 +75,7 @@ impl VocabularyLinks {
                 dir,
                 kind,
                 base,
+                per_page,
             ),
             next_url: page_url(
                 input.page.saturating_add(1),
@@ -82,6 +86,7 @@ impl VocabularyLinks {
                 dir,
                 kind,
                 base,
+                per_page,
             ),
         }
     }
@@ -124,8 +129,10 @@ fn page_url(
     dir: &str,
     kind: &str,
     base: &str,
+    per_page: &str,
 ) -> String {
-    filter_url("/vocabulary", q, status, pos, sort, dir, kind, base) + &format!("&page={page}")
+    filter_url("/vocabulary", q, status, pos, sort, dir, kind, base, per_page)
+        + &format!("&page={page}")
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -138,6 +145,7 @@ fn filter_url(
     dir: &str,
     kind: &str,
     base: &str,
+    per_page: &str,
 ) -> String {
     let mut url = format!(
         "{path}?q={}&status={}&sort={}&dir={}&kind={}",
@@ -152,6 +160,9 @@ fn filter_url(
     }
     if !base.trim().is_empty() {
         url.push_str(&format!("&base={}", urlencoding::encode(base)));
+    }
+    if !per_page.trim().is_empty() && per_page != "100" {
+        url.push_str(&format!("&per_page={}", urlencoding::encode(per_page)));
     }
     url
 }
@@ -170,6 +181,7 @@ mod tests {
             dir_value: "asc",
             kind_value: "base",
             base_value: "",
+            per_page_value: "100",
             page: 2,
             sort: TermSort::Alphabetical,
             descending: false,

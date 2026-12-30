@@ -104,6 +104,14 @@
                 {{ lang.pick("Focus mode", "Fokusmodus") }}
               </label>
             </div>
+            <div class="reader-underline-legend" aria-label="{{ lang.pick("Word underline colors", "Farben der Wortunterstreichung") }}">
+              <span class="reader-control-label">{{ lang.pick("Underlines", "Unterstreichung") }}</span>
+              <span><i class="underline-swatch swatch-unknown"></i>{{ lang.pick("Unknown", "Unbekannt") }}</span>
+              <span><i class="underline-swatch swatch-stretch"></i>{{ lang.pick("Stretch", "Erweiterung") }}</span>
+              <span><i class="underline-swatch swatch-learning"></i>{{ lang.pick("Learning", "Lernend") }}</span>
+              <span><i class="underline-swatch swatch-known"></i>{{ lang.pick("Known", "Bekannt") }}</span>
+              <span><i class="underline-swatch swatch-ignored"></i>{{ lang.pick("Ignored", "Ignoriert") }}</span>
+            </div>
           </div>
         </details>
         {% if page.page_count > 1 %}

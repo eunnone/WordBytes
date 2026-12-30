@@ -27,7 +27,7 @@
         {% if row.forms_count > 0 %}
         <a class="link-button" href="{{ row.forms_url }}">{% if row.forms_count == 1 %}1 {{ lang.pick("form", "Form") }}{% else %}{{ row.forms_count }} {{ lang.pick("forms", "Formen") }}{% endif %}</a>
         {% else %}
-        {% if row.forms_count == 1 %}1 {{ lang.pick("form", "Form") }}{% else %}{{ row.forms_count }} {{ lang.pick("forms", "Formen") }}{% endif %}
+        <span class="vocabulary-empty-value" aria-label="{{ lang.pick("No forms", "Keine Formen") }}">–</span>
         {% endif %}
         {% endmatch %}
       </td>

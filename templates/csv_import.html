@@ -80,6 +80,7 @@
 </section>
 {% endif %}
 
+{% if !committed %}
 <form class="stack form-panel" method="post" action="/import/preview" enctype="multipart/form-data">
   <h2>{{ lang.pick("Choose CSV", "CSV auswählen") }}</h2>
   <label class="field">
@@ -95,4 +96,7 @@
     <button class="button primary" type="submit">{{ lang.pick("Preview", "Vorschau") }}</button>
   </div>
 </form>
+{% else %}
+<p><a class="button" href="/import">{{ lang.pick("Import another CSV", "Weitere CSV importieren") }}</a></p>
+{% endif %}
 {% endblock %}

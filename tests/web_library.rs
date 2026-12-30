@@ -781,6 +781,7 @@ async fn main_navigation_shows_icons_and_active_highlight_hooks() {
     // Every nav entry carries its section hook and an inline Tabler icon.
     for section in [
         "library",
+        "grammar",
         "vocabulary",
         "study-list",
         "player",
@@ -796,8 +797,8 @@ async fn main_navigation_shows_icons_and_active_highlight_hooks() {
     let nav_end = body.find("</nav>").expect("nav missing");
     assert_eq!(
         body[..nav_end].matches("class=\"nav-icon\"").count(),
-        7,
-        "expected seven nav icons (help lives outside the nav): {body}"
+        8,
+        "expected eight nav icons (help lives outside the nav): {body}"
     );
     assert!(!body.contains("nav-undo-button"), "body: {body}");
     assert!(body.contains("data-help-toggle"), "body: {body}");

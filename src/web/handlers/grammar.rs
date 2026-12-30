@@ -22,6 +22,7 @@ pub struct GrammarIndexQuery {
 #[template(path = "grammar_index.html")]
 struct GrammarIndexTemplate {
     topics: Vec<GrammarIndexEntryView>,
+    groups: Vec<GrammarLevelGroup>,
     levels: Vec<GrammarLevelOption>,
     query: String,
     has_filter: bool,
@@ -29,6 +30,13 @@ struct GrammarIndexTemplate {
     lang: Lang,
 }
 
+struct GrammarLevelGroup {
+    level: String,
+    anchor: String,
+    topics: Vec<GrammarIndexEntryView>,
+}
+
+#[derive(Clone)]
 struct GrammarIndexEntryView {
     order: u32,
     title: String,
@@ -156,9 +164,25 @@ pub async fn grammar_index(
         })
         .collect();
     let has_filter = !query.is_empty() || !selected_level.is_empty();
+    let mut groups: Vec<GrammarLevelGroup> = Vec::new();
+    for level in &seen_levels {
+        let level_topics: Vec<GrammarIndexEntryView> = topics
+            .iter()
+            .filter(|topic| topic.level == *level)
+            .cloned()
+            .collect();
+        if !level_topics.is_empty() {
+            groups.push(GrammarLevelGroup {
+                level: (*level).to_string(),
+                anchor: (*level).to_lowercase().replace('/', "-"),
+                topics: level_topics,
+            });
+        }
+    }
     render(
         GrammarIndexTemplate {
             topics,
+            groups,
             levels,
             query,
             has_filter,

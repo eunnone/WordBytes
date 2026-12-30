@@ -6,7 +6,7 @@
 {% include "partials/shortcut_config.html" %}
 <div class="page-header vocabulary-header">
   <div>
-    <h1>{{ lang.pick("Vocabulary", "Vokabeln") }}</h1>
+    <h1>{{ lang.pick("Most frequent words", "Häufigste Wörter") }}</h1>
     <p class="subtitle">{{ lang.pick("The 10,000 most common words. The color shows whether you have marked them yet.", "Die 10.000 häufigsten Wörter. Die Farbe zeigt, ob du sie schon markiert hast.") }}</p>
   </div>
   <div class="page-actions">
@@ -53,26 +53,26 @@
   </label>
   <div class="frequency-filters" role="group" aria-label="{{ lang.pick("Filter by status", "Nach Status filtern") }}">
     <button class="frequency-filter is-active" type="button" data-status-filter="all">
-      {{ lang.pick("All", "Alle") }} <span class="frequency-count" data-frequency-count="all">{{ word_count }}</span>
+      {{ lang.pick("All", "Alle") }} <span class="frequency-count" data-frequency-count="all">{{ word_count_label }}</span>
     </button>
     <button class="frequency-filter" type="button" data-status-filter="unknown">
       <span class="frequency-filter-dot dot-unknown" aria-hidden="true"></span>
-      {{ lang.pick("Unknown", "Unbekannt") }} <span class="frequency-count" data-frequency-count="unknown">{{ unknown }}</span>
+      {{ lang.pick("Unknown", "Unbekannt") }} <span class="frequency-count" data-frequency-count="unknown">{{ unknown_label }}</span>
     </button>
     <button class="frequency-filter" type="button" data-status-filter="learning">
       <span class="frequency-filter-dot dot-learning" aria-hidden="true"></span>
-      {{ lang.pick("Learning", "Lernend") }} <span class="frequency-count" data-frequency-count="learning">{{ learning }}</span>
+      {{ lang.pick("Learning", "Lernend") }} <span class="frequency-count" data-frequency-count="learning">{{ learning_label }}</span>
     </button>
     <button class="frequency-filter" type="button" data-status-filter="known">
       <span class="frequency-filter-dot dot-known" aria-hidden="true"></span>
-      {{ lang.pick("Known", "Bekannt") }} <span class="frequency-count" data-frequency-count="known">{{ known }}</span>
+      {{ lang.pick("Known", "Bekannt") }} <span class="frequency-count" data-frequency-count="known">{{ known_label }}</span>
     </button>
     <button class="frequency-filter" type="button" data-status-filter="ignored">
       <span class="frequency-filter-dot dot-ignored" aria-hidden="true"></span>
-      {{ lang.pick("Ignored", "Ignoriert") }} <span class="frequency-count" data-frequency-count="ignored">{{ ignored }}</span>
+      {{ lang.pick("Ignored", "Ignoriert") }} <span class="frequency-count" data-frequency-count="ignored">{{ ignored_label }}</span>
     </button>
   </div>
-  <p class="frequency-summary hint">{{ lang.pick("Showing", "Angezeigt") }} <span data-frequency-visible>{{ word_count }}</span> {{ lang.pick("words", "Wörter") }} · {{ lang.pick("ranks", "Ränge") }} {{ min_rank }}–{{ max_rank }}</p>
+  <p class="frequency-summary hint">{{ lang.pick("Showing", "Angezeigt") }} <span data-frequency-visible>{{ word_count_label }}</span> {{ lang.pick("words", "Wörter") }} · {{ lang.pick("ranked up to", "Ränge bis") }} {{ max_rank_label }}</p>
 </div>
 
 <template data-frequency-confirm-template>
@@ -89,7 +89,7 @@
 
 <div class="panel-layout">
   <div class="panel-main">
-    {% if word_count == 0 %}
+    {% if groups.is_empty() %}
     <section class="empty-state">
       <h2>{{ lang.pick("No ranked words yet", "Noch keine Rangwörter") }}</h2>
       <p>{{ lang.pick("Import a vocabulary CSV with frequency ranks to see the ranked list.", "Importiere eine Vokabel-CSV mit Häufigkeitsrängen, um die Rangliste zu sehen.") }}</p>

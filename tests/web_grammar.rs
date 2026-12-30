@@ -95,8 +95,9 @@ async fn grammar_topic_page_shows_notes_and_examples() {
         send(router(t.state), get("/grammar/passiv-grundlagen")).await;
     assert_eq!(status, StatusCode::OK);
     assert!(body.contains("Passive: werden + participle"), "body: {body}");
-    assert!(body.contains("Grammatik-Notiz"), "body: {body}");
-    assert!(body.contains("Beispiele"), "body: {body}");
+    assert!(body.contains("Grammar note"), "body: {body}");
+    assert!(body.contains("Examples"), "body: {body}");
+    assert!(body.contains("Die Grammatik-Notizen sind derzeit auf Englisch"), "body: {body}");
     assert!(body.contains(">B1<"), "level badge missing: {body}");
     assert!(!body.contains("Grammatik aktiv"), "book reference leaked: {body}");
     assert!(!body.contains("Aspekte neu"), "book reference leaked: {body}");
@@ -109,7 +110,7 @@ async fn grammar_topic_page_uses_plain_explanations_and_overview_tables() {
     let (status, _headers, body) =
         send(router(t.state.clone()), get("/grammar/artikel-system")).await;
     assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("Wann du es benutzt"), "beginner Use heading missing: {body}");
+    assert!(body.contains("When to use it"), "beginner Use heading missing: {body}");
     assert!(
         body.contains("used for something you mention for the first time"),
         "beginner explanation missing: {body}"

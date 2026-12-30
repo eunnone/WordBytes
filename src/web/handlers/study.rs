@@ -73,8 +73,10 @@ struct StudyListTemplate {
     // Library scope.
     rows: Vec<StudyListRow>,
     total_matching: usize,
-    total_distinct_words: usize,
+    total_matching_label: String,
+    total_distinct_words_label: String,
     hidden_names: usize,
+    hidden_names_label: String,
     status_value: String,
     names_value: String,
     min_hits: String,
@@ -159,6 +161,11 @@ pub async fn study_list_page(
     let sort = StudySort::parse(query.sort.as_deref());
     let min_hits = parse_positive(query.min.as_deref(), STUDY_LIST_DEFAULT_MIN_HITS);
     let min_books = parse_positive(query.books.as_deref(), 1);
+    let limit = match query.limit.as_deref().map(str::trim) {
+        Some("100") => 100,
+        Some("500") => 500,
+        _ => STUDY_LIST_LIMIT,
+    };
     let q = query.q.unwrap_or_default().trim().to_string();
     let params = StudyListParams {
         status,
@@ -167,7 +174,7 @@ pub async fn study_list_page(
         min_books,
         search: q.clone(),
         sort,
-        limit: STUDY_LIST_LIMIT,
+        limit,
     };
     let params_for_query = params.clone();
     let (mut result, books) = with_conn_lang(&state, lang, move |conn| {
@@ -189,15 +196,19 @@ pub async fn study_list_page(
             text_id: 0,
             rows: result.rows,
             total_matching: result.total_matching,
-            total_distinct_words: result.total_distinct_words,
+            total_matching_label: crate::repo::stats::format_count(result.total_matching as i64),
+            total_distinct_words_label: crate::repo::stats::format_count(
+                result.total_distinct_words as i64,
+            ),
             hidden_names: result.hidden_names,
+            hidden_names_label: crate::repo::stats::format_count(result.hidden_names as i64),
             status_value: status.key().to_string(),
             names_value: names.key().to_string(),
             min_hits: min_hits.to_string(),
             min_books: min_books.to_string(),
             q,
             sort_value: sort.key().to_string(),
-            limit: STUDY_LIST_LIMIT,
+            limit: limit as usize,
             words: Vec::new(),
             analyze_status_options: Vec::new(),
             analyze_name_options: Vec::new(),
@@ -322,8 +333,12 @@ async fn study_book_page(
             text_id: book_id,
             rows: Vec::new(),
             total_matching: analysis.total_matching,
-            total_distinct_words: 0,
+            total_matching_label: crate::repo::stats::format_count(
+                analysis.total_matching as i64,
+            ),
+            total_distinct_words_label: "0".to_string(),
             hidden_names,
+            hidden_names_label: crate::repo::stats::format_count(hidden_names as i64),
             status_value: status_filter.key().to_string(),
             names_value: name_filter.key().to_string(),
             min_hits: String::new(),

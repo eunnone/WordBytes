@@ -10,6 +10,12 @@
   </div>
 </div>
 
+{% if lang.is_de() %}
+<div class="notice grammar-language-notice" role="note">
+  <strong>Hinweis:</strong> Die Grammatik-Notizen sind derzeit auf Englisch. Die Themen und Erklärungen bleiben auf Englisch, bis eine Übersetzung vorliegt.
+</div>
+{% endif %}
+
 <form class="grammar-filter-bar" method="get" action="/grammar">
   <label class="grammar-filter-search">
     <span class="sr-only">{{ lang.pick("Search grammar topics", "Grammatikthemen suchen") }}</span>
@@ -43,17 +49,27 @@
   <a class="button" href="/grammar">{{ lang.pick("Show all topics", "Alle Themen anzeigen") }}</a>
 </div>
 {% else %}
-<div class="grammar-index">
-  {% for topic in topics %}
-  <a class="grammar-index-row" href="{{ topic.url }}">
-    <span class="grammar-index-rank">#{{ topic.order }}</span>
-    <span class="grammar-index-main">
-      <span class="grammar-index-title">{{ topic.title }}</span>
-      <span class="grammar-index-pattern">{{ topic.pattern }}</span>
-    </span>
-    <span class="grammar-topic-level">{{ topic.level }}</span>
-  </a>
+<nav class="grammar-level-jump" aria-label="{{ lang.pick("Grammar levels", "Grammatikstufen") }}">
+  {% for group in groups %}
+  <a href="#level-{{ group.anchor }}">{{ group.level }} <span>{{ group.topics.len() }}</span></a>
   {% endfor %}
-</div>
+</nav>
+{% for group in groups %}
+<section class="grammar-level-group" id="level-{{ group.anchor }}" aria-label="{{ group.level }}">
+  <h2 class="grammar-level-heading">{{ group.level }} <span>{{ group.topics.len() }} {{ lang.pick("topics", "Themen") }}</span></h2>
+  <div class="grammar-index">
+    {% for topic in group.topics %}
+    <a class="grammar-index-row" href="{{ topic.url }}">
+      <span class="grammar-index-rank">#{{ topic.order }}</span>
+      <span class="grammar-index-main">
+        <span class="grammar-index-title">{{ topic.title }}</span>
+        <span class="grammar-index-pattern">{{ topic.pattern }}</span>
+      </span>
+      <span class="grammar-topic-level">{{ topic.level }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
 {% endif %}
 {% endblock %}
