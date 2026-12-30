@@ -104,6 +104,7 @@ def fold_match_words(value):
 
 def main() -> int:
     from grammar_match_specs import SPECS
+    from grammar_tables import TABLES
 
     topics = []
     for fname in FILES:
@@ -129,11 +130,22 @@ def main() -> int:
     unknown_specs = sorted(set(SPECS) - set(slugs))
     if unknown_specs:
         print(f"match specs for unknown slugs: {unknown_specs}")
+    unknown_tables = sorted(set(TABLES) - set(slugs))
+    if unknown_tables:
+        print(f"tables for unknown slugs: {unknown_tables}")
+    for table_slug, tables in TABLES.items():
+        for table in tables:
+            for row in table["rows"]:
+                if len(row) != len(table["headers"]):
+                    print(f"table row width mismatch: {table_slug}: {row}")
     for topic in topics:
         spec = SPECS.get(topic["slug"])
         topic["match"] = fold_match_words(spec) if spec else None
+        topic["tables"] = TABLES.get(topic["slug"], [])
     covered = sum(1 for t in topics if t["match"])
+    with_tables = sum(1 for t in topics if t["tables"])
     print(f"match specs: {covered}/{len(topics)} topics")
+    print(f"tables: {with_tables} topics")
 
     catalog = {
         "version": 2,

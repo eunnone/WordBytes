@@ -40,8 +40,20 @@ pub struct Topic {
     pub watch_out: Option<String>,
     #[serde(default)]
     pub related: Vec<String>,
+    #[serde(default)]
+    pub tables: Vec<Table>,
     #[serde(default, rename = "match")]
     pub match_spec: Option<MatchSpec>,
+}
+
+/// One overview table shown on a topic page.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Table {
+    #[serde(default)]
+    pub title: String,
+    pub headers: Vec<String>,
+    #[serde(default)]
+    pub rows: Vec<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Deserialize)]

@@ -83,6 +83,33 @@ async fn grammar_topic_page_shows_notes_and_examples() {
 }
 
 #[tokio::test]
+async fn grammar_topic_page_uses_plain_explanations_and_overview_tables() {
+    let t = test_app().await;
+    let (status, _headers, body) =
+        send(router(t.state.clone()), get("/grammar/artikel-system")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("Wann du es benutzt"), "beginner Use heading missing: {body}");
+    assert!(
+        body.contains("used for something you mention for the first time"),
+        "beginner explanation missing: {body}"
+    );
+    assert!(body.contains("<table class=\"grammar-table\">"), "table missing: {body}");
+    assert!(
+        body.contains("Definite and indefinite articles"),
+        "table title missing: {body}"
+    );
+
+    let (status, _headers, body) =
+        send(router(t.state), get("/grammar/konjunktiv2-gebrauch")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(
+        body.contains("Könnten Sie mir bitte helfen?"),
+        "plain explanation missing: {body}"
+    );
+    assert!(!body.contains("Swiss-army"), "old terse explanation leaked: {body}");
+}
+
+#[tokio::test]
 async fn unknown_grammar_topic_is_a_404() {
     let t = test_app().await;
     let (status, _headers, body) =

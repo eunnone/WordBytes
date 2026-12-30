@@ -17,7 +17,7 @@
    "level_rank": 1,
    "pattern": "ich / du / er / sie / es / wir / ihr / sie / Sie",
    "use": [
-    "replaces the noun; form depends on person and whether it refers to a person or a thing."
+    "Words for people and things instead of repeating a noun: **ich** (I), **du** (you), **er/sie/es** (he/she/it), **wir** (we), **ihr** (you all), **sie/Sie** (they / you, polite)."
    ],
    "formation": [
     "Singular: **ich** (I), **du** (you, informal), **er** (he/it masc.), **sie** (she/it fem.), **es** (it neut.), **Sie** (you, formal/polite)",
@@ -52,7 +52,39 @@
    ],
    "_source_file": "a1.md",
    "order": 1,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Personal pronouns in the nominative",
+     "headers": [
+      "Person",
+      "Singular",
+      "Plural"
+     ],
+     "rows": [
+      [
+       "1st – I / we",
+       "ich",
+       "wir"
+      ],
+      [
+       "2nd informal – you",
+       "du",
+       "ihr"
+      ],
+      [
+       "3rd – he / she / it / they",
+       "er / sie / es",
+       "sie"
+      ],
+      [
+       "2nd polite – you",
+       "Sie",
+       "Sie"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "praesens-endungen",
@@ -61,7 +93,7 @@
    "level_rank": 1,
    "pattern": "verb stem + -e / -st / -t / -en / -t / -en",
    "use": [
-    "describes what happens now / habitually."
+    "Use the present tense to talk about what happens now, what you do regularly, or what is generally true. The verb changes its ending to match the person: **ich komme**, **du kommst**, **er kommt**."
    ],
    "formation": [
     "Regular verbs: ich komm**e**, du komm**st**, er/sie/es komm**t**, wir komm**en**, ihr komm**t**, sie/Sie komm**en**.",
@@ -94,7 +126,56 @@
    ],
    "_source_file": "a1.md",
    "order": 2,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Present tense endings",
+     "headers": [
+      "Person",
+      "Ending",
+      "kommen",
+      "arbeiten"
+     ],
+     "rows": [
+      [
+       "ich",
+       "-e",
+       "komme",
+       "arbeite"
+      ],
+      [
+       "du",
+       "-st",
+       "kommst",
+       "arbeitest"
+      ],
+      [
+       "er / sie / es",
+       "-t",
+       "kommt",
+       "arbeitet"
+      ],
+      [
+       "wir",
+       "-en",
+       "kommen",
+       "arbeiten"
+      ],
+      [
+       "ihr",
+       "-t",
+       "kommt",
+       "arbeitet"
+      ],
+      [
+       "sie / Sie",
+       "-en",
+       "kommen",
+       "arbeiten"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "sein-haben-sonderverben",
@@ -103,7 +184,7 @@
    "level_rank": 1,
    "pattern": "sein / haben / mögen / möchten / wissen / tun (irregular)",
    "use": [
-    "the most frequent verbs; learn them as whole forms."
+    "**sein** (to be) and **haben** (to have) are the most common German verbs. You use them all the time to describe people, things and states; they do not follow the normal endings, so learn each form by heart."
    ],
    "formation": [
     "**sein**: ich bin, du bist, er ist, wir sind, ihr seid, sie/Sie sind",
@@ -137,7 +218,56 @@
    ],
    "_source_file": "a1.md",
    "order": 3,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "sein, haben and möchten",
+     "headers": [
+      "Person",
+      "sein (to be)",
+      "haben (to have)",
+      "möchten (would like)"
+     ],
+     "rows": [
+      [
+       "ich",
+       "bin",
+       "habe",
+       "möchte"
+      ],
+      [
+       "du",
+       "bist",
+       "hast",
+       "möchtest"
+      ],
+      [
+       "er / sie / es",
+       "ist",
+       "hat",
+       "möchte"
+      ],
+      [
+       "wir",
+       "sind",
+       "haben",
+       "möchten"
+      ],
+      [
+       "ihr",
+       "seid",
+       "habt",
+       "möchtet"
+      ],
+      [
+       "sie / Sie",
+       "sind",
+       "haben",
+       "möchten"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "vokalwechsel",
@@ -146,7 +276,7 @@
    "level_rank": 1,
    "pattern": "du/er form changes stem vowel: essen → du **i**sst, fahren → er f**ä**hrt",
    "use": [
-    "common strong verbs change their vowel in du and er/sie/es only."
+    "Some common verbs change their stem vowel for **du** and **er/sie/es** (for example **essen → du isst**, **fahren → er fährt**). All other forms stay regular."
    ],
    "formation": [
     "e→i/ie: essen–isst, geben–gibt, sehen–sieht, helfen–hilft, sprechen–spricht, werden–wird, lesen–liest, vergessen–vergisst",
@@ -179,7 +309,8 @@
    ],
    "_source_file": "a1.md",
    "order": 4,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "modalverb-form-position",
@@ -188,7 +319,7 @@
    "level_rank": 1,
    "pattern": "modal verb on position 2 + infinitive at sentence end",
    "use": [
-    "können, müssen, dürfen, wollen, sollen, möchten express ability, necessity, permission, wish, obligation."
+    "Use modal verbs (**können, müssen, dürfen, wollen, sollen, möchten**) to say what is possible, necessary, allowed or wanted. The modal verb comes in second position and the main verb goes to the end in its infinitive form."
    ],
    "formation": [
     "ich/er/sie/es + du: kann/muss/darf/will/soll/möchte; du: kannst/musst/darfst/willst/sollst/möchtest; wir/sie/Sie: infinitive form; ihr: könnt/müsst/dürft/wollt/sollt/möchtet.",
@@ -257,7 +388,77 @@
       "window": 12
      }
     ]
-   }
+   },
+   "tables": [
+    {
+     "title": "Modal verbs in the present",
+     "headers": [
+      "Person",
+      "können",
+      "müssen",
+      "dürfen",
+      "wollen",
+      "sollen",
+      "möchten"
+     ],
+     "rows": [
+      [
+       "ich",
+       "kann",
+       "muss",
+       "darf",
+       "will",
+       "soll",
+       "möchte"
+      ],
+      [
+       "du",
+       "kannst",
+       "musst",
+       "darfst",
+       "willst",
+       "sollst",
+       "möchtest"
+      ],
+      [
+       "er / sie / es",
+       "kann",
+       "muss",
+       "darf",
+       "will",
+       "soll",
+       "möchte"
+      ],
+      [
+       "wir",
+       "können",
+       "müssen",
+       "dürfen",
+       "wollen",
+       "sollen",
+       "möchten"
+      ],
+      [
+       "ihr",
+       "könnt",
+       "müsst",
+       "dürft",
+       "wollt",
+       "sollt",
+       "möchtet"
+      ],
+      [
+       "sie / Sie",
+       "können",
+       "müssen",
+       "dürfen",
+       "wollen",
+       "sollen",
+       "möchten"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "modalverb-bedeutung-1",
@@ -266,9 +467,9 @@
    "level_rank": 1,
    "pattern": "modal for ability, possibility, wish, permission",
    "use": [
-    "**können** – learned ability (\"Ich kann Englisch\"), possibility/chance (\"Hier kann man essen\"), or \"not forbidden\" (\"Hier kann man parken\")",
-    "**wollen/möchten** – wish; möchten is the polite form for requests",
-    "**dürfen** (in this unit only as contrast with können = allowed)"
+    "**können** – to be able to do something, when something is possible, or when it is allowed.",
+    "**wollen** – to want something; **möchten** is the polite version for wishes and requests.",
+    "**dürfen** – to be allowed to do something."
    ],
    "formation": [],
    "examples": [
@@ -318,7 +519,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "modalverb-bedeutung-2",
@@ -327,10 +529,10 @@
    "level_rank": 1,
    "pattern": "müssen (must) ≠ nicht müssen (don't need to) ≠ nicht dürfen (must not)",
    "use": [
-    "**müssen**: no alternative, necessity — Ich muss arbeiten.",
-    "**nicht müssen**: not necessary (but allowed) — Ich muss nicht arbeiten.",
-    "**dürfen**: allowed; **nicht dürfen**: forbidden — Hier dürfen Sie nicht rauchen.",
-    "**sollen**: obligation from someone else, or a suggestion in questions — Der Zahnarzt sagt, ich soll weniger Zucker essen. / Soll ich dir einen Tee machen?"
+    "**müssen** – something is necessary (you have to do it).",
+    "**nicht müssen** – something is not necessary (you don’t have to do it, but you may).",
+    "**dürfen** – something is allowed; **nicht dürfen** means it is forbidden.",
+    "**sollen** – someone else says you should do something, or you ask for instructions (**Soll ich …?**)."
    ],
    "formation": [],
    "examples": [
@@ -380,7 +582,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "trennbare-verben",
@@ -389,7 +592,7 @@
    "level_rank": 1,
    "pattern": "prefix separates to sentence end: Ich kaufe … **ein**.",
    "use": [
-    "many everyday verbs consist of stem + prefix (an-, auf-, aus-, ein-, fern-, mit-, um-, vor-, weg-, weiter-, zurück-, zu- …)."
+    "Many German verbs have a small prefix that moves to the end of the sentence: **einkaufen → Ich kaufe ein.** The main verb stays in second position and the prefix closes the sentence."
    ],
    "formation": [
     "Main clause: conjugated stem on position 2, prefix at the end.",
@@ -422,7 +625,8 @@
    ],
    "_source_file": "a1.md",
    "order": 8,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "imperativ",
@@ -431,7 +635,7 @@
    "level_rank": 1,
    "pattern": "Komm! / Kommt! / Kommen Sie!",
    "use": [
-    "commands and polite requests; no subject."
+    "Use the imperative to give instructions, make requests or tell someone what to do. There is no subject: **Komm!**, **Kommt!**, **Kommen Sie!**"
    ],
    "formation": [
     "du: stem (often shortened) — Komm!, Nimm!, Iss! (from kommen, nehmen, essen)",
@@ -465,7 +669,8 @@
    ],
    "_source_file": "a1.md",
    "order": 9,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "w-fragen",
@@ -474,10 +679,10 @@
    "level_rank": 1,
    "pattern": "W-word (position 1) + verb (position 2) + subject",
    "use": [
-    "open questions asking for information (who, what, where, when, why, how …)."
+    "Use a question word (**wer, was, wo, wann, warum, wie …**) to ask for real information. The question word comes first and the verb comes second."
    ],
    "formation": [
-    "**Wer?** (who) **Was?** (what) **Wo?/Woher?/Wohin?** (where/from where/to where) **Wann?** (when) **Warum?** (why) **Wie?** (how) **Wen?/Wem?** (whom, see Kap. 24)."
+    "**Wer?** (who) **Was?** (what) **Wo?/Woher?/Wohin?** (where/from where/to where) **Wann?** (when) **Warum?** (why) **Wie?** (how) **Wen?/Wem?** (whom)."
    ],
    "examples": [
     {
@@ -533,7 +738,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "ja-nein-fragen",
@@ -542,7 +748,7 @@
    "level_rank": 1,
    "pattern": "Verb – subject …? / Doch! for contradicting a negative question",
    "use": [
-    "questions answerable with ja/nein; polite requests with Könnten/Würden Sie …?"
+    "These questions can be answered with yes or no. Start the sentence with the verb, then the subject: **Fahren Sie morgen?** – **Ja.** / **Nein.**"
    ],
    "formation": [
     "Yes/no question: verb first, then subject (inversion).",
@@ -581,7 +787,8 @@
       "type": "yes_no_question"
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "position-2",
@@ -590,7 +797,7 @@
    "level_rank": 1,
    "pattern": "[start] + VERB + rest — the verb stays second",
    "use": [
-    "in statements and W-questions the conjugated verb is always on position 2; position 1 can be several words or the subject (then \"inversion\": subject after verb)."
+    "In a German statement the verb always stands in second position. Whatever you put first (a time, a place, a person) still counts as one position, so the verb stays second."
    ],
    "formation": [
     "Am Abend essen wir Pizza. (position 1 = \"Am Abend\", verb, then subject)",
@@ -617,7 +824,8 @@
    ],
    "_source_file": "a1.md",
    "order": 12,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "satzklammer",
@@ -626,7 +834,7 @@
    "level_rank": 2,
    "pattern": "conjugated verb (pos. 2) … second part at sentence end",
    "use": [
-    "whatever separates from the verb goes to the end: modal infinitives, separable prefixes, Perfekt participles, and \"verb + verb\"/\"noun + verb\" combos."
+    "German often wraps the middle of the sentence between two verb parts: **Ich habe … gespielt**, **Ich will … einkaufen**. The conjugated verb is in second position; the second verb part waits at the end."
    ],
    "formation": [
     "Modal: Ich will heute einkaufen. (infinitive last)",
@@ -662,7 +870,8 @@
    ],
    "_source_file": "a1.md",
    "order": 13,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "plural",
@@ -671,8 +880,9 @@
    "level_rank": 1,
    "pattern": "der Mann → die Männer; die Frau → die Frauen; das Kind → die Kinder",
    "use": [
-    "the plural article is always **die**; the ending must be learned per noun.",
-    "Formation (most frequent patterns):",
+    "In the plural the article is always **die** (**die Autos**, **die Kinder**). German nouns change in many different ways to show the plural, so learn each noun together with its plural form."
+   ],
+   "formation": [
     "**-en**: die Tasche→Taschen, die Frau→Frauen; also all -ung/-heit/-keit/-ie/-ion/-or nouns (die Übung→Übungen)",
     "**-innen**: die Kundin→Kundinnen (feminine -in → -innen)",
     "**-er** (± umlaut): das Kind→Kinder, der Mann→Männer, das Buch→Bücher",
@@ -681,7 +891,6 @@
     "**-s**: das Taxi→Taxis, das Baby→Babys, abbreviations (der Pkw→die Pkws)",
     "**-n** mostly masculine: der Herr→Herren (see n-Deklination, B1)"
    ],
-   "formation": [],
    "examples": [
     {
      "text": "die **Lehrer**, die **Kinder**, die **Autos**",
@@ -702,7 +911,49 @@
    ],
    "_source_file": "a1.md",
    "order": 14,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Common plural endings",
+     "headers": [
+      "Ending",
+      "Examples",
+      "Typical nouns"
+     ],
+     "rows": [
+      [
+       "-en",
+       "die Frau → die Frauen, die Übung → die Übungen",
+       "most feminine nouns, words in -ung/-heit/-keit/-ion"
+      ],
+      [
+       "-innen",
+       "die Kundin → die Kundinnen",
+       "feminine forms in -in"
+      ],
+      [
+       "-er",
+       "das Kind → die Kinder, das Buch → die Bücher",
+       "many short neuter nouns, some masculine nouns"
+      ],
+      [
+       "-e",
+       "der Stuhl → die Stühle, das Brot → die Brote",
+       "many short nouns"
+      ],
+      [
+       "no ending",
+       "der Garten → die Gärten, das Brötchen → die Brötchen",
+       "words in -chen/-lein, many words in -er/-el"
+      ],
+      [
+       "-s",
+       "das Auto → die Autos, das Baby → die Babys",
+       "words from other languages, abbreviations"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "artikel-system",
@@ -711,12 +962,13 @@
    "level_rank": 1,
    "pattern": "der/das/die vs ein/eine/ein – and bare nouns",
    "use": [
-    "**ein/eine/ein** – first mention / indefinite (\"a\")",
-    "**der/die/das** – known/concrete (\"the\")",
-    "**no article** – uncountable/abstract nouns and fixed phrases: Ich habe Hunger/Zeit/Geld; plurals in general: Ich esse Äpfel.",
-    "Formation (nominative): der Mann / ein Mann; das Haus / ein Haus; die Frau / eine Frau; die Autos / – (no form)"
+    "**ein/eine/ein** – used for something you mention for the first time (“a/an”).",
+    "**der/die/das** – used for something both people already know, or something specific (“the”).",
+    "No article – used for uncountable or general things and fixed phrases: **Ich habe Hunger.**"
    ],
-   "formation": [],
+   "formation": [
+    "der Mann / ein Mann; das Haus / ein Haus; die Frau / eine Frau; die Autos / – (no form)"
+   ],
    "examples": [
     {
      "text": "Möchten Sie **einen** Apfel? Ja, **der** Apfel ist lecker.",
@@ -739,7 +991,35 @@
    ],
    "_source_file": "a1.md",
    "order": 15,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Definite and indefinite articles (nominative)",
+     "headers": [
+      "",
+      "masculine",
+      "neuter",
+      "feminine",
+      "plural"
+     ],
+     "rows": [
+      [
+       "Definite (the)",
+       "der Mann",
+       "das Kind",
+       "die Frau",
+       "die Leute"
+      ],
+      [
+       "Indefinite (a)",
+       "ein Mann",
+       "ein Kind",
+       "eine Frau",
+       "— (no article)"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "negation",
@@ -748,8 +1028,9 @@
    "level_rank": 1,
    "pattern": "**nicht** (verbs/adjectives) vs **kein-** (before nouns)",
    "use": [
-    "**nicht** negates verbs, adjectives, adverbs: Ich esse **nicht**. Ich bin **nicht** hungrig.",
-    "**kein-** negates a noun and replaces ein-: Ich esse **keine** Äpfel. Ich habe **kein** Geld."
+    "**nicht** – negates a verb, adjective or whole statement: **Ich schlafe nicht.**",
+    "**kein-** – negates a noun and takes the place of **ein-**: **Ich habe keine Zeit.**",
+    "**doch** – the answer you use when you disagree with a negative question."
    ],
    "formation": [
     "kein- declines like ein-: kein Mann (acc. keinen Mann), keine Frau, kein Kind, keine Küche (acc. keine neue Küche)."
@@ -797,7 +1078,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "akkusativ",
@@ -806,7 +1088,7 @@
    "level_rank": 1,
    "pattern": "wer?/was? – only masculine changes: den/einen/keinen",
    "use": [
-    "the direct object of most verbs (transitive verbs) stands in the accusative."
+    "Use the accusative for the person or thing that the action happens to (the direct object). Only masculine words change their article: **der → den**, **ein → einen**."
    ],
    "formation": [
     "masc: der→**den**, ein→**einen**, kein→**keinen** (also mein→meinen)",
@@ -857,7 +1139,35 @@
       ]
      }
     ]
-   }
+   },
+   "tables": [
+    {
+     "title": "Nominative vs accusative articles",
+     "headers": [
+      "",
+      "masculine",
+      "neuter",
+      "feminine",
+      "plural"
+     ],
+     "rows": [
+      [
+       "Nominative",
+       "der / ein Mann",
+       "das / ein Kind",
+       "die / eine Frau",
+       "die / – Leute"
+      ],
+      [
+       "Accusative",
+       "den / einen Mann",
+       "das / ein Kind",
+       "die / eine Frau",
+       "die / – Leute"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "dativ",
@@ -866,7 +1176,7 @@
    "level_rank": 1,
    "pattern": "wem? – dem/der + noun + **-n** in plural",
    "use": [
-    "indirect object (recipient/person affected), after time/local prepositions (series A2), etc."
+    "Use the dative for the person who receives or is affected by something (the indirect object). Masculine and neuter both use **dem**, feminine uses **der**, and plural nouns add **-n**."
    ],
    "formation": [
     "masc/neut: **dem** Mann/Kind; fem: **der** Frau; plural: **den** Leuten (noun takes -n; no -n after -s: mit zwei Autos)",
@@ -900,7 +1210,35 @@
    ],
    "_source_file": "a1.md",
    "order": 18,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Nominative vs dative articles",
+     "headers": [
+      "",
+      "masculine",
+      "neuter",
+      "feminine",
+      "plural"
+     ],
+     "rows": [
+      [
+       "Nominative",
+       "der / ein Mann",
+       "das / ein Kind",
+       "die / eine Frau",
+       "die / – Leute"
+      ],
+      [
+       "Dative",
+       "dem / einem Mann",
+       "dem / einem Kind",
+       "der / einer Frau",
+       "den / – Leuten"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "possessivartikel",
@@ -909,7 +1247,7 @@
    "level_rank": 1,
    "pattern": "mein- / dein- / sein- / ihr- / unser- / euer- / Ihr-",
    "use": [
-    "mein Vater, deine Mutter … — endings follow the noun's gender/case exactly like kein-."
+    "These words say who something belongs to: **mein** (my), **dein** (your), **sein** (his), **ihr** (her/their), **unser** (our), **Ihr** (your, polite). The ending changes like the articles **der/die/das**."
    ],
    "formation": [
     "ich→mein-, du→dein-, er/es→sein-, sie→ihr-, wir→unser-, ihr→euer-, sie/Sie→ihr-/Ihr-",
@@ -972,7 +1310,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "welcher-dieser",
@@ -981,7 +1320,7 @@
    "level_rank": 1,
    "pattern": "welcher Mann? / dieser Mann! (declines like der/die/das)",
    "use": [
-    "**welcher** asks \"which (one)?\"; **dieser** points to a specific one (\"this/that one here\")."
+    "Use **welcher** to ask “which one?” and **dieser** to point to a specific one (“this one / that one here”). The ending shows the gender and case of the noun."
    ],
    "formation": [
     "same endings as definite article in all cases: welchem Mann (dat), welche Frau, welchen Leuten (dat pl)."
@@ -1026,7 +1365,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "personalpronomen-akk-dat",
@@ -1035,7 +1375,7 @@
    "level_rank": 1,
    "pattern": "accusative mich/dich/ihn… · dative mir/dir/ihm…",
    "use": [
-    "replaces nouns already mentioned; endings match article endings (der→er, den→ihn, dem→ihm)."
+    "Use the accusative or dative personal pronoun when you refer again to a person or thing you already mentioned: **Ich sehe ihn.**, **Ich helfe ihm.**"
    ],
    "formation": [
     "Accusative: mich, dich, ihn, sie, es, uns, euch, sie, Sie",
@@ -1087,7 +1427,64 @@
       ]
      }
     ]
-   }
+   },
+   "tables": [
+    {
+     "title": "Accusative and dative personal pronouns",
+     "headers": [
+      "Nominative",
+      "Accusative",
+      "Dative"
+     ],
+     "rows": [
+      [
+       "ich",
+       "mich",
+       "mir"
+      ],
+      [
+       "du",
+       "dich",
+       "dir"
+      ],
+      [
+       "er",
+       "ihn",
+       "ihm"
+      ],
+      [
+       "sie",
+       "sie",
+       "ihr"
+      ],
+      [
+       "es",
+       "es",
+       "ihm"
+      ],
+      [
+       "wir",
+       "uns",
+       "uns"
+      ],
+      [
+       "ihr",
+       "euch",
+       "euch"
+      ],
+      [
+       "sie",
+       "sie",
+       "ihnen"
+      ],
+      [
+       "Sie",
+       "Sie",
+       "Ihnen"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "verben-akkusativ-dativ",
@@ -1096,7 +1493,7 @@
    "level_rank": 2,
    "pattern": "Subjekt + (Dativ-person) + (Akkusativ-thing)",
    "use": [
-    "which objects a verb takes is fixed — learn verb + pattern together."
+    "Every verb decides which objects it needs. Some take only an accusative object, some take a dative person and an accusative thing (**Ich gebe dem Kind einen Apfel**), and some verbs like **lachen** take no object at all."
    ],
    "formation": [
     "Only accusative: Der Kellner trinkt einen Saft. (transitive)",
@@ -1125,7 +1522,8 @@
    ],
    "_source_file": "a1.md",
    "order": 22,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "verben-mit-dativ",
@@ -1134,7 +1532,7 @@
    "level_rank": 2,
    "pattern": "jemandem helfen/danken/antworten …",
    "use": [
-    "a fixed set of important verbs govern the dative instead of accusative — not logical, must be memorised: antworten, danken, glauben, gratulieren, helfen, zuhören …"
+    "Some important verbs always use a dative person: **helfen, danken, antworten, gratulieren, zuhören**. Say **Ich helfe dir**, not *Ich helfe dich*."
    ],
    "formation": [
     "Subject (nom) + verb + person (dat). Some also take the thing in nominative: Die Torte schmeckt der Frau. / Wie geht es Ihnen?"
@@ -1213,7 +1611,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "fragen-wer-wen-wem-was",
@@ -1222,7 +1621,7 @@
    "level_rank": 1,
    "pattern": "Wer? / Wen? / Wem? / Was?",
    "use": [
-    "question word matches the case of the answer."
+    "Use the question word that matches the case you are asking about: **wer** (subject), **wen** (accusative person), **wem** (dative person) and **was** (thing)."
    ],
    "formation": [
     "Nominative (subject): **wer?** (person) / **was?** (thing)",
@@ -1271,7 +1670,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "praeteritum-sein-haben",
@@ -1280,7 +1680,7 @@
    "level_rank": 1,
    "pattern": "ich **war**, ich **hatte**",
    "use": [
-    "sein/haben are usually used in Präteritum for the past (\"was, had\"), also in written stories."
+    "Use **war** (was) and **hatte** (had) to talk about the past with **sein** and **haben**. These two verbs usually use the simple past in speech and in stories."
    ],
    "formation": [
     "sein: war, warst, war, waren, wart, waren | haben: hatte, hattest, hatte, hatten, hattet, hatten"
@@ -1322,7 +1722,49 @@
       ]
      }
     ]
-   }
+   },
+   "tables": [
+    {
+     "title": "Simple past of sein and haben",
+     "headers": [
+      "Person",
+      "sein (was)",
+      "haben (had)"
+     ],
+     "rows": [
+      [
+       "ich",
+       "war",
+       "hatte"
+      ],
+      [
+       "du",
+       "warst",
+       "hattest"
+      ],
+      [
+       "er / sie / es",
+       "war",
+       "hatte"
+      ],
+      [
+       "wir",
+       "waren",
+       "hatten"
+      ],
+      [
+       "ihr",
+       "wart",
+       "hattet"
+      ],
+      [
+       "sie / Sie",
+       "waren",
+       "hatten"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "perfekt-haben",
@@ -1331,7 +1773,7 @@
    "level_rank": 1,
    "pattern": "haben (conjugated) + Partizip II at sentence end",
    "use": [
-    "most verbs form the spoken past with Perfekt: completed action with connection to now."
+    "The Perfekt is the normal spoken way to talk about the past. Most verbs build it with **haben** in second position and the participle at the end: **Ich habe Fußball gespielt.**"
    ],
    "formation": [
     "ich habe gestern Fußball gespielt / gegessen / geschlafen."
@@ -1374,7 +1816,8 @@
       "window": 12
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "perfekt-sein",
@@ -1383,7 +1826,7 @@
    "level_rank": 1,
    "pattern": "sein + Partizip II for verbs of movement/change",
    "use": [
-    "verbs expressing movement (change of place) or change of state use **sein** in Perfekt."
+    "Verbs that describe movement from one place to another or a change of state use **sein** in the Perfekt: **Ich bin nach Hause gegangen.**"
    ],
    "formation": [
     "ich bin gefahren/gekommen/gestorben … — position change: abfahren, ankommen, aufstehen, einschlafen, fliegen, laufen, schwimmen; state change: aufwachen, sterben, werden, passieren."
@@ -1431,7 +1874,8 @@
       "window": 12
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "partizip2-bildung",
@@ -1440,7 +1884,7 @@
    "level_rank": 1,
    "pattern": "ge- + stem + -t (regular) / -en (irregular)",
    "use": [
-    "needed for Perfekt and passive/passive forms later."
+    "The participle (Partizip II) is the verb form you need for the Perfekt and the passive. Regular verbs take **ge- … -t**; strong verbs often change their vowel and end in **-en**."
    ],
    "formation": [
     "Regular/mixed: arbeiten→gearbeitet, sagen→gesagt; with -ieren no ge-: telefoniert, studiert.",
@@ -1475,7 +1919,8 @@
       "type": "participle"
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "praeteritum-modalverben",
@@ -1484,7 +1929,7 @@
    "level_rank": 1,
    "pattern": "konnte / musste / wollte / durfte / sollte (+ -te endings)",
    "use": [
-    "reported past ability/obligation/wish: \"I could / had to / wanted to …\""
+    "Use the simple past of modal verbs (**konnte, musste, wollte, durfte, sollte**) to say what someone could, had to, wanted to or was allowed to do in the past."
    ],
    "formation": [
     "modal stem + -te/-test/-te/-ten/-tet/-ten: ich konnte, du konntest, er konnte, wir konnten, ihr konntet, sie konnten. möchte has no past — use wollte."
@@ -1545,7 +1990,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "perfekt-vs-praeteritum",
@@ -1554,10 +2000,9 @@
    "level_rank": 2,
    "pattern": "spoken past = Perfekt; sein/haben/modals & written narrative = Präteritum",
    "use": [
-    "Most verbs in speech: **Perfekt** (ich habe gearbeitet, ich bin gefahren)",
-    "sein, haben, modal verbs: **Präteritum** (ich war, ich hatte, ich musste, ich konnte)",
-    "Often Präteritum also: geben (es gab), wissen (ich wusste), brauchen (wir brauchten)",
-    "Written stories/news: Präteritum for all verbs (full system B1, Kap. 54)."
+    "In conversation, most verbs use the **Perfekt** (**Ich habe gearbeitet**).",
+    "**sein, haben** and modal verbs normally use the **Präteritum** (**Ich war, ich hatte, ich konnte**).",
+    "In written stories and news, almost all verbs use the **Präteritum**."
    ],
    "formation": [],
    "examples": [
@@ -1582,7 +2027,8 @@
    ],
    "_source_file": "a1.md",
    "order": 30,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "reflexive-verben",
@@ -1591,9 +2037,7 @@
    "level_rank": 1,
    "pattern": "sich waschen / sich anziehen / sich freuen",
    "use": [
-    "True reflexive: subject acts on itself — Sie wäscht sich.",
-    "Reciprocal: sie küssen sich (each other).",
-    "Fixed reflexive verbs (meaning changes/is obligatory): sich interessieren für, sich freuen auf/über, sich kümmern um, sich ärgern über."
+    "With reflexive verbs the subject does something to itself: **Ich wasche mich.** Some verbs always need a reflexive pronoun (**sich freuen, sich interessieren**). Use the accusative pronoun (**mich, dich, sich …**)."
    ],
    "formation": [
     "reflexive pronoun normally accusative: mich, dich, sich, uns, euch, sich, sich — position after verb/subject: Er rasiert sich. / Heute wasche ich mich."
@@ -1634,7 +2078,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "temporale-praep1",
@@ -1643,7 +2088,7 @@
    "level_rank": 2,
    "pattern": "im Januar / am Montag / um 9 Uhr / von … bis / seit / vor / nach",
    "use": [
-    "saying when something happens; choosing the right preposition depends on the time expression."
+    "Time prepositions tell you when something happens: **im** for months and seasons, **am** for days and parts of the day, **um** for clock times, and **seit** for something that started in the past and is still true."
    ],
    "formation": [
     "**No preposition**: years (1997), clock times with minutes spelled out in dates like \"um\" needed for Uhrzeit points — 2025, heute, morgen.",
@@ -1682,7 +2127,69 @@
    ],
    "_source_file": "a2.md",
    "order": 32,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Time prepositions at a glance",
+     "headers": [
+      "Time expression",
+      "Preposition",
+      "Example"
+     ],
+     "rows": [
+      [
+       "years",
+       "no preposition",
+       "2025"
+      ],
+      [
+       "months and seasons",
+       "im",
+       "im Januar, im Sommer"
+      ],
+      [
+       "days and dates",
+       "am",
+       "am Montag, am 12.5."
+      ],
+      [
+       "parts of the day",
+       "am (in der Nacht)",
+       "am Morgen, am Abend"
+      ],
+      [
+       "clock time",
+       "um",
+       "um 9 Uhr"
+      ],
+      [
+       "start",
+       "ab / von … an",
+       "ab morgen"
+      ],
+      [
+       "end",
+       "bis",
+       "bis Freitag"
+      ],
+      [
+       "past (ago)",
+       "vor",
+       "vor einer Woche"
+      ],
+      [
+       "future (in)",
+       "in",
+       "in einer Woche"
+      ],
+      [
+       "since / for (still true)",
+       "seit",
+       "seit einem Monat"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "praep-mit-dativ",
@@ -1691,7 +2198,7 @@
    "level_rank": 2,
    "pattern": "aus / bei / mit / nach / seit / von / zu + Dativ",
    "use": [
-    "the fixed-dative prepositions, each with several typical meanings to learn as chunks."
+    "These prepositions always take the dative: **aus, bei, mit, nach, seit, von, zu**. Each one has its own meanings, so learn common phrases such as **mit dem Bus**, **beim Arzt**, **nach Hause**."
    ],
    "formation": [
     "**aus** (from out of / made of): aus dem Haus gehen, aus der Flasche trinken, der Stuhl ist aus Metall.",
@@ -1745,7 +2252,54 @@
       ]
      }
     ]
-   }
+   },
+   "tables": [
+    {
+     "title": "Prepositions that always take the dative",
+     "headers": [
+      "Preposition",
+      "Typical meaning",
+      "Example"
+     ],
+     "rows": [
+      [
+       "aus",
+       "out of / made of",
+       "Er kommt aus dem Haus."
+      ],
+      [
+       "bei",
+       "at someone’s place / near",
+       "Ich bin bei Lisa."
+      ],
+      [
+       "mit",
+       "with / by (transport)",
+       "Ich fahre mit dem Bus."
+      ],
+      [
+       "nach",
+       "to (cities/countries) / after",
+       "Ich fahre nach Berlin."
+      ],
+      [
+       "seit",
+       "since / for (still true)",
+       "Ich wohne seit einem Jahr hier."
+      ],
+      [
+       "von",
+       "from / of",
+       "Ich komme vom Arzt."
+      ],
+      [
+       "zu",
+       "to (people/places) / at",
+       "Ich gehe zum Arzt."
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "praep-mit-akkusativ",
@@ -1754,7 +2308,7 @@
    "level_rank": 2,
    "pattern": "für / um / durch / ohne / gegen + Akkusativ",
    "use": [
-    "the fixed-accusative prepositions."
+    "These five prepositions always take the accusative: **für** (for), **um** (around), **durch** (through), **ohne** (without) and **gegen** (against)."
    ],
    "formation": [
     "**durch** (through): durch das Fenster springen.",
@@ -1804,7 +2358,44 @@
       ]
      }
     ]
-   }
+   },
+   "tables": [
+    {
+     "title": "Prepositions that always take the accusative",
+     "headers": [
+      "Preposition",
+      "Meaning",
+      "Example"
+     ],
+     "rows": [
+      [
+       "für",
+       "for",
+       "Ich habe ein Geschenk für dich."
+      ],
+      [
+       "um",
+       "around",
+       "Wir gehen um den See."
+      ],
+      [
+       "durch",
+       "through",
+       "Wir gehen durch den Park."
+      ],
+      [
+       "ohne",
+       "without",
+       "Ich trinke Kaffee ohne Zucker."
+      ],
+      [
+       "gegen",
+       "against",
+       "Die Mannschaft spielt gegen uns."
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "wechselpraep-wo",
@@ -1813,7 +2404,7 @@
    "level_rank": 2,
    "pattern": "in / an / auf / vor / hinter / über / unter / neben / zwischen + Dativ = where?",
    "use": [
-    "position/state answers \"wo?\" — the noun stays put, so dative."
+    "These prepositions describe where something is. If the sentence answers **wo?** (where? – no movement), use the dative: **in, an, auf, vor, hinter, über, unter, neben, zwischen**."
    ],
    "formation": [
     "in (in), an (at/on vertical), auf (on top of), vor (in front of), hinter (behind), über (above), unter (under), neben (beside), zwischen (between) + **Dativ**. Short forms: an dem = **am**."
@@ -1844,7 +2435,74 @@
    ],
    "_source_file": "a2.md",
    "order": 35,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Two-way prepositions: where? vs where to?",
+     "headers": [
+      "Preposition",
+      "Typical meaning",
+      "wo? (+ dative)",
+      "wohin? (+ accusative)"
+     ],
+     "rows": [
+      [
+       "in",
+       "in / into",
+       "im Zimmer",
+       "ins Zimmer"
+      ],
+      [
+       "an",
+       "at / on (contact)",
+       "am Fenster",
+       "ans Fenster"
+      ],
+      [
+       "auf",
+       "on top of",
+       "auf dem Tisch",
+       "auf den Tisch"
+      ],
+      [
+       "vor",
+       "in front of",
+       "vor dem Haus",
+       "vor das Haus"
+      ],
+      [
+       "hinter",
+       "behind",
+       "hinter dem Baum",
+       "hinter den Baum"
+      ],
+      [
+       "über",
+       "above / over",
+       "über dem Tisch",
+       "über den Tisch"
+      ],
+      [
+       "unter",
+       "under",
+       "unter dem Bett",
+       "unter das Bett"
+      ],
+      [
+       "neben",
+       "next to",
+       "neben dem Stuhl",
+       "neben den Stuhl"
+      ],
+      [
+       "zwischen",
+       "between",
+       "zwischen den Bäumen",
+       "zwischen die Bäume"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "wechselpraep-wo-wohin",
@@ -1853,7 +2511,7 @@
    "level_rank": 2,
    "pattern": "in / an / auf / vor / hinter / über / unter / neben / zwischen + Akkusativ = where to?",
    "use": [
-    "movement/direction toward a place answers \"wohin?\" — accusative, even with the same prepositions as the wo?-case."
+    "The same prepositions also describe movement towards a place. If the sentence answers **wohin?** (where to?), use the accusative."
    ],
    "formation": [
     "same nine prepositions + **Akkusativ** when something moves into a position or direction."
@@ -1884,7 +2542,8 @@
    ],
    "_source_file": "a2.md",
    "order": 36,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "lokale-praep-wohin",
@@ -1893,7 +2552,7 @@
    "level_rank": 2,
    "pattern": "in + Akk / nach (no article) / an + Akk / auf + Akk / zu + Dat",
    "use": [
-    "beyond the two-way prepositions, German uses fixed place expressions — learn by category, not by logic."
+    "For destinations, German uses different prepositions depending on the kind of place: **in** for enclosed spaces, **nach** for cities and countries, **an** for edges and water, **auf** for surfaces, and **zu** for people and activities."
    ],
    "formation": [
     "**in + Akk**: enclosed spaces & media — in den Supermarkt, ins Internet, in die Schweiz, in die Berge.",
@@ -1924,7 +2583,8 @@
    ],
    "_source_file": "a2.md",
    "order": 37,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "lokale-praep-wo",
@@ -1933,7 +2593,7 @@
    "level_rank": 2,
    "pattern": "in / an / auf / bei + Dativ for \"where?\"",
    "use": [
-    "the state counterparts of the wohin? expressions — same fixed nouns, dative case."
+    "These are the prepositions for saying where something is. The place expressions match the “where to?” words, but now they take the dative: **im Supermarkt**, **am Strand**, **beim Arzt**."
    ],
    "formation": [
     "**in + Dat**: im Supermarkt, im Internet, in Rom, in der Schweiz, in Italien, in den Bergen.",
@@ -1963,7 +2623,8 @@
    ],
    "_source_file": "a2.md",
    "order": 38,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "lokale-praep-woher",
@@ -1972,7 +2633,7 @@
    "level_rank": 2,
    "pattern": "aus + Dativ / von + Dativ = from where?",
    "use": [
-    "origin/direction-from answers \"woher?\" with the dative places of Kap. 38."
+    "Use **aus** for coming out of an enclosed space or country, and **von** for coming from a person, a point or an activity: **aus dem Haus**, **von der Arbeit**."
    ],
    "formation": [
     "**aus + Dat**: out of an enclosed space/origin — aus dem Supermarkt, aus dem Internet, aus den Bergen.",
@@ -1999,7 +2660,8 @@
    ],
    "_source_file": "a2.md",
    "order": 39,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "adj-deklination-nom-akk",
@@ -2008,7 +2670,7 @@
    "level_rank": 2,
    "pattern": "der nette Mann / ein netter Mann / den netten Mann",
    "use": [
-    "adjective before a noun always shows at least one ending; there is always exactly one clear \"signal\" — either on the article or on the adjective."
+    "An adjective before a noun needs an ending. The article and the adjective together always show one clear signal for gender and case: after **der** or **ein** the adjective usually ends in **-e**, and in the plural it ends in **-en**."
    ],
    "formation": [
     "After definite article (der/die/das/den): adjective ends **-e**, plural **-en** — der nette Mann, die nette Frau, das nette Kind; den netten Mann, die netten Leute.",
@@ -2035,7 +2697,49 @@
    ],
    "_source_file": "a2.md",
    "order": 40,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Adjective endings with der/ein/kein (nominative and accusative)",
+     "headers": [
+      "",
+      "masculine",
+      "neuter",
+      "feminine",
+      "plural"
+     ],
+     "rows": [
+      [
+       "Nom. – definite",
+       "der nette Mann",
+       "das nette Kind",
+       "die nette Frau",
+       "die netten Leute"
+      ],
+      [
+       "Nom. – indefinite",
+       "ein netter Mann",
+       "ein nettes Kind",
+       "eine nette Frau",
+       "nette Leute"
+      ],
+      [
+       "Acc. – definite",
+       "den netten Mann",
+       "das nette Kind",
+       "die nette Frau",
+       "die netten Leute"
+      ],
+      [
+       "Acc. – indefinite",
+       "einen netten Mann",
+       "ein nettes Kind",
+       "eine nette Frau",
+       "nette Leute"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "adj-deklination-dativ",
@@ -2044,7 +2748,7 @@
    "level_rank": 2,
    "pattern": "mit dem netten Mann / einer netten Frau / den netten Leuten",
    "use": [
-    "completes the adjective system for nominative/accusative/dative."
+    "In the dative, adjectives always end in **-en**: **mit dem netten Mann**, **einer netten Frau**, **den netten Leuten**."
    ],
    "formation": [
     "After definite article: dative adjective = **-en** everywhere — dem netten Mann, der netten Frau, den netten Leuten.",
@@ -2077,7 +2781,35 @@
    ],
    "_source_file": "a2.md",
    "order": 41,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Adjective endings in the dative",
+     "headers": [
+      "Article",
+      "masculine",
+      "neuter",
+      "feminine",
+      "plural"
+     ],
+     "rows": [
+      [
+       "definite",
+       "dem netten Mann",
+       "dem netten Kind",
+       "der netten Frau",
+       "den netten Leuten"
+      ],
+      [
+       "indefinite",
+       "einem netten Mann",
+       "einem netten Kind",
+       "einer netten Frau",
+       "netten Leuten"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "komparativ-vergleichssaetze",
@@ -2086,7 +2818,7 @@
    "level_rank": 2,
    "pattern": "schneller / größer **als** … ; der schnellere Wagen",
    "use": [
-    "comparing two things (\"faster/bigger than\")."
+    "Use the comparative (**-er**) to compare two things: **schneller** (faster), **größer** (bigger). Compare with **als**: **Auto 2 ist schneller als Auto 1.**"
    ],
    "formation": [
     "Comparative = adjective + **-er**, sometimes with umlaut: jung→jünger, alt→älter, groß→größer; irregular: gut→besser, viel→mehr, gern→lieber.",
@@ -2124,7 +2856,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "superlativ",
@@ -2133,7 +2866,7 @@
    "level_rank": 2,
    "pattern": "der schnellste Mann / am schnellsten laufen",
    "use": [
-    "the highest degree — one of many, or with a verb (am …sten)."
+    "Use the superlative to say something is the most or the best: **der schnellste Mann** (the fastest man) or **am schnellsten** (fastest) when you describe an action."
    ],
    "formation": [
     "With article (before noun): am … → adjective + **-ste/-este** + adjective ending: der schnellste Mann, die schnellsten Sportler. Umlaut carries over from comparative: kurz→kürzer→**kürzeste**r, lang→längste(r); irregular: gut→beste(r), viel→meiste(n), gern→liebste(n).",
@@ -2193,7 +2926,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "hauptsaetze-position0",
@@ -2202,7 +2936,7 @@
    "level_rank": 2,
    "pattern": "Hauptsatz, aber Hauptsatz — verb stays position 2 (konnektor = position 0)",
    "use": [
-    "**und** (addition), **aber** (contrast), **oder** (alternative), **denn** (reason, because)."
+    "Use **und** (and), **aber** (but), **oder** (or) and **denn** (because) to join two main clauses. Word order does not change after them: the verb stays in second position."
    ],
    "formation": [
     "after und/aber/oder/denn word order is unchanged (subject–verb). With und/oder/aber repeated parts can be omitted: Ich möchte essen gehen und (ich möchte) einen Film sehen."
@@ -2221,7 +2955,7 @@
      "gloss": "We're going now because it's late."
     }
    ],
-   "watch_out": "**denn** as conjunction ≠ **denn** as question particle (Kap. 50) — position tells them apart.",
+   "watch_out": "**denn** as conjunction ≠ **denn** as question particle — position tells them apart.",
    "related": [
     "hauptsaetze-position1",
     "nebensaetze-weil-wenn-dass"
@@ -2240,7 +2974,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "hauptsaetze-position1",
@@ -2249,7 +2984,7 @@
    "level_rank": 2,
    "pattern": "Deshalb … (inversion — connector on position 1)",
    "use": [
-    "**deshalb** (therefore/consequence), **sonst** (otherwise — \"if not…, then…\"), **dann/danach** (then/afterwards, sequence)."
+    "Use **deshalb** (therefore), **sonst** (otherwise), **dann** (then) and **danach** (afterwards) to connect ideas. They take first position, so the verb comes straight after them."
    ],
    "formation": [
     "these adverbs occupy position 1, so the verb comes next and the subject after it (inversion like after any fronted element)."
@@ -2297,7 +3032,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "nebensaetze-weil-wenn-dass",
@@ -2306,9 +3042,9 @@
    "level_rank": 2,
    "pattern": "…, weil/wenn/dass + subject + … + VERB (at the end)",
    "use": [
-    "**weil** — reason (why?) — Ich bleibe zu Hause, weil ich krank bin.",
-    "**wenn** — time/condition (when?/if) — Ich nehme die U-Bahn, wenn ich zum Kurs fahren will.",
-    "**dass** — content/what — Ich glaube, dass die U-Bahn pünktlich ankommt."
+    "**weil** – gives a reason: **Ich bleibe zu Hause, weil ich krank bin.**",
+    "**wenn** – says when or if something happens: **Wenn es regnet, bleiben wir zu Hause.**",
+    "**dass** – reports what someone thinks, says or feels: **Ich glaube, dass er kommt.**"
    ],
    "formation": [
     "in a subordinate clause the conjugated verb goes to the END; separable verbs stay joined there (…weil ich einkaufe). If the clause stands first it occupies position 1 and the main clause verb follows immediately: **Wenn** ich nach Hause fahre, **nehme** ich den Bus. (often with **dann**)"
@@ -2346,7 +3082,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "komposita",
@@ -2355,7 +3092,7 @@
    "level_rank": 2,
    "pattern": "Wort1 + Wort2 = Wort3 — der Regen + der Schirm = der Regenschirm",
    "use": [
-    "German builds endless nouns by compounding; the last element decides."
+    "German makes new nouns by joining two or more words: **die Sonne + der Schirm = der Sonnenschirm**. The last word decides the gender and the plural."
    ],
    "formation": [
     "**Gender/article and plural come from the last word**: die Sonne + der Schirm → **der** Sonnenschirm; das Kinder- + … compounds are usually masculine/feminine/plural by their head.",
@@ -2384,7 +3121,8 @@
    ],
    "_source_file": "a2.md",
    "order": 47,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "zusammengesetzte-verben",
@@ -2393,7 +3131,7 @@
    "level_rank": 2,
    "pattern": "an sein / aus sein / da sein / weg sein / dafür sein / dagegen sein",
    "use": [
-    "everyday fixed combinations with sein that mean more than their parts — describing a state."
+    "Some everyday expressions combine a particle with **sein** and describe a state: **an sein** (be on), **aus sein** (be off), **da sein** (be there), **weg sein** (be gone)."
    ],
    "formation": [
     "**an sein** = switched on, **aus sein** = switched off: Der Bildschirm ist an/aus.",
@@ -2421,7 +3159,8 @@
    ],
    "_source_file": "a2.md",
    "order": 48,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "genusregeln",
@@ -2430,7 +3169,7 @@
    "level_rank": 2,
    "pattern": "-ung/-heit/-keit/-ion/-in/-e mostly die; -chen/-lein das; times of day der …",
    "use": [
-    "helpful tendencies for guessing gender of new nouns (memorise exceptions)."
+    "These endings help you guess whether a noun is **der**, **die** or **das**. They are useful tendencies, not strict rules, so learn important exceptions when you meet them."
    ],
    "formation": [
     "**der (masculine)**: alcohol (der Gin, der Wodka — but **das** Bier), car brands (der BMW — but die/engine exceptions), weather (der Regen, der Schnee — but das Gewitter, die Sonne), periods (der Tag, der Monat, die Woche is feminine, das Jahr neuter — die Nacht fem.), weekdays/months/seasons (der Januar, der Mittwoch, der Frühling), nominalized infinitives (das Essen is neuter!), males generally.",
@@ -2458,7 +3197,8 @@
    ],
    "_source_file": "a2.md",
    "order": 49,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "partikeln",
@@ -2467,14 +3207,14 @@
    "level_rank": 2,
    "pattern": "Was ist **denn** los? / Probier **doch mal**!",
    "use": [
-    "unstressed little words that colour tone — very common in spoken German, hard to translate word-for-word.",
-    "Formation (book's four):",
+    "Small words like **denn**, **doch** and **mal** make a sentence sound friendlier, more personal or more emphatic. They do not change the facts; they show the speaker’s tone."
+   ],
+   "formation": [
     "**denn** in questions — makes it personal/less abrupt: Was ist **denn** los?",
     "**doch** — \"as you (should) know / I disagree\": Im Theater waren wir **doch** gestern. (reminder/reproach)",
     "**doch (mal)** in imperatives — softens/friendlifies: Hör **doch mal** zu!",
     "**mal** in statements — makes it vaguer/less certain: Ich schaue **mal** nach. (= sometime, if I feel like it)"
    ],
-   "formation": [],
    "examples": [
     {
      "text": "Was machst du **denn** hier?",
@@ -2513,7 +3253,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "wortbildung",
@@ -2522,7 +3263,7 @@
    "level_rank": 2,
    "pattern": "diminutives, agent nouns, female forms, -ung nominalisations",
    "use": [
-    "building new nouns from known words."
+    "You can build new nouns from words you already know. Endings like **-chen/-lein** make something small, **-er** often means a person or device, **-in** makes a female form, and **-ung** turns a verb into a noun."
    ],
    "formation": [
     "**-chen/-lein**: das Haus → das Häuschen/Häuslein — always **das**, plural = singular, often umlaut.",
@@ -2574,7 +3315,8 @@
       "min_len": 5
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "negationswoerter-erweitert",
@@ -2583,7 +3325,7 @@
    "level_rank": 2,
    "pattern": "nie / niemand / nichts / ohne / noch nicht / nicht mehr",
    "use": [
-    "negating frequency, people, things and time spans beyond nicht/kein."
+    "Use **nie** (never), **niemand** (nobody), **nichts** (nothing), **ohne** (without), **noch nicht** (not yet) and **nicht mehr** (no longer) to negate more than just a verb or noun."
    ],
    "formation": [
     "**nie** = never: Ich esse nie zu Mittag. **niemand** = nobody: Ich kenne niemand(en) auf der Party. **nichts** = nothing: Ich esse nichts. **ohne** = without: Ich kann ohne Brille lesen.",
@@ -2627,7 +3369,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "lokale-adverbien",
@@ -2636,7 +3379,7 @@
    "level_rank": 2,
    "pattern": "Ich bin **oben**. – Komm **nach oben**!",
    "use": [
-    "direction/position words that stand alone without a noun."
+    "Words like **oben** (upstairs), **unten** (downstairs), **links** (left) and **hinten** (at the back) describe a place by themselves. For movement, add **nach**: **nach oben**, **nach links**."
    ],
    "formation": [
     "Position (wo?): **oben, unten, links, rechts, vorne/vorn, hinten** — Ich bin hinten.",
@@ -2683,7 +3426,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "praeteritum-system",
@@ -2692,12 +3436,12 @@
    "level_rank": 3,
    "pattern": "ich sagte / er kam / wir hatten …",
    "use": [
-    "the past tense of written German (stories, news, reports). In speech and personal letters/e-mails, Perfekt is normal instead."
+    "The Präteritum is the past tense used in written stories, reports and news. Regular verbs add **-te** (**ich sagte**); strong verbs change their vowel (**ich kam**)."
    ],
    "formation": [
     "Regular verbs: stem + **-te/-test/-te/-ten/-tet/-ten** (ich sagte, du sagtest, er sagte, wir sagten …).",
     "Irregular/strong verbs: stem-vowel change, no -te ending: ich kam, du kamst, er kam, wir kamen, ihr kamt, sie kamen. Mixed verbs: denken→dachte, bringen→brachte, nennen→nannte, wissen→wusste.",
-    "Irregular forms must be learned (list pp. 255–256 incl. rhythm list): baden→badete, arbeiten→arbeitete."
+    "Irregular forms must be learned: baden→badete, arbeiten→arbeitete."
    ],
    "examples": [
     {
@@ -2771,7 +3515,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "plusquamperfekt",
@@ -2780,7 +3525,7 @@
    "level_rank": 3,
    "pattern": "war/hatte (Präteritum) + Partizip II at sentence end",
    "use": [
-    "\"past before the past\" — an action already completed before another past event."
+    "Use the Plusquamperfekt (**hatte … gemacht / war … gefahren**) for something that had already happened before another past event. It is the “past before the past”."
    ],
    "formation": [
     "auxiliary in Präteritum (ich **hatte** geschlafen / der Zug **war** abgefahren) + participle last. Ordering in a story: main past event in Perfekt/Präteritum, earlier event in Plusquamperfekt (often introduced with denn/schon)."
@@ -2825,7 +3570,8 @@
       "window": 12
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "reflexivpronomen-dat",
@@ -2834,10 +3580,10 @@
    "level_rank": 3,
    "pattern": "Ich wasche **mir** die Hände. (not *mich)",
    "use": [
-    "when the sentence also has a (real) accusative object, the reflexive pronoun goes into dative."
+    "If the sentence already has an accusative object, the reflexive pronoun uses the dative forms (**mir, dir, sich …**): **Ich wasche mir die Hände.**"
    ],
    "formation": [
-    "mich→**mir**, dich→**dir**, sich→sich, uns→uns, euch→euch, sich→sich (accusative = dative forms shown in the book table).",
+    "mich→**mir**, dich→**dir**, sich→sich, uns→uns, euch→euch, sich→sich (the dative forms are shown in the overview table).",
     "Fixed reflexive verbs always take an accusative object: sich (dat) **etwas** kaufen/wünschen/aussuchen/vorstellen/vornehmen — Ich wünsche mir, fliegen zu können. / Er wünscht sich, dass ich fliegen kann."
    ],
    "examples": [
@@ -2860,7 +3606,8 @@
    ],
    "_source_file": "b1.md",
    "order": 56,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "trennbare-untrennbare-vergleichen",
@@ -2869,7 +3616,7 @@
    "level_rank": 3,
    "pattern": "Ich kaufe heute Essen **ein**. vs Ich **bestelle** heute Pizza.",
    "use": [
-    "recognising which verbs split and which never split — affects stress, participle and zu-infinitive."
+    "Some verb prefixes separate from the verb (**aufstehen → Ich stehe auf**), while others never do (**bestellen → Ich bestelle**). The prefix tells you how the participle and the **zu**-infinitive are formed."
    ],
    "formation": [
     "**Always inseparable** prefixes: be-, emp-, ent-, er-, ge-, ver-, zer-. Stress on the stem.",
@@ -2903,7 +3650,8 @@
    ],
    "_source_file": "b1.md",
    "order": 57,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "verben-mit-praep",
@@ -2912,7 +3660,7 @@
    "level_rank": 3,
    "pattern": "sich freuen **über** + Akk / warten **auf** + Akk / denken **an** + Akk …",
    "use": [
-    "many verbs, nouns and adjectives demand a specific preposition — learn the combination as one unit (list p. 260)."
+    "Many verbs, nouns and adjectives always go with a fixed preposition: **warten auf**, **denken an**, **sich freuen über**. Learn the whole combination together, because the preposition cannot be guessed from English."
    ],
    "formation": [
     "Subject (+ dative person) + verb + **preposition + accusative/dative** (fixed per verb after the prep). Question: **Worauf?** (things) vs **Auf wen?** (persons): Worauf wartest du? – Auf den Bus. Auf wen? – Auf meinen Mann."
@@ -2944,7 +3692,8 @@
    ],
    "_source_file": "b1.md",
    "order": 58,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "praepositionaladverbien",
@@ -2953,9 +3702,7 @@
    "level_rank": 3,
    "pattern": "dafür / darauf / davon … and wofür / worauf …?",
    "use": [
-    "As adverbs for place/time: daneben (= neben der Klinik), danach (= nach dem Essen).",
-    "As pronoun substitutes for *things* after verb+preposition: Interessierst du dich **dafür**? (= für Filme)",
-    "For subordinate clauses: Interessierst du dich **dafür**, welche Stars kommen?"
+    "Words like **dafür**, **darauf** and **davon** point back to a thing or fact: **dafür** = for that. For people, use the preposition plus a pronoun: **für ihn**."
    ],
    "formation": [
     "**da- + preposition** for things only. For persons use preposition + personal pronoun: … für **ihn** (Woody Allen). Questions about things: **wo- + preposition** (Worauf wartest du?); about persons: **auf wen**."
@@ -3010,7 +3757,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "konjunktiv2-formen",
@@ -3019,7 +3767,7 @@
    "level_rank": 3,
    "pattern": "würde + Infinitiv — and wäre / hätte / könnte …",
    "use": [
-    "unreal wishes/conditions (\"would\"): Wenn ich tanzen könnte, würde ich sie fragen."
+    "The Konjunktiv II is the “would” form. Most verbs use **würde + infinitive**; **sein, haben** and modal verbs have short forms: **wäre, hätte, könnte, müsste, dürfte, sollte**."
    ],
    "formation": [
     "Most verbs: **würde-** conjugated (ich würde, du würdest, er würde, wir würden, ihr würdet, sie würden) + infinitive at the end.",
@@ -3089,7 +3837,70 @@
       ]
      }
     ]
-   }
+   },
+   "tables": [
+    {
+     "title": "Short Konjunktiv II forms",
+     "headers": [
+      "Verb",
+      "ich",
+      "du",
+      "er / sie / es",
+      "wir / sie / Sie"
+     ],
+     "rows": [
+      [
+       "sein",
+       "wäre",
+       "wärst",
+       "wäre",
+       "wären"
+      ],
+      [
+       "haben",
+       "hätte",
+       "hättest",
+       "hätte",
+       "hätten"
+      ],
+      [
+       "werden",
+       "würde",
+       "würdest",
+       "würde",
+       "würden"
+      ],
+      [
+       "können",
+       "könnte",
+       "könntest",
+       "könnte",
+       "könnten"
+      ],
+      [
+       "müssen",
+       "müsste",
+       "müsstest",
+       "müsste",
+       "müssten"
+      ],
+      [
+       "dürfen",
+       "dürfte",
+       "dürftest",
+       "dürfte",
+       "dürften"
+      ],
+      [
+       "sollen",
+       "sollte",
+       "solltest",
+       "sollte",
+       "sollten"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "konjunktiv2-gebrauch",
@@ -3098,11 +3909,11 @@
    "level_rank": 3,
    "pattern": "wish / unreal condition / polite request / advice / suggestion",
    "use": [
-    "**Wish**: Sie wäre gerne Schauspielerin. Sie hätte am liebsten eine Hauptrolle. (often with gerne/lieber/am liebsten)",
-    "**Unreal condition**: Wenn ich viel Geld hätte, wäre ich glücklich. (Konjunktiv II in both clauses)",
-    "**Politeness**: Entschuldigung, könnten/würden Sie mir bitte helfen? / dürfte ich Sie um einen Gefallen bitten?",
-    "**Advice**: Du solltest früher schlafen gehen. (sollen in Konjunktiv II)",
-    "**Suggestion**: Wir könnten ins Kino gehen. (können in Konjunktiv II)"
+    "**Wishes** – **Ich wäre gerne …**",
+    "**Unreal situations** – **Wenn ich Zeit hätte, …**",
+    "**Polite requests** – **Könnten Sie mir bitte helfen?**",
+    "**Advice** – **Du solltest früher schlafen.**",
+    "**Suggestions** – **Wir könnten ins Kino gehen.**"
    ],
    "formation": [],
    "examples": [
@@ -3125,7 +3936,8 @@
    ],
    "_source_file": "b1.md",
    "order": 61,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "passiv-grundlagen",
@@ -3134,7 +3946,7 @@
    "level_rank": 3,
    "pattern": "Der Baum **wird gepflanzt**.",
    "use": [
-    "the action/process matters, the actor is unknown or unimportant; the accusative object becomes the subject."
+    "Use the passive when the action is more important than who does it. The thing affected becomes the subject, and the verb is **werden + participle**: **Der Baum wird gepflanzt.**"
    ],
    "formation": [
     "**werden** conjugated on position 2 + **Partizip II** at the end. Actor (rarely mentioned) with von + dative. Modal passive: Der Baum muss gegossen werden."
@@ -3176,7 +3988,8 @@
       "window": 10
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "passiv-vergangenheit",
@@ -3185,7 +3998,7 @@
    "level_rank": 3,
    "pattern": "Der Dom **wurde gebaut** / **ist gebaut worden**.",
    "use": [
-    "past passive in narration and completed passive result."
+    "For the passive in the past, use **wurde + participle** (**Das Haus wurde gebaut**) or **ist … worden** (**Das Haus ist gebaut worden**)."
    ],
    "formation": [
     "Präteritum passive: **wurde** + Partizip II — Das Schloss wurde im 18. Jahrhundert gebaut.",
@@ -3234,7 +4047,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "futur1",
@@ -3243,7 +4057,7 @@
    "level_rank": 3,
    "pattern": "Die Schulen **werden** mehr Geld **bekommen**.",
    "use": [
-    "future events *and* assumptions about the present (\"will probably\")."
+    "Use **werden + infinitive** to talk about the future or to say what will probably happen. In everyday speech, the present tense plus a time word like **morgen** is also very common."
    ],
    "formation": [
     "**werden** conjugated + infinitive at the end. Assumption markers: wohl, vielleicht, wahrscheinlich. In everyday speech the future is often just present tense + time word: Der Präsident kommt morgen."
@@ -3284,7 +4098,8 @@
       "window": 12
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "werden-funktionen",
@@ -3293,7 +4108,7 @@
    "level_rank": 3,
    "pattern": "werden = become / passive auxiliary / future auxiliary",
    "use": [
-    "telling the three uses apart is a classic B1 exam task."
+    "**Werden** has three jobs: it can mean “become” (**Ich werde Arzt**), it forms the passive (**Der Baum wird gepflanzt**), or it forms the future (**Ich werde kommen**)."
    ],
    "formation": [
     "**Normal verb (become/change)**: werden + noun/adjective — Ich werde Arzt. Ich werde reich. Perfekt: Ich bin Arzt/reich **geworden**.",
@@ -3337,7 +4152,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "lassen",
@@ -3346,7 +4162,7 @@
    "level_rank": 3,
    "pattern": "Kann ich meinen Koffer hier **lassen**? / Ich lasse mein Kind nicht fernsehen. / Ich lasse mir die Haare schneiden.",
    "use": [
-    "one verb, three core meanings (context decides):"
+    "**Lassen** can mean “to leave something somewhere” (**Ich lasse den Koffer hier**), “to let someone do something” (**Ich lasse mein Kind nicht fernsehen**), or “to have something done” (**Ich lasse mir die Haare schneiden**)."
    ],
    "formation": [
     "**leave behind / let stay**: Ich habe meinen Koffer hier gelassen.",
@@ -3395,7 +4211,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "positions-direktionsverben",
@@ -3404,7 +4221,7 @@
    "level_rank": 3,
    "pattern": "stehen/sitzen/liegen/hängen (state) vs stellen/setzen/legen/hängen (positioning)",
    "use": [
-    "describing where something is (state) vs putting it somewhere (action) — a notorious German trap."
+    "Use one verb for a state (where something is) and another for the action of putting it there: **liegen** (be lying) vs **legen** (lay down), **stehen** vs **stellen**, **sitzen** vs **setzen**, and **hängen** (be hanging) vs **hängen** (hang up)."
    ],
    "formation": [
     "**State (irregular)**: stehen (stand, gestanden), sitzen (saß, gesessen), liegen (lag, gelegen), hängen (hing, gehangen) + dative/prepositions (wo?).",
@@ -3480,7 +4297,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "genitiv",
@@ -3489,7 +4307,7 @@
    "level_rank": 3,
    "pattern": "das Auto **seines Vaters** / **Davids** Auto",
    "use": [
-    "possession/belonging (\"of\"), mainly in writing; names take -s directly."
+    "Use the genitive to show that something belongs to someone or something (**das Auto meines Vaters**). With names, add **-s**: **Marias Fahrrad**."
    ],
    "formation": [
     "Masc/neut: **des** + noun + **-(e)s**: des Vaters, des Kindes, eines Vaters. Extra -e after s/ß/sch/x/z and in most short monosyllables: die Nummer **des Platzes**, das Alter **des Kindes** (short words take -es).",
@@ -3534,7 +4352,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "n-deklination",
@@ -3543,7 +4362,7 @@
    "level_rank": 3,
    "pattern": "**den Herrn**, **des Herrn**, der Kollege → den Kollegen",
    "use": [
-    "a group of masculine nouns takes -n/-en in *every* case except nominative singular."
+    "A small group of masculine nouns takes **-n/-en** in every case except the nominative singular: **der Herr – den Herrn**, **der Student – den Studenten**."
    ],
    "formation": [
     "Nom: der Herr / der Kollege — all other cases (and plural): den Herrn, dem Herrn, des Herrn; Kollegen/Kollegen.",
@@ -3595,7 +4414,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "adj-als-nomen-personen",
@@ -3604,7 +4424,7 @@
    "level_rank": 3,
    "pattern": "der Jugendliche / ein Jugendlicher / die Jugendlichen",
    "use": [
-    "many adjectives describing people become nouns (capitalised, declined like adjectives): der Erwachsene, ein Jugendlicher, die Beamten."
+    "Adjectives that describe people can be used as nouns: **der Jugendliche** (the young person), **ein Erwachsener** (an adult). They are capitalised and take adjective endings."
    ],
    "formation": [
     "decline exactly like adjective + noun:",
@@ -3665,7 +4485,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "adj-als-nomen-sachlich",
@@ -3674,7 +4495,7 @@
    "level_rank": 3,
    "pattern": "etwas **Altes**, nichts **Schlechtes**, alles **Gute**!",
    "use": [
-    "adjectives after etwas, nichts, alles, viel, wenig and with articles as neuter nouns (capitalised)."
+    "After words like **etwas**, **nichts** and **alles**, an adjective becomes a noun and is capitalised: **etwas Neues** (something new), **alles Gute** (all the best)."
    ],
    "formation": [
     "after indefinite pronouns (etwas/nichts/alles/viel/wenig) the adjective takes the **strong** ending: etwas Neu**es**, nichts Schlechtes, alles Gute. With article: das Beste, das Schöne — Ich wünsche euch nur **das Beste**!"
@@ -3699,7 +4520,8 @@
    ],
    "_source_file": "b1.md",
    "order": 71,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "indirekte-fragen",
@@ -3708,7 +4530,7 @@
    "level_rank": 3,
    "pattern": "Wissen Sie, **ob** …? / Ich möchte wissen, **wo** … ist.",
    "use": [
-    "embedding a question inside a sentence (polite requests, reporting not-knowing)."
+    "Use an indirect question to ask something politely or to report a question. It is a subordinate clause, so the verb goes to the end: **Wissen Sie, wo der Bahnhof ist?**"
    ],
    "formation": [
     "indirect questions are subordinate clauses: question word or **ob** at the front, verb at the **end**. W-question keeps its W-word (Wo ist der Bahnhof? → Wissen Sie, wo der Bahnhof **ist**?); yes/no question uses ob (Ist es weit? → …, ob es weit **ist**?)."
@@ -3749,7 +4571,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "infinitiv-mit-zu",
@@ -3758,10 +4581,11 @@
    "level_rank": 3,
    "pattern": "Es ist schön, ein Fest **zu feiern**.",
    "use": [
-    "most infinitive clauses need zu — after three groups of triggers.",
-    "Formation — zu-infinitive after: 1. **es ist / ich finde es + adjective**: Es ist wunderbar/gut, … zu … / Ich finde es gut, … 2. **abstract nouns**: Es ist mein Traum, … / Ich habe keine Zeit/Chance, … / Es gibt Probleme, … / Es macht mir Angst, … 3. **verbs that take a following verb**: hoffen, versuchen, anfangen, beginnen, aufhören, raten (dir), empfehlen (dir), vorschlagen …"
+    "Use **zu + infinitive** after expressions like **Es ist schön …**, **Ich habe keine Zeit …** or verbs like **hoffen**, **versuchen** and **anfangen**: **Ich hoffe, zu gewinnen.**"
    ],
-   "formation": [],
+   "formation": [
+    "1. **es ist / ich finde es + adjective**: Es ist wunderbar/gut, … zu … / Ich finde es gut, … 2. **abstract nouns**: Es ist mein Traum, … / Ich habe keine Zeit/Chance, … / Es gibt Probleme, … / Es macht mir Angst, … 3. **verbs that take a following verb**: hoffen, versuchen, anfangen, beginnen, aufhören, raten (dir), empfehlen (dir), vorschlagen …"
+   ],
    "examples": [
     {
      "text": "Es ist toll, zusammen **zu kochen**.",
@@ -3795,7 +4619,8 @@
       "type": "zu_infinitive"
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "infinitiv-ohne-zu",
@@ -3804,11 +4629,12 @@
    "level_rank": 3,
    "pattern": "Ich will **singen**. / Lass mich **singen**!",
    "use": [
-    "after a fixed short list, the bare infinitive follows — no zu.",
-    "Formation — bare infinitive after: 1. all **modal verbs** (müssen, können, dürfen, möchten, sollen, wollen) 2. **lassen, gehen, sehen, hören, bleiben**: Ich lasse das Auto stehen. Er bleibt sitzen. Ich gehe schwimmen. Ich sehe die Kinder spielen. Ich höre die Nachbarin singen.",
+    "After modal verbs, **lassen, gehen, sehen, hören** and **bleiben**, the second verb stays as a bare infinitive without **zu**: **Ich will kommen.**, **Ich gehe schwimmen.**"
+   ],
+   "formation": [
+    "1. all **modal verbs** (müssen, können, dürfen, möchten, sollen, wollen) 2. **lassen, gehen, sehen, hören, bleiben**: Ich lasse das Auto stehen. Er bleibt sitzen. Ich gehe schwimmen. Ich sehe die Kinder spielen. Ich höre die Nachbarin singen.",
     "After **lernen** both are possible: Das Kind lernt laufen / zu laufen."
    ],
-   "formation": [],
    "examples": [
     {
      "text": "Ich möchte jeden Tag Sport **machen**.",
@@ -3823,14 +4649,15 @@
      "gloss": "She stays sitting at the table."
     }
    ],
-   "watch_out": "sehen/hören + bare infinitive = perceiving the whole action; most other verbs (Kap. 73) require zu.",
+   "watch_out": "sehen/hören + bare infinitive = perceiving the whole action; most other verbs require zu.",
    "related": [
     "infinitiv-mit-zu",
     "lassen"
    ],
    "_source_file": "b1.md",
    "order": 74,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "relativsaetze-1",
@@ -3839,7 +4666,7 @@
    "level_rank": 3,
    "pattern": "der Lehrer, **der** immer freundlich ist",
    "use": [
-    "adds information about a noun (the \"reference word\" before the clause)."
+    "A relative clause gives more information about a noun. It starts with a relative pronoun that matches the noun, and the verb goes to the end: **der Mann, der … besucht**."
    ],
    "formation": [
     "relative pronoun in nominative = same form as definite article, gender from the reference noun: der Mann, **der** …; das Kind, **das** …; die Frau, **die** …; verb at the end of the relative clause, comma before it."
@@ -3864,7 +4691,8 @@
    ],
    "_source_file": "b1.md",
    "order": 75,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "relativsaetze-2",
@@ -3873,7 +4701,7 @@
    "level_rank": 3,
    "pattern": "die Kollegin, **der** ich oft helfe / das Ding, **mit dem** man … öffnet",
    "use": [
-    "relative pronouns in accusative/dative, and with prepositions."
+    "The relative pronoun takes the gender of the noun it describes, but its case depends on its job in the relative clause. With a preposition, the preposition comes first: **das Gerät, mit dem …**"
    ],
    "formation": [
     "**Gender** from the reference noun, **case** from the verb/preposition inside the relative clause: Das ist mein Freund, **dem** (dat) ich oft helfe. Ist das der Stift, **den** (acc) du suchst?",
@@ -3910,7 +4738,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "wenn-als",
@@ -3919,7 +4748,7 @@
    "level_rank": 3,
    "pattern": "**Wenn** ich fahre, lese ich. / **Als** ich fuhr, …",
    "use": [
-    "**wenn** = present/future and repeated past; **als** = single completed past event."
+    "Use **wenn** for present, future and repeated events (**Wenn ich Zeit habe, …**). Use **als** for a single event in the past (**Als ich das sah, …**)."
    ],
    "formation": [
     "wenn: present/future (Wenn ich mit dem Zug nach Hause fahre, lese ich immer.) and past routines (Immer wenn ich im letzten Jahr … gefahren bin, habe ich gelesen.)",
@@ -3956,7 +4785,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "temporale-nebensaetze",
@@ -3965,14 +4795,17 @@
    "level_rank": 3,
    "pattern": "**Bevor** ich frühstücke, putze ich meine Zähne.",
    "use": [
-    "ordering two actions in time.",
-    "Formation (verb at end in all):",
+    "**bevor** – something happens before the main action.",
+    "**nachdem** – something happened first, then the main action.",
+    "**während** – two things happen at the same time.",
+    "**seitdem** – something started in the past and is still true."
+   ],
+   "formation": [
     "**bevor** (+ activity 2, main clause = activity 1): Bevor ich dusche, frühstücke ich.",
     "**nachdem** (+ activity 1, main clause = activity 2): Nachdem ich gegessen habe, gehe ich spazieren.",
     "**während** (parallel): Während ich warte, lese ich ein Buch.",
     "**seit(dem)** (since, still true): Seitdem ich jeden Tag Sport mache, fühle ich mich besser."
    ],
-   "formation": [],
    "examples": [
     {
      "text": "**Nachdem** ich gegessen habe, gehe ich spazieren.",
@@ -3987,7 +4820,7 @@
      "gloss": "While he works, he listens to music."
     }
    ],
-   "watch_out": "nachdem + Perfekt/Präteritum logic — the subordinate action is the *earlier* one (tense backshift is loosened in the book's examples).",
+   "watch_out": "nachdem + Perfekt/Präteritum logic — the subordinate action is the *earlier* one.",
    "related": [
     "wenn-als"
    ],
@@ -4006,7 +4839,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "finalsaetze",
@@ -4015,7 +4849,7 @@
    "level_rank": 3,
    "pattern": "…, **um** ein Fahrrad **zu kaufen** / …, **damit** die Kinder es verstehen",
    "use": [
-    "stating the goal/purpose (\"in order to\", question word: wozu?)."
+    "Use **um … zu + infinitive** to say why someone does something when the subject stays the same. If the subjects are different, use **damit** with a full clause: **Ich spare, um ein Fahrrad zu kaufen.**"
    ],
    "formation": [
     "**um … zu + infinitive**: no subject of its own — same subject as main clause is understood. Ich spare Geld, um ein Fahrrad zu kaufen.",
@@ -4065,7 +4899,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "doppelkonnektoren",
@@ -4074,7 +4909,7 @@
    "level_rank": 3,
    "pattern": "sowohl … als auch / weder … noch / entweder … oder / nicht nur … sondern auch",
    "use": [
-    "linking two alternatives/negations as equal pairs."
+    "These pairs connect two things closely: **weder … noch** (neither … nor), **sowohl … als auch** (both … and), **entweder … oder** (either … or) and **nicht nur … sondern auch** (not only … but also)."
    ],
    "formation": [
     "**sowohl … als auch** (both … and …): Ich trinke Kaffee sowohl mit Milch als auch mit Zucker.",
@@ -4161,7 +4996,39 @@
       ]
      }
     ]
-   }
+   },
+   "tables": [
+    {
+     "title": "Paired connectors",
+     "headers": [
+      "Connector",
+      "Meaning",
+      "Example"
+     ],
+     "rows": [
+      [
+       "weder … noch",
+       "neither … nor",
+       "Ich trinke weder Tee noch Kaffee."
+      ],
+      [
+       "sowohl … als auch",
+       "both … and",
+       "Sowohl Anna als auch Peter kommen."
+      ],
+      [
+       "entweder … oder",
+       "either … or",
+       "Ich trinke entweder Tee oder Kaffee."
+      ],
+      [
+       "nicht nur … sondern auch",
+       "not only … but also",
+       "Er spricht nicht nur Deutsch, sondern auch Spanisch."
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "vergleichssaetze-je-desto",
@@ -4170,7 +5037,7 @@
    "level_rank": 3,
    "pattern": "**Je** schneller man arbeitet, **desto** müder wird man.",
    "use": [
-    "\"the more …, the more …\" — two changes that rise/fall together."
+    "**Je … desto …** means “the more … the more …”: **Je mehr ich lerne, desto besser verstehe ich es.**"
    ],
    "formation": [
     "fronted subordinate clause **je + comparative** (verb at end) + main clause **desto/umso + comparative** + verb on position 2: Je mehr Bücher ich habe, desto mehr Regale brauche ich. Je weniger man schläft, desto müder ist man."
@@ -4223,7 +5090,8 @@
       "window": 14
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "praep-mit-genitiv",
@@ -4232,7 +5100,7 @@
    "level_rank": 3,
    "pattern": "während / wegen / trotz / innerhalb / außerhalb + Genitiv",
    "use": [
-    "the main genitive prepositions (written/formal), each with a typical meaning:"
+    "These prepositions are mostly used in formal or written German and take the genitive: **während** (during), **wegen** (because of), **trotz** (despite), **innerhalb** (inside/within) and **außerhalb** (outside)."
    ],
    "formation": [
     "**während** (during, temporal/parallel): Während der Zugfahrt telefoniert er laut.",
@@ -4278,7 +5146,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "temporale-praep2",
@@ -4287,15 +5156,15 @@
    "level_rank": 3,
    "pattern": "fünf **vor** zwölf / **in** einer Woche / **seit** einer Woche / **bei**m Lernen",
    "use": [
-    "fine distinctions German makes with vor/nach/in/seit at (past/future) points and durations.",
-    "Formation (all + dative):",
+    "These time prepositions make small but important distinctions: **vor** = before/ago, **nach** = after, **in** = in (future), **seit** = since/for, **bei** = during an activity."
+   ],
+   "formation": [
     "Clock: fünf vor zwölf (12:55) vs fünf nach zwölf (13:05) — before/after the hour point.",
     "**vor**: past point — Vor einer Woche, am letzten Samstag, war ich im Theater.",
     "**in**: future point — In einer Woche, am nächsten Samstag, gehe ich ins Konzert.",
     "**vor**: point in the past — Vor einer Woche war der erste Schultag. vs **seit**: duration until now — Seit einer Woche geht sie schon zur Schule.",
     "**bei**: during an activity (≈ wenn) — Beim Lernen höre ich gerne ruhige Musik."
    ],
-   "formation": [],
    "examples": [
     {
      "text": "Es ist fünf **nach** zwölf.",
@@ -4322,7 +5191,8 @@
    ],
    "_source_file": "b1.md",
    "order": 83,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "adj-deklination-ohne-artikel",
@@ -4331,13 +5201,13 @@
    "level_rank": 3,
    "pattern": "netter Mann / der nette Mann — complete signal table (nom/akk/dat)",
    "use": [
-    "puts together the A2 system: with no article, the adjective must carry the full signal itself.",
-    "Formation (from the book's table):",
+    "When there is no article before the noun, the adjective itself must show the gender and case: **netter Mann**, **nettes Kind**, **nette Frau**, **gute Bücher**."
+   ],
+   "formation": [
     "Nominative: der nette Mann / ein netter Mann / **netter Mann**; das nette Kind / ein nettes Kind / **nettes Kind**; die nette Frau / eine nette Frau / **nette Frau**; die netten Leute / – / **nette Leute**.",
     "Accusative: den netten Mann / einen netten Mann / **netten Mann**; das nette Kind …; die Leute unchanged.",
     "Rule: with der/die/das article the adjective only needs -e/-en; without any article masculine nominative needs -er, neuter -es (strong endings)."
    ],
-   "formation": [],
    "examples": [
     {
      "text": "**Netter** Mann, **nettes** Kind, **nette** Frau",
@@ -4359,7 +5229,42 @@
    ],
    "_source_file": "b1.md",
    "order": 84,
-   "match": null
+   "match": null,
+   "tables": [
+    {
+     "title": "Adjectives without an article",
+     "headers": [
+      "",
+      "masculine",
+      "neuter",
+      "feminine",
+      "plural"
+     ],
+     "rows": [
+      [
+       "Nominative",
+       "netter Mann",
+       "nettes Kind",
+       "nette Frau",
+       "nette Leute"
+      ],
+      [
+       "Accusative",
+       "netten Mann",
+       "nettes Kind",
+       "nette Frau",
+       "nette Leute"
+      ],
+      [
+       "Dative",
+       "nettem Mann",
+       "nettem Kind",
+       "netter Frau",
+       "netten Leuten"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "partizip1-als-adjektiv",
@@ -4368,7 +5273,7 @@
    "level_rank": 3,
    "pattern": "ein **schwimmender** Vogel / ein **schlafender** Hund",
    "use": [
-    "describes a simultaneous, active action: \"a dog that is barking (right now)\"."
+    "Use the Partizip I (**-end**) before a noun to say that someone or something is doing something right now: **der schlafende Hund** = the dog that is sleeping."
    ],
    "formation": [
     "infinitive + **-d** + adjective ending, only *before* a noun: schwimmen + d = schwimmend(er Vogel). Meaning = active and simultaneous — Ein spielendes Kind ist ein Kind, das gerade spielt. Some participles have become plain adjectives and stand alone: Die Geschichte ist spannend. Der Weg ist anstrengend. Die Sache ist dringend."
@@ -4416,7 +5321,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "verbposition-einfach",
@@ -4425,7 +5331,7 @@
    "level_rank": 4,
    "pattern": "[Position 1] VERB [middle field] verb-part 2 (end)",
    "use": [
-    "the full \"sentence bracket\" system for main clauses."
+    "In a simple statement, the conjugated verb is always in second position and the rest of the verb (“the second part”) goes to the end. This creates the German “sentence bracket”."
    ],
    "formation": [
     "Statement/W-question: conjugated verb always position 2; second verb part (separable prefix, infinitive, participle) at the end — Perfekt, trennbare Verben, Modals, Passiv, Plusquamperfekt, Futur, Konjunktiv, verb+verb and noun/adjective+verb combos.",
@@ -4461,7 +5367,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 86,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "verbposition-satzverbindung",
@@ -4470,7 +5377,7 @@
    "level_rank": 4,
    "pattern": "Hauptsatz, obwohl … arbeiten müsste. / Konnektor auf Position 0, 1 oder 3",
    "use": [
-    "how connectors behave inside linked clauses."
+    "When two clauses are joined, a subordinate clause puts its verb at the end. Main-clause connectors can stand in first position (**deshalb**) or outside the clause (**und, aber, denn**)."
    ],
    "formation": [
     "Subordinate clause: subject directly after the connector, conjugated verb last, verb part 2 just before it; other constituents follow main-clause rules.",
@@ -4498,7 +5405,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 87,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "objektposition",
@@ -4507,7 +5415,7 @@
    "level_rank": 4,
    "pattern": "Ich habe **es ihm** gestern gegeben. (pronouns first!)",
    "use": [
-    "getting object order right — pronouns jump to the front."
+    "Pronoun objects come right after the conjugated verb: **Ich habe es ihm gegeben.** With noun objects, the dative person comes before the accusative thing: **Ich gebe dem Kind den Apfel.**"
    ],
    "formation": [
     "Personal/reflexive pronouns stand directly after subject + verb part 1: Gestern hat der Lehrer **es ihm** gegeben. Likewise reflexive: Ich habe **mir** die Haare gewaschen.",
@@ -4535,7 +5443,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 88,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "tekamolo",
@@ -4544,7 +5453,7 @@
    "level_rank": 4,
    "pattern": "Gestern bin ich wegen des Streiks mit dem Taxi zur Arbeit gefahren.",
    "use": [
-    "the default order inside the middle field when several \"Angaben\" (time/cause/manner/place) appear."
+    "When a sentence has several extra details, German normally orders them: **time – reason – manner – place** (te-ka-mo-lo): **Gestern bin ich mit dem Bus zur Arbeit gefahren.**"
    ],
    "formation": [
     "**te-ka-mo-lo**: temporal (wann) – causal (warum) – modal (wie) – local (wo/wohin). Any one of them can move to position 1 (temporal most often). Focus can reorder them, but *never* local before temporal in mid-sentence."
@@ -4570,7 +5479,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 89,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "verbgefaehrten",
@@ -4579,7 +5489,7 @@
    "level_rank": 4,
    "pattern": "Er hat gestern drei Stunden lang Tennis gespielt. (duration next to the verb)",
    "use": [
-    "some words are not free adverbials but \"companions\" of the verb (rexplain fixed complements: duration, change-of-state results, way of doing) and belong at the end or directly before verb part 2."
+    "Some words belong very closely to the verb and stand near the end of the sentence, for example **Tennis spielen**, **Fußball spielen** or **zur Verfügung stehen**."
    ],
    "formation": [
     "verb companions stand at sentence end or immediately before the second verb part — not in the tekamolo middle positions."
@@ -4598,14 +5508,15 @@
      "gloss": "She fell ill overnight."
     }
    ],
-   "watch_out": "misplacing companions is the typical B2 word-order error in exams (cf. their FEHLERSÄTZE exercise).",
+   "watch_out": "misplacing companions is the typical B2 word-order error in exams.",
    "related": [
     "tekamolo",
     "reflexivpronomen-dat"
    ],
    "_source_file": "b2c1a.md",
    "order": 90,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "nicht-position",
@@ -4614,7 +5525,7 @@
    "level_rank": 5,
    "pattern": "Das habe ich **nicht** gesagt. / Ich schenke **nicht ihr** … (sondern ihm).",
    "use": [
-    "nicht placement decides whether the whole sentence or one constituent is negated."
+    "Where you place **nicht** changes the meaning. At the end of the sentence it negates the whole statement; directly before a word it negates only that word: **Nicht ich … (sondern er)**."
    ],
    "formation": [
     "Sentence negation: nicht stands far right, almost always *before* modal and local phrases and before verb companions.",
@@ -4641,7 +5552,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 91,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "auch-fokuspartikeln",
@@ -4650,7 +5562,7 @@
    "level_rank": 5,
    "pattern": "**Auch ich** … / Ich schenke **auch dir** … / nur, sogar, gerade …",
    "use": [
-    "auch and fellow focus particles highlight exactly one constituent (\"also/even/only/exactly\")."
+    "Words like **auch**, **nur**, **sogar** and **gerade** highlight the word directly after them: **Auch ich komme** = I come too; **Ich komme auch morgen** = I’m coming tomorrow too."
    ],
    "formation": [
     "Focus auch stands directly before the highlighted constituent (stressed): Auch ich schenke dir Blumen (nicht nur er).",
@@ -4694,7 +5606,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "informationsverteilung",
@@ -4703,7 +5616,7 @@
    "level_rank": 5,
    "pattern": "Die Tasche zeigt sie **einer Frau**. (known first, new last)",
    "use": [
-    "German sentences flow known → new; the most important (new) information usually stands far right."
+    "German sentences usually start with information that is already known and put the new, important information at the end. That is why the most important part often comes last."
    ],
    "formation": [
     "New information introduced with indefinite article stands right; known information (definite article) tends to stand left of tekamolo.",
@@ -4730,7 +5643,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 93,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "konjunktiv2-formen-vertiefung",
@@ -4739,7 +5653,7 @@
    "level_rank": 4,
    "pattern": "es **ginge**, es **gäbe**, ich **fände/bräuchte/wüsste** …",
    "use": [
-    "beyond würde + sein/haben/modals, a set of frequent verbs keeps its own (short) Konjunktiv II in everyday speech."
+    "Besides **würde, hätte** and **wäre**, some common verbs have their own short Konjunktiv II forms: **es gäbe**, **es ginge**, **ich fände**, **ich bräuchte**, **ich wüsste**, **das ließe sich machen**."
    ],
    "formation": [
     "Special forms: sein→wäre, haben→hätte, modals→könnte/müsste/dürfte/sollte/wollte.",
@@ -4787,7 +5701,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "konjunktiv2-vergangenheit",
@@ -4796,7 +5711,7 @@
    "level_rank": 4,
    "pattern": "Wäre ich doch zu Hause **geblieben**! / Hätte ich das **gewusst**, …",
    "use": [
-    "unreal past — wishes/regrets and counterfactual past conditions."
+    "Use **hätte/wäre + participle** to talk about an unreal past: **Wenn ich das gewusst hätte, wäre ich gekommen.** It often expresses regret or hindsight."
    ],
    "formation": [
     "auxiliary in Konjunktiv II (**hätte/wäre**) + Partizip II at the end, with haben/sein exactly as in Perfekt."
@@ -4839,7 +5754,8 @@
       "window": 12
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "hoeflichkeit-vorschlaege-vorwuerfe",
@@ -4848,7 +5764,7 @@
    "level_rank": 4,
    "pattern": "Würden Sie bitte das Fenster schließen?",
    "use": [
-    "the pragmatic Swiss-army knife of Konjunktiv II."
+    "Use the Konjunktiv II to sound polite (**Könnten Sie …?**), make suggestions (**Wir könnten …**), give advice (**Du solltest …**) or make a gentle reproach (**Das hättest du sagen sollen.**)."
    ],
    "formation": [
     "**Polite requests**: Dürfte ich Sie um eine Information bitten? Würden Sie bitte …? Könnten Sie mir bitte …? (dürfen/werden/könnten + infinitive)",
@@ -4895,7 +5811,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "wuensche-irreale-bedingungen",
@@ -4904,7 +5821,7 @@
    "level_rank": 4,
    "pattern": "Wenn ich doch Millionär **wäre**! / Hätte ich doch …!",
    "use": [
-    "full repertoire of unreal wishing/conditioning."
+    "Use the Konjunktiv II for wishes and unreal conditions: **Wenn ich doch mehr Zeit hätte!**, **Wenn ich reich wäre, würde ich …**. It describes something that is not real, now or in the past."
    ],
    "formation": [
     "Wish clauses: **(Wenn … doch nur) + Konjunktiv II**, often verb-first without wenn: **Wäre** ich doch Millionär! / **Hätte** ich doch Zeit!",
@@ -4932,7 +5849,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 97,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "irreale-vergleiche-folgen",
@@ -4941,7 +5859,7 @@
    "level_rank": 4,
    "pattern": "Du siehst aus, **als ob** du müde **wärst**.",
    "use": [
-    "comparisons that are not real, and their (imagined) consequences."
+    "Use **als ob / als wenn + Konjunktiv II** to compare something unreal: **Du siehst aus, als ob du müde wärst.**"
    ],
    "formation": [
     "**als ob / als wenn + Konjunktiv II** (verb at end), or short **als + Konjunktiv II** when subject is shared: Er tut so, als ob er schliefe. / Er benimmt sich, als wäre nichts gewesen.",
@@ -4996,7 +5914,8 @@
       "window": 2
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "passiv-alle-zeiten",
@@ -5005,7 +5924,7 @@
    "level_rank": 4,
    "pattern": "Die Reisegruppe **wird informiert**. / wurde informiert / ist informiert worden",
    "use": [
-    "choosing Vorgangspassiv vs active by focus: the action matters, actor recedes."
+    "The passive can be used in every tense, with **werden + participle**. Use it when the action matters more than the person doing it; the person can be added with **von** (for people) or **durch** (for means)."
    ],
    "formation": [
     "werden + Partizip II in every tense (present wird informiert, past wurde informiert, perfect ist informiert worden, future wird informiert werden).",
@@ -5052,7 +5971,8 @@
       "window": 10
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "passiv-modalverben",
@@ -5061,7 +5981,7 @@
    "level_rank": 4,
    "pattern": "Das muss heute noch **erledigt werden**.",
    "use": [
-    "necessity/possibility + passive; one systematic replacement to note."
+    "Combine a modal verb with the passive to say what must, can or should be done: **Das muss erledigt werden.** The modal is in second position and the participle + **werden** go to the end."
    ],
    "formation": [
     "modal (position 2) + Partizip II + **werden** (infinitive) at the end; in past tenses with Ersatzinfinitiv: hat erledigt werden müssen.",
@@ -5133,7 +6053,8 @@
       "window": 16
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "passiversatz-sich-lassen",
@@ -5142,7 +6063,7 @@
    "level_rank": 4,
    "pattern": "Das Problem **lässt sich lösen**. / Das Problem ist zu lösen. / Das Problem ist lösbar.",
    "use": [
-    "stylistically lighter replacements for können/müssen-passive."
+    "Instead of a passive with **können** or **müssen**, you can often use **sich lassen + infinitive** (**Das lässt sich lösen**), **sein + zu + infinitive** (**Das ist zu lösen**) or an adjective in **-bar** (**lösbar**)."
    ],
    "formation": [
     "**sich lassen + Infinitiv** (≈ können-passive): Der Stoff ist in Wasser löslich vs Die Frage ist lösbar.",
@@ -5209,7 +6130,8 @@
       "window": 4
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "passivbedeutung-formen",
@@ -5218,7 +6140,7 @@
    "level_rank": 5,
    "pattern": "Die zu verkaufenden Bücher **gehören ins Fenster gestellt**.",
    "use": [
-    "fixed constructions that mean passive without werden-passive."
+    "Some fixed expressions have a passive meaning without **werden**: **gehören + participle** (**Das gehört ins Fenster gestellt**), **sich + verb** (**Hier sitzt es sich gut**) or **bekommen + participle**."
    ],
    "formation": [
     "**gehören + Partizip II**: Die zu verkaufenden Bücher gehören ins Fenster gestellt. (= sollen gestellt werden)",
@@ -5258,7 +6180,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "unpersoenliches-passiv",
@@ -5267,7 +6190,7 @@
    "level_rank": 5,
    "pattern": "Hier **wird gelacht**! / Es wurde viel gelacht.",
    "use": [
-    "passive without a subject — for verbs with no accusative object; means like impersonal man."
+    "Use the impersonal passive (**wird + participle** with no subject) when there is no accusative object: **Hier wird gelacht.** It often works like German **man**."
    ],
    "formation": [
     "Verb remains 3rd person singular; placeholder **es** on position 1 only if nothing else precedes (drops in subordinate clauses: …, dass viel gelacht wurde).",
@@ -5294,7 +6217,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 103,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "passiv-moeglichkeit",
@@ -5303,7 +6227,7 @@
    "level_rank": 5,
    "pattern": "Warum ist „Es wird geregnet“ falsch?",
    "use": [
-    "the boundary rules behind correct/incorrect passives."
+    "A normal passive needs a verb with an accusative object. Verbs without one can only form the impersonal passive (**Hier wird getanzt**), and some verbs like **regnen** cannot form a passive at all."
    ],
    "formation": [
     "Personal passive (all persons) only from verbs with an **accusative complement** (transitives): Die Ärztin operiert den Patienten → Der Patient wird operiert.",
@@ -5331,7 +6255,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 104,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "wechselpraep-vertiefung",
@@ -5340,7 +6265,7 @@
    "level_rank": 4,
    "pattern": "Joggen Sie **in den Park** oder **im Park**?",
    "use": [
-    "mastery of wo/wohin choices in texts, including countries with articles and text-reference phrases."
+    "These prepositions switch between accusative and dative. Use the accusative for movement or direction (**wohin?**) and the dative for a position (**wo?**). Some countries with an article also use them: **in die Schweiz / in der Schweiz**."
    ],
    "formation": [
     "Two-way set (in/an/auf/vor/hinter/über/unter/neben/zwischen): accusative = direction (wohin?), dative = location (wo?) — including tricky cases: sich *in der* Sonne legen vs *in die* Sonne springen, *auf den* Stuhl stellen vs *auf dem* Stuhl sitzen.",
@@ -5368,7 +6293,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 105,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "lokale-praep-haeufig",
@@ -5377,7 +6303,7 @@
    "level_rank": 4,
    "pattern": "im Supermarkt / in den Supermarkt / aus dem Supermarkt",
    "use": [
-    "the complete wo/wohin/woher tables for the fixed local expressions (systems from A2 Kap. 37–39, now drilled as a reference)."
+    "This topic collects the common local prepositions in three groups: **wohin?** (where to), **wo?** (where) and **woher?** (where from). The same place often changes its preposition group."
    ],
    "formation": [
     "**wohin?**: in + Akk (spaces), nach (no article: cities/countries), an + Akk (contact/edge), auf + Akk (surfaces/events), zu + Dat (persons/purposes).",
@@ -5400,7 +6326,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 106,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "lokale-praep-weitere",
@@ -5409,7 +6336,7 @@
    "level_rank": 4,
    "pattern": "**innerhalb** und **außerhalb** des Dorfes / entlang des Flusses",
    "use": [
-    "the second-tier local prepositions, several governing genitive."
+    "These local prepositions are a little more formal and often take the genitive: **innerhalb** (inside), **außerhalb** (outside), **entlang** (along), **gegenüber** (opposite), **inmitten** (in the middle of)."
    ],
    "formation": [
     "innerhalb/außerhalb (+ Gen), oberhalb/unterhalb, beidseits, diesseits/jenseits, inmitten, unweit (mostly + Gen; bei Personen sometimes Dat), entlang (vor dem Nomen Genitiv, nach dem Nomen Akkusativ)."
@@ -5455,7 +6382,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "temporale-praep-wichtigsten",
@@ -5464,13 +6392,13 @@
    "level_rank": 4,
    "pattern": "**am** Montag **um** 18 Uhr **auf dem** Heimweg",
    "use": [
-    "reliable choice among am/im/um/vor/nach/in/seit/gegen for every time noun.",
-    "Formation (drilled rules):",
+    "Use the right time preposition for the time word: **am** for days and parts of the day, **im** for months and seasons, **um** for clock times, **vor** for ago/before, **in** for the future, and **seit** for something that continues until now."
+   ],
+   "formation": [
     "**am**: days/dates/parts of day (in der Nacht exception); **im**: months/seasons/years; **um**: clock times; **gegen/um**: approximate times (gegen/um 4 Uhr, gegen Weihnachten).",
     "**vor**: point in the past (vor zwei Stunden weggefahren, vor einer Woche); **in**: point in the future (in zehn Minuten, in einer Woche); **seit**: duration up to now (seit drei Jahren im Amt).",
     "Beim/auf dem Weg temporal uses: beim Lernen (= wenn ich lerne), auf dem Heimweg."
    ],
-   "formation": [],
    "examples": [
     {
      "text": "Ich komme **gegen** 4 Uhr an.",
@@ -5498,7 +6426,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 108,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "temporale-praep-weitere",
@@ -5507,7 +6436,7 @@
    "level_rank": 4,
    "pattern": "**ab** Montag / **über** die Feiertage / **innerhalb** einer Woche",
    "use": [
-    "start/end/duration vocabulary for formal and everyday time talk."
+    "These time prepositions express beginnings, endings and durations: **ab** (from), **bis** (until), **zwischen** (between), **innerhalb** (within), **über** (over a period) and **lang** (for a length of time)."
    ],
    "formation": [
     "Start: **ab + Dat** (Ab Montag fahre ich mit dem Fahrrad zur Arbeit), **von … an** (Von morgen an …).",
@@ -5538,7 +6467,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 109,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "kausale-praep",
@@ -5547,7 +6477,7 @@
    "level_rank": 5,
    "pattern": "**Vor** Wut zitterte er. / **Aufgrund** eines Fehlers …",
    "use": [
-    "giving reasons with fine shades (emotion vs fact vs consequence)."
+    "These prepositions give a reason or cause: **wegen** and **aufgrund** for facts, **aus** and **vor** for feelings, **dank** for something positive, and **infolge** for a consequence."
    ],
    "formation": [
     "**aus + Dat** (no article, before emotions + controlled action; aus Leichtsinn, aus finanziellen Gründen): Er ist aus Leichtsinn zu spät gekommen.",
@@ -5596,7 +6526,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "referenz-praep",
@@ -5605,7 +6536,7 @@
    "level_rank": 4,
    "pattern": "**Laut** Statistik … / Der Statistik **zufolge** … / **hinsichtlich** …",
    "use": [
-    "attributing claims neutrally (\"according to …\") and referring to topics."
+    "Use **laut**, **zufolge** and **nach** to say “according to …”. Use **hinsichtlich**, **bezüglich** and **entsprechend** to say “regarding …” or “in accordance with …”."
    ],
    "formation": [
     "Speech attribution (like Konjunktiv I: neutrality/distance — but **indicative** follows): **laut + Dat/Gen** (Laut Statistik/einer neuen Statistik), **zufolge + Dat** (always after the noun: Der Statistik zufolge), **nach + Dat** (before or after noun), **gemäß + Dat** (before/after; legal terms: Gemäß der Statistik/Der Statistik gemäß).",
@@ -5647,7 +6578,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "praep-positionen",
@@ -5656,7 +6588,7 @@
    "level_rank": 5,
    "pattern": "**zuliebe** hinten, **ihm gegenüber**, den Fluss **entlang**",
    "use": [
-    "a minority of prepositions stand after the noun — sometimes case/meaning shifts."
+    "Most prepositions stand before the noun, but a few stand after it (**zuliebe, zufolge, entlang**) or around it. With **entlang** the position can also change the case."
    ],
    "formation": [
     "Always postposed: **zuliebe + Dat, zufolge + Dat, lang + Akk, halber + Gen** (der Liebe halber).",
@@ -5701,7 +6633,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "sprechende-praep",
@@ -5710,7 +6643,7 @@
    "level_rank": 5,
    "pattern": "**mittels** eines Drahtes / **anhand** der Statistik / **entgegen** deiner Vermutung",
    "use": [
-    "vivid formal prepositions whose literal core meaning still shows."
+    "These formal prepositions often have a clear literal origin: **zuliebe** (for someone’s sake), **mittels/mithilfe** (by means of), **anhand** (using as evidence) and **entgegen** (contrary to)."
    ],
    "formation": [
     "**zuliebe + Dat** (after noun, causal): seinen Eltern zuliebe (≈ weil er sie liebt); **zugunsten + Gen** (in favour of; opposite zuungunsten).",
@@ -5763,7 +6696,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "praep-bedeutungen-1",
@@ -5772,14 +6706,14 @@
    "level_rank": 5,
    "pattern": "am Sonntag / am Strand / an die 100 Leute / **in** erster Stelle",
    "use": [
-    "these prepositions are polysemous — classify each use (local, temporal, fixed verb complement, idiom) instead of translating 1:1.",
-    "Formation (categories from the book's analysis text):",
+    "Prepositions like **in, an, auf, über, unter** and **vor** have many meanings (place, time, ranking, fixed phrases). Do not translate them word-for-word; learn the common phrase or pattern."
+   ],
+   "formation": [
     "Local: in Pirna, in Sachsen; temporal: im Jahr 1992, in den letzten Jahren; position: unter den Kunstgießereien; ranking: an erster Stelle stehen, unter „Kunstguss\" an erster Stelle.",
     "Quantity/approximation: über 20 Jahren, über 50 Arbeiter, an die 100 Leute.",
     "Change: auf fast 200 angewachsen; bei Arbeiten an den Werken; sich auf Kunstguss spezialisiert haben.",
     "Fixed with verbs/nouns: sich erfreuen an + Dat, es liegt an + Dat, vor allem, vor einigen Jahren, vor dem Heimweg, am Markt, in der Mittagspause, unter anderem."
    ],
-   "formation": [],
    "examples": [
     {
      "text": "Die Zahl der Gäste ist **auf** fast 100 gestiegen.",
@@ -5801,7 +6735,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 114,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "praep-bedeutungen-2",
@@ -5810,7 +6745,7 @@
    "level_rank": 5,
    "pattern": "**um** das Haus / **um** 8 Uhr / **um** die Wette",
    "use": [
-    "the second polysemy set — same categorising approach."
+    "The same is true for **um, bei, von, nach, aus, mit** and **zu**: each has several meanings depending on context. Learn typical phrases such as **um 8 Uhr**, **beim Arzt**, **mit dem Bus** and **zu Hause**."
    ],
    "formation": [
     "**um**: around a place (um das Haus), clock time (um 8 Uhr), approximation (um Weihnachten), competing for (um die Wette).",
@@ -5841,7 +6776,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 115,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "verben-ergaenzungen",
@@ -5850,7 +6786,7 @@
    "level_rank": 5,
    "pattern": "Ich frage **dich** / antworte **dir** / sie wartet **auf den Bus** …",
    "use": [
-    "every verb prescribes which complements (Ergänzungen) are obligatory/optional: nominative, accusative, dative, genitive or prepositional object."
+    "Every verb determines which other parts a sentence needs (its complements): nominative, accusative, dative, genitive or a prepositional phrase. Learn the verb together with its typical pattern."
    ],
    "formation": [
     "Learn verb + complement pattern together (fragen + Akk person; antworten + Dat person; warten + auf + Akk).",
@@ -5877,7 +6813,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 116,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "verben-mit-genitiv",
@@ -5886,7 +6823,7 @@
    "level_rank": 4,
    "pattern": "Man verdächtigte ihn **des Mordes**. / Er ist sich seiner Sache sicher.",
    "use": [
-    "elevated written style; many are being replaced by prepositional constructions in modern usage."
+    "Some formal verbs take a genitive object instead of an accusative: **jemanden des Mordes verdächtigen**, **sich seiner Sache sicher sein**. They are mostly used in written, elevated German."
    ],
    "formation": [
     "verb + genitive object (bedürfen, gedenken, sich bedienen + Gen, sich erfreuen + Gen, sich annehmen + Gen, bezichtigen + Gen, beschuldigen, sich rühmen, sich bewusst sein (adj)). Modern alternatives: sich schämen **für** seine Tat instead of genitive."
@@ -5939,7 +6876,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "verben-nomen-adj-mit-praep",
@@ -5948,7 +6886,7 @@
    "level_rank": 4,
    "pattern": "Es kommt **darauf** an, wann ihr kommt. / die Hoffnung **darauf**, zu bestehen",
    "use": [
-    "the full system across word classes — the fixed preposition travels with the head word (list p. 252)."
+    "Verbs, nouns and adjectives can all have a fixed preposition: **warten auf**, **die Hoffnung auf**, **neidisch auf**. The preposition stays the same across the word family."
    ],
    "formation": [
     "Question forms: **Worauf?** (things) / **Auf wen?** (persons).",
@@ -5996,7 +6934,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "feste-praep-akkusativ",
@@ -6005,7 +6944,7 @@
    "level_rank": 4,
    "pattern": "warten **auf**, denken **an**, sich freuen **über**, sich interessieren **für** …",
    "use": [
-    "memorising help: the preposition usually keeps a visible semantic link to the verb."
+    "These verbs, nouns and adjectives go with a fixed preposition that takes the accusative. The preposition often has a logical connection to the verb, for example **denken an** (contact in your head)."
    ],
    "formation": [
     "Contact meaning of **an**: denken an (contact in the head), sich gewöhnen an (contact through habit).",
@@ -6033,7 +6972,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 119,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "feste-praep-dativ",
@@ -6042,12 +6982,12 @@
    "level_rank": 4,
    "pattern": "Ich träume **von dir**. / Ich spreche **mit** meinem Chef.",
    "use": [
-    "the dative set, likewise learned as chunks with semantic hints."
+    "These combinations take a fixed dative preposition: **sprechen mit**, **abhängen von**, **träumen von**, **fragen nach**. Learn them as complete phrases."
    ],
    "formation": [
     "**mit** = partner (both act together): Ich spreche mit meinem Chef.",
     "**bei** = the person/institution one goes to (one-sided): Ich beschwere mich bei meinem Chef.",
-    "**von/nach/aus/zu/seit** families as in A2 Kap. 33; same-family words share the preposition: abhängen von / abhängig sein von / die Abhängigkeit von."
+    "**von/nach/aus/zu/seit** families: words with a shared meaning use the same preposition: abhängen von / abhängig sein von / die Abhängigkeit von."
    ],
    "examples": [
     {
@@ -6069,7 +7009,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 120,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "bildung-vergangenheitszeiten",
@@ -6078,12 +7019,11 @@
    "level_rank": 4,
    "pattern": "Das Glas **ist zerbrochen**, aber wer **hat es zerbrochen**?",
    "use": [
-    "active and passive past forms side by side (Präteritum, Perfekt, Plusquamperfekt) incl. auxiliary choice."
+    "This overview shows how the past tenses are built: active forms with **haben/sein**, passive forms with **werden**, and the choice between Präteritum and Perfekt."
    ],
    "formation": [
     "Active: Präteritum (kam/sagte) for written narrative, Perfekt/Plusquamperfekt with haben/sein as in A1–B1.",
-    "Passive: wurde + Partizip (Präteritum), ist … worden (Perfekt).",
-    "Irregular verb list p. 261 as reference."
+    "Passive: wurde + Partizip (Präteritum), ist … worden (Perfekt). -"
    ],
    "examples": [
     {
@@ -6100,7 +7040,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 121,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "besondere-perfektformen",
@@ -6109,7 +7050,7 @@
    "level_rank": 4,
    "pattern": "Ich habe gehen **müssen**. / Ich habe ihn kommen **sehen**.",
    "use": [
-    "with modals, sehen, hören, lassen the Perfekt takes a double-infinitive ending instead of a participle."
+    "When a modal verb, **lassen**, **sehen** or **hören** is followed by another infinitive, the Perfekt uses two infinitives instead of a participle: **Ich habe gehen müssen.**"
    ],
    "formation": [
     "With a following infinitive (infinitive present): modal + infinitive → **haben + infinitive + infinitive** (…gehen müssen, …kommen lassen, …spielen sehen/hören). In subordinate clauses both infinitives cluster at the end.",
@@ -6150,7 +7091,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "gebrauch-vergangenheit",
@@ -6159,7 +7101,7 @@
    "level_rank": 4,
    "pattern": "Oh, das **wusste** ich nicht! (speech still uses Präteritum for wissen/sein/haben/modals)",
    "use": [
-    "choosing Perfekt vs Präteritum (and Plusquamperfekt for earlier events) in real texts and speech."
+    "In speech, use the Perfekt for most verbs and the Präteritum for **sein, haben, Modalverben** and some common verbs. In written narratives, use the Präteritum; use the Plusquamperfekt for something that happened even earlier."
    ],
    "formation": [
     "Speech: Perfekt for most verbs; Präteritum for sein, haben, modals, wissen, kennen, geben etc.",
@@ -6186,7 +7128,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 123,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "futur-vermutung-zukunft",
@@ -6195,7 +7138,7 @@
    "level_rank": 5,
    "pattern": "Er wird den Zug verpasst **haben**.",
    "use": [
-    "werden-forms for guesses in all time directions, plus formal future."
+    "**Werden + infinitive** can express the future or a guess about the present. **Werden + participle + haben/sein** (Futur II) is a guess about the past: **Er wird den Zug verpasst haben.**"
    ],
    "formation": [
     "**Futur I modal**: assumption about present/future — Er wird (wohl) krank sein. (wohl/vielleicht/bestimmt strengthen)",
@@ -6255,7 +7198,8 @@
       "window": 12
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "zeiten-ueberblick",
@@ -6264,7 +7208,7 @@
    "level_rank": 4,
    "pattern": "Plusquamperfekt … Futur 2 (active and passive paradigm)",
    "use": [
-    "one-page map of all tense forms (Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur 1/2, each active + passive) for orientation when writing."
+    "This page gives you an overview of all German tenses and how they are formed, so you can compare them quickly."
    ],
    "formation": [
     "reference table — build every form from auxiliary (werden/haben/sein + modal) + participle/infinitive pattern learned in the preceding units."
@@ -6284,7 +7228,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 125,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "modalverben-vertiefung",
@@ -6293,7 +7238,7 @@
    "level_rank": 4,
    "pattern": "Ich **brauche** keine Prüfung zu machen. / Er kann gut Englisch.",
    "use": [
-    "two advanced details of the basic meanings."
+    "**Brauchen** with **zu** is used for something that is not necessary: **Du brauchst nicht zu kommen.** Modal verbs can also stand alone when the meaning is clear: **Er kann gut Englisch.**"
    ],
    "formation": [
     "**brauchen + zu-infinitive** only with negation or restriction (nicht/kein/nur/erst): Ich brauche keine Prüfung zu machen. (no necessity) Er braucht nur einmal kurz nachzudenken … Otherwise **müssen** is used.",
@@ -6333,7 +7278,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "modalvermutung-gegenwart",
@@ -6342,8 +7288,9 @@
    "level_rank": 5,
    "pattern": "Er **muss** gleich da sein. / Sie **dürfte** keine Lust mehr haben.",
    "use": [
-    "epistemic modals — grading certainty about the present, like Futur I with wohl.",
-    "Formation (certainty scale):",
+    "Use modal verbs to say how sure you are about something now: **müssen** = very sure, **dürften** = very likely, **können** = possible."
+   ],
+   "formation": [
     "**müssen** (high): Die Diagnose muss falsch sein. — must be wrong. (≈ Ich bin überzeugt, dass …)",
     "**nicht können** (high, negative): Er kann nicht zu den besonders Begabten gehören. — surely isn't.",
     "**dürfen** (only Konjunktiv II: dürfte) (very likely): Jonas dürfte zu den Hochbegabten gehören.",
@@ -6351,7 +7298,6 @@
     "**sollen/wollen** here = reported speech (see indirekte Rede units): Er soll einer der Besten sein. (he is said to be)",
     "Paraphrases without modals: Alles deutet darauf hin, dass … / Aller Wahrscheinlichkeit nach … / Es ist denkbar, dass …"
    ],
-   "formation": [],
    "examples": [
     {
      "text": "Sie **muss** gleich kommen.",
@@ -6389,7 +7335,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "modalvermutung-vergangenheit",
@@ -6398,7 +7345,7 @@
    "level_rank": 4,
    "pattern": "Sie **muss** wohl zu Fuß gegangen **sein**.",
    "use": [
-    "epistemic modals shifted into the past."
+    "To make a guess about the past, use a modal verb + participle + **haben/sein**: **Sie muss zu Fuß gegangen sein.** = She must have walked."
    ],
    "formation": [
     "modal (present or Konjunktiv II) + **haben/sein + Partizip II**, auxiliaries as in Perfekt:",
@@ -6452,7 +7399,8 @@
       "window": 16
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "lassen-vertiefung",
@@ -6461,7 +7409,7 @@
    "level_rank": 4,
    "pattern": "Leben und **leben lassen**.",
    "use": [
-    "all lassen-meanings in one system."
+    "This page brings together all the meanings of **lassen**: leave something somewhere, let someone do something, and have something done by someone else."
    ],
    "formation": [
     "**leave/keep**: Kann ich mein Fahrrad hier lassen? (Perfekt: gelassen)",
@@ -6491,7 +7439,8 @@
    ],
    "_source_file": "b2c1a.md",
    "order": 129,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "trennbare-untrennbare-1",
@@ -6500,7 +7449,7 @@
    "level_rank": 5,
    "pattern": "**mitkommen / ankommen** vs **bekommen / entkommen**",
    "use": [
-    "telling the two classes apart by stress, participle and zu-placement."
+    "Separable verbs put their prefix at the end of the sentence and stress it (**aufstehen → Ich stehe auf**). Inseparable verbs never split and do not take **ge-** in the participle (**bezahlen → bezahlt**)."
    ],
    "formation": [
     "Separable prefixes (ab-, an-, auf-, aus-, ein-, mit-, nach-, vor-, zu-, zurück- …): stress on prefix, splits in main clause, participle ge- inside (mitgekommen), zu inside (mitzukommen).",
@@ -6526,7 +7475,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 130,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "trennbare-untrennbare-2",
@@ -6535,7 +7485,7 @@
    "level_rank": 5,
    "pattern": "Er **umfährt** den Baum, aber er **fährt** die Mülltonne **um**.",
    "use": [
-    "some prefixes (durch-, über-, unter-, um-, wieder-, wider-) form two verbs with different stress and meaning."
+    "Some prefixes form two different verbs with different stress and meaning: **umfahren** (drive around) and **umfahren** (knock down). The participle and word order show which one you mean."
    ],
    "formation": [
     "**durchfahren** (inseparable, stress stem = durchqueren, travel through) vs **durchfahren** (separable = drive through to destruction?) — classic pairs: umfahren (drive around, inseparable) vs umfahren (run down, separable); übersetzen (ferry across, separable) vs übersetzen (translate, inseparable); wiederholen (repeat, inseparable) vs wiederholen (fetch again, separable).",
@@ -6561,7 +7511,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 131,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "genusregeln-vertiefung",
@@ -6570,12 +7521,12 @@
    "level_rank": 4,
    "pattern": "der Anruf, die Wäscherei, das Lesen, der Sozialismus …",
    "use": [
-    "extending the guessing system from the A2 patterns.",
-    "Formation (additional regularities from the exercise set):",
-    "Verb-derived:**der** (der Anruf, der Gang); weather/lightning **der** (Blitz); metals/materials **das** (das Gold, der Wein is der); colours **das** (das Rot); -ismus **der** (der Sozialismus); -schaft/-heit/-keit/-tät/-ion/-ur(fem. endings): die Wäscherei (-ei), die Thematik, die Fakultät, die Leidenschaft, die Transparenz, die Fiktion, die Besatzung; numbers die Vier; nominalised infinitive **das** (das Lesen); car brands **der** (der Volvo).",
-    "Adjective-nouns: der Angenehme (masc. person, Kap. 51)."
+    "This extends the gender rules with more endings and patterns: for example **-ismus** is usually **der**, **-ei** and **-ion** are usually **die**, and nominalised verbs are **das**."
    ],
-   "formation": [],
+   "formation": [
+    "Verb-derived:**der** (der Anruf, der Gang); weather/lightning **der** (Blitz); metals/materials **das** (das Gold, der Wein is der); colours **das** (das Rot); -ismus **der** (der Sozialismus); -schaft/-heit/-keit/-tät/-ion/-ur(fem. endings): die Wäscherei (-ei), die Thematik, die Fakultät, die Leidenschaft, die Transparenz, die Fiktion, die Besatzung; numbers die Vier; nominalised infinitive **das** (das Lesen); car brands **der** (der Volvo).",
+    "Adjective-nouns: der Angenehme (masculine person noun)."
+   ],
    "examples": [
     {
      "text": "**Der** Brief kam gestern. **Das** Lernen macht mir Spaß.",
@@ -6597,7 +7548,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 132,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "artikelgebrauch",
@@ -6606,7 +7558,7 @@
    "level_rank": 4,
    "pattern": "**ein** Handwerker / **der** Handwerker / **Handwerker** sind gefragt.",
    "use": [
-    "choosing × derived, definite or zero article by discourse function."
+    "Choose between **ein-**, **der/die/das** and no article depending on the situation: **ein-** introduces something new, **der/die/das** refers to something already known, and no article is used for general or uncountable things."
    ],
    "formation": [
     "First mention in a text → **ein-** (Ich kenne einen Mann.); then definite **der** for the same referent.",
@@ -6636,7 +7588,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 133,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "genitiv-vertiefung",
@@ -6645,7 +7598,7 @@
    "level_rank": 4,
    "pattern": "**Deutschlands** Süden / der Freund, **dessen** Firma …",
    "use": [
-    "names, geography, pronoun forms, and when von+Dat replaces genitive."
+    "This page collects special genitive forms: names (**Marias Fahrrad**), geographic names (**Deutschlands Süden**), relative pronouns (**dessen/deren**) and when **von + dative** is used instead."
    ],
    "formation": [
     "Personal names fronted with -s, apostrophe after s/x: Marias Fahrrad, Lukas' Auto, Frau Bergers Büro. Geographic names both ways: Deutschlands Süden / der Süden Deutschlands; countries with article: die Hauptstadt der Schweiz. Substantivised adjective places: Schweizer Uhren, Hamburger Hafen.",
@@ -6693,7 +7646,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "n-deklination-vertiefung",
@@ -6702,7 +7656,7 @@
    "level_rank": 4,
    "pattern": "An **Herrn** und Frau Schneider / des **Herrn**",
    "use": [
-    "full reference table and the fading of the pattern in modern use."
+    "This page gives you the full list of weak masculine nouns and shows how they change in the plural and in the other cases."
    ],
    "formation": [
     "vs normal: der Mann (den Mann, dem Mann, des Mannes) vs der Herr (den Herrn, dem Herrn, des Herrn) — differs only in genitive -s.",
@@ -6731,7 +7685,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 135,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "drei-deklinationen",
@@ -6740,11 +7695,11 @@
    "level_rank": 4,
    "pattern": "des Mannes / des Herrn / des Alten",
    "use": [
-    "sorting every noun into normal, weak (n-), or adjective-declension."
+    "German nouns follow one of three patterns: normal nouns (**des Mannes**), weak masculine nouns (**des Herrn**) and nouns that are really adjectives (**des Erwachsenen / ein Erwachsener**)."
    ],
    "formation": [
     "Most nouns: normal declension.",
-    "Some masculines: n-declension (Kap. 50).",
+    "Some masculines: n-declension.",
     "Adjectives used as nouns decline like adjectives — endings differ after definite vs indefinite article: der Erwachsene / ein Erwachsener / die Erwachsenen. Common: der Angestellte, der Verwandte, der Bekannte, der Arbeitslose, der Erwachsene, der Berufstätige, der Kranke, der Verlobte, der Jugendliche, der Deutsche, der Verrückte, der Selbstständige.",
     "Neuter adjective-nouns: after alles/das → -e (alles Gute, das Gute); after etwas/nichts/viel/wenig/ein bisschen → -es (etwas Gutes); dative always -em (mit etwas Gutem, mit dem/allem Gutem). Capitalised."
    ],
@@ -6808,7 +7763,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "indefinitpronomen-deklination",
@@ -6817,11 +7773,11 @@
    "level_rank": 4,
    "pattern": "Bringst du mir **welche** mit? / **einer** … / **irgendeiner**",
    "use": [
-    "pronominal foucs forms of ein-/kein-/welch- when standing alone."
+    "When **ein-, kein-** or **welch-** stands alone without a noun, it still has an ending: **Ich hätte gerne einen.** (I’d like one.)"
    ],
    "formation": [
     "Substantivised: einer/eine/eines, welche (plural), keiner/keine — declined like ein-/kein-: Möchten Sie einen Kaffee? – Ja, ich hätte gerne **einen**. / Ich habe noch **welche**. / Mit **welchem** kann ich gut gehen?",
-    "**irgend-** strengthens indefiniteness: irgendeiner, irgendeine, irgendwelche (Kap. 75).",
+    "**irgend-** strengthens indefiniteness: irgendeiner, irgendeine, irgendwelche.",
     "**man** declines: Nom man, Akk einen, Dat einem — Wenn man krank ist, schreibt einen der Arzt krank und gibt einem ein Rezept."
    ],
    "examples": [
@@ -6866,7 +7822,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "indefinitpronomen-menschen",
@@ -6875,7 +7832,7 @@
    "level_rank": 4,
    "pattern": "**man / jeder / jemand / niemand / alle** + matching possessive",
    "use": [
-    "referring to people indefinitely, with correct verb/possessive agreement."
+    "Use **man, jeder, jemand, niemand** and **alle** to talk about people in a general way. Pay attention to the matching pronoun and verb: **Jeder sollte sein Auto …**"
    ],
    "formation": [
     "**man** (+ sein): Man sollte sein Fahrrad stehen lassen, wenn man müde ist.",
@@ -6926,7 +7883,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "indefinitpronomen-dinge",
@@ -6935,7 +7893,7 @@
    "level_rank": 4,
    "pattern": "Beide trinken **beides**. / **Alles** ist gut. / **Nichts** ist gut.",
    "use": [
-    "alles/etwas/nichts/beide as thing-pronouns."
+    "Use **alles** (everything), **etwas** (something), **nichts** (nothing) and **beides/beide** (both) for things. These words are singular even when they mean many things."
    ],
    "formation": [
     "**alles, etwas, nichts** are grammatically **singular** and normally indeclinable (Dative: mit allem; Gegenteil: alles↔nichts): Alles ist gut. / Ich trinke nur etwas. / Alle hoffen: Es wird alles gut werden.",
@@ -6975,7 +7933,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "adjektivdeklination-vertiefung",
@@ -6984,7 +7943,7 @@
    "level_rank": 4,
    "pattern": "Mit dem schnellen Auto steht man oft in einem langen Stau.",
    "use": [
-    "the exceptional cells and side rules."
+    "Here are the exceptions to the adjective endings: after **mein/dein** they work like after **kein**, several adjectives take the same ending, and after the noun they have no ending."
    ],
    "formation": [
     "Exception — genitive masc/neut **without article**: adjective does **not** take the signal; the -s sits on the noun: guten Weines (not *guten*+signal double).",
@@ -7015,7 +7974,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 140,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "artikelwoerter-adjektiv",
@@ -7024,7 +7984,7 @@
    "level_rank": 4,
    "pattern": "Alle kleinen Kinder / dieser unser bester Freund",
    "use": [
-    "when two determiners stack, and why numbers don't matter."
+    "When several determiners stand before an adjective, the one directly before the adjective decides its ending: **alle unsere neuen Kollegen**. Numbers do not change the ending."
    ],
    "formation": [
     "Numerals never affect the adjective ending: (drei) schwarze Katzen, die (drei) schwarzen Katzen.",
@@ -7051,7 +8011,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 141,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "komparation-vertiefung",
@@ -7060,7 +8021,7 @@
    "level_rank": 4,
    "pattern": "einer der schönsten Tage / am allerschönsten / ein älterer Mann",
    "use": [
-    "advanced comparative/superlative devices incl. polite understatement."
+    "Advanced comparison includes **am allerschönsten** (most … of all), **schnellstens** (as fast as possible) and combination forms like **der meistgelesene Autor**."
    ],
    "formation": [
     "**aller-** intensifies superlative: am allerschönsten; das schönste aller Gebäude.",
@@ -7089,7 +8050,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 142,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "partizip1-2-als-adjektiv",
@@ -7098,7 +8060,7 @@
    "level_rank": 4,
    "pattern": "das **malende** vs das **gemalte** Mädchen",
    "use": [
-    "choosing active-simultaneous vs passive-completed participle before a noun."
+    "Before a noun, Partizip I (**-end**) describes something active and happening now (**das schlafende Kind**), while Partizip II describes a completed or passive result (**das gekochte Essen**)."
    ],
    "formation": [
     "**Partizip I** (infinitiv + d): active, simultaneous — das malende Mädchen = a girl who is painting (now).",
@@ -7125,7 +8087,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 143,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "indirekte-rede-konjuktiv1",
@@ -7134,7 +8097,7 @@
    "level_rank": 4,
    "pattern": "Er sagte, er **sei** fertig und **komme** gleich.",
    "use": [
-    "quoting others with neutrality/distance — the standard of press, reports, academia."
+    "Reported speech uses Konjunktiv I to show that you are repeating someone else’s words and not giving your own opinion: **Er sagte, er sei fertig.** It is common in news and formal reports."
    ],
    "formation": [
     "Present: verb in Konjunktiv I (er sei/komme/habe/könne …); Futur/Passiv put **werden** in K1 (K2 as replacement): Er werde morgen gehen. Er werde operiert.",
@@ -7175,7 +8138,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "indirekte-rede-vergangenheit",
@@ -7184,7 +8148,7 @@
    "level_rank": 4,
    "pattern": "Sie sagte, sie **habe** Glück gehabt und **sei** pünktlich gewesen.",
    "use": [
-    "reporting past statements; tense is chosen by the reported content, independent of the framing verb."
+    "For reported speech about the past, use **haben/sein in Konjunktiv + participle**: **Sie sagte, sie habe Glück gehabt.**"
    ],
    "formation": [
     "Past = **haben/sein in Konjunktiv + Partizip II** (auxiliary choice like Perfekt): ich habe geworfen (→hätte as K2 replacement), ich sei gekommen, du wärest gekommen; modal verbs: er **habe kaufen wollen**; passive past: Die Dose **sei geworfen worden**.",
@@ -7212,7 +8176,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 145,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "indirekte-rede-aufforderungen",
@@ -7221,7 +8186,7 @@
    "level_rank": 5,
    "pattern": "Er **will** das nie gesagt haben. / X **soll** keine Konzerte mehr geben.",
    "use": [
-    "quoting commands and attributing claims with speaker distance."
+    "Use a modal verb to report commands (**Er sagte, ich solle …**). **Sollen** is used for rumours (**Er soll … sein**) and **wollen** for claims people make about themselves."
    ],
    "formation": [
     "**Imperatives** → modal verb in Konjunktiv (usually Konjunktiv II): choice of modal by politeness/urgency (sollen/müssen/dürfen/können…): „Rauchen ist hier verboten!\" → Hier **dürfe/solle** man nicht rauchen.",
@@ -7267,7 +8232,8 @@
       "window": 14
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "temporale-nebensaetze-vertiefung",
@@ -7276,7 +8242,7 @@
    "level_rank": 4,
    "pattern": "**Sobald** ich esse, will die Katze auch Futter haben.",
    "use": [
-    "the complete connector table with fine time-relations."
+    "This page collects the time connectors: **während** and **solange** for things happening together, **nachdem** for one thing after another, **bevor/ehe** for before, **bis** for until, **sobald/sowie** for as soon as, and **sooft** for every time."
    ],
    "formation": [
     "**während**: two parallel activities. **solange**: parallel lasting until the end of a phase (Solange ich koche, bleibt die Katze sitzen).",
@@ -7321,7 +8287,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "kausale-konzessive-nebensaetze",
@@ -7330,10 +8297,10 @@
    "level_rank": 4,
    "pattern": "**Weil** es regnet … / **Da** es bekannt ist … / **obwohl** …",
    "use": [
-    "giving reasons (new vs known) and concessions (\"although\")."
+    "Use **weil** and **da** to give a reason, and **obwohl** to express a contrast (“although”). **Wobei** adds a side remark."
    ],
    "formation": [
-    "**weil**: reason as new information, usually after the main clause. Colloquially also verb-second in speech (see Kap. 88).",
+    "**weil**: reason as new information, usually after the main clause. Colloquially also verb-second in speech (in informal spoken German).",
     "**da**: reason already known/shared — typically justifies; often at the front: Da es regnet, bleiben wir zu Hause.",
     "**obwohl**: concessive — two clauses in tension: Obwohl es regnet, gehen wir spazieren. (main clause often with trotzdem/dennoch)",
     "**wobei**: additive-contrasting comment linking two facts (\"… , wobei …\" ≈ and in this connection/while): Er ist reich, wobei er sparsam lebt."
@@ -7370,7 +8337,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "konsekutive-nebensaetze",
@@ -7379,7 +8347,7 @@
    "level_rank": 4,
    "pattern": "Der Akku ist leer, **sodass** ich keine Nachrichten lesen kann.",
    "use": [
-    "stating the result/consequence of the main clause."
+    "Use **sodass** to give a result or consequence: **Der Akku ist leer, sodass ich nicht lesen kann.**"
    ],
    "formation": [
     "**sodass / so dass** (verb at end) and formal **weshalb**: Ich warte auf eine Nachricht. Die Konsequenz: Ich bin sehr unruhig. → …, sodass ich sehr unruhig bin.",
@@ -7419,7 +8387,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "konditionale-adversative-nebensaetze",
@@ -7428,7 +8397,7 @@
    "level_rank": 4,
    "pattern": "**Falls** es regnet … / **während** du das neueste Handy hast …",
    "use": [
-    "conditions (if) and contrasts (whereas)."
+    "Use **falls/sofern** for “if” in more formal sentences, and **wohingegen** to contrast two facts (“whereas”)."
    ],
    "formation": [
     "Conditional: **wenn** (general), **falls/sofern** (formal/assuming), **vorausgesetzt, dass**; verb-first conditional: Kommt er, … (as Konditionalsatz ohne wenn).",
@@ -7467,7 +8436,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "modale-nebensaetze",
@@ -7476,7 +8446,7 @@
    "level_rank": 4,
    "pattern": "Öffnen Sie die Schachtel, **indem** Sie oben drücken.",
    "use": [
-    "describing the *method/means* (\"by doing …\")."
+    "Use **indem** to say how something is done (“by doing …”): **Öffne die Tür, indem du den Knopf drückst.**"
    ],
    "formation": [
     "**indem** (+ verb-final): the way/method — instructions: So öffnen Sie die Verpackung: Ziehen Sie an dem roten Ring. → Öffnen Sie die Verpackung, indem Sie an dem roten Ring ziehen.",
@@ -7516,7 +8486,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "infinitiv-mit-ohne-zu-vertiefung",
@@ -7525,11 +8496,11 @@
    "level_rank": 4,
    "pattern": "Wir wollen pünktlich kommen, aber fürchten, zu spät losgefahren zu sein.",
    "use": [
-    "the full verb-pattern system behind infinitive clauses."
+    "This page compares infinitive clauses with **zu** and without **zu**, and shows which verbs use which form, including past infinitives like **losgefahren zu sein**."
    ],
    "formation": [
     "**ohne zu** after modals and the fixed list (lassen, gehen, sehen, hören, bleiben, fühlen? — verbs of perception/movement).",
-    "**mit zu** after the verb groups of B1 Kap. 73; infinitive can itself be past: zu spät losgefahren zu sein (fear/to regret having…).",
+    "**mit zu** after verbs that take a second verb; infinitive can itself be past: zu spät losgefahren zu sein (fear/to regret having…).",
     "After verbs like **lehren/lernen helfen** both variants occur."
    ],
    "examples": [
@@ -7552,7 +8523,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 152,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "dass-oder-zuinfinitiv",
@@ -7561,7 +8533,7 @@
    "level_rank": 4,
    "pattern": "Ich hoffe, **abzunehmen** und **dass** auch mein Mann abnimmt.",
    "use": [
-    "choosing the compact infinitive vs the full dass-clause."
+    "If both clauses have the same subject, you can often use **zu + infinitive**: **Ich hoffe, zu gewinnen.** If the subjects are different, use a **dass**-clause: **Ich hoffe, dass du gewinnst.**"
    ],
    "formation": [
     "Same subject in both clauses + verb that allows infinitive → **zu-infinitive**: Ich hoffe, abzunehmen.",
@@ -7588,7 +8560,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 153,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "finale-modale-infinitive",
@@ -7597,7 +8570,7 @@
    "level_rank": 4,
    "pattern": "**um … zu** / **damit** / **anstatt … zu** / **ohne … zu**",
    "use": [
-    "purpose, instead-of and without-clauses in both infinitive and finite form."
+    "Use **um … zu** for a goal, **ohne … zu** for “without doing …” and **anstatt … zu** for “instead of doing …”. When the subjects differ, use **damit / ohne dass / anstatt dass**."
    ],
    "formation": [
     "Infinitive clause (no subject; main-clause subject carries over): purpose **um … zu**, instead **anstatt … zu** (Ich gehe im Sommer wandern, anstatt im Winter Ski zu fahren), without **ohne … zu** (Ich koche ohne Fett, damit ich abnehme — finite version with damit).",
@@ -7672,7 +8645,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "relativpronomen-nom-akk-dat",
@@ -7681,7 +8655,7 @@
    "level_rank": 4,
    "pattern": "…, **denen** wir die Idee für dieses Fest verdanken",
    "use": [
-    "system complete incl. commas and embedded clauses."
+    "Relative pronouns have the same forms as the definite articles: **der, die, das, den, dem, der, denen**. Their gender comes from the noun they refer to; their case comes from their role in the relative clause."
    ],
    "formation": [
     "Relative clause = subordinate clause directly behind the reference noun, verb at the end; a comma always precedes it (and follows it if embedded mid-sentence).",
@@ -7719,7 +8693,49 @@
       ]
      }
     ]
-   }
+   },
+   "tables": [
+    {
+     "title": "Relative pronouns",
+     "headers": [
+      "Case",
+      "masculine",
+      "neuter",
+      "feminine",
+      "plural"
+     ],
+     "rows": [
+      [
+       "Nominative",
+       "der",
+       "das",
+       "die",
+       "die"
+      ],
+      [
+       "Accusative",
+       "den",
+       "das",
+       "die",
+       "die"
+      ],
+      [
+       "Dative",
+       "dem",
+       "dem",
+       "der",
+       "denen"
+      ],
+      [
+       "Genitive",
+       "dessen",
+       "dessen",
+       "deren",
+       "deren"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "relativpronomen-genitiv",
@@ -7728,7 +8744,7 @@
    "level_rank": 5,
    "pattern": "Die Frau, **deren** Sohn … / für **deren** Kinder",
    "use": [
-    "whose-constructions with correct case government inside."
+    "Use **dessen** (masculine/neuter) and **deren** (feminine/plural) to mean “whose”: **die Frau, deren Sohn …**. The following noun takes the case required by the rest of the clause."
    ],
    "formation": [
     "**dessen** (m/n) / **deren** (f/pl) + noun *without article*; gender/number from the reference noun.",
@@ -7766,7 +8782,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "relativpronomen-w-als",
@@ -7775,7 +8792,7 @@
    "level_rank": 4,
    "pattern": "etwas, **was** … / nichts, **worüber** … / der Ort, **wo** …",
    "use": [
-    "special relative introducers after indefinites and for place/time heads."
+    "After **etwas, nichts, alles** or a whole statement, use **was**: **etwas, was ich mag**. With a preposition, use **wo(r)-**: **nichts, worüber ich mich ärgere**. For places and times you can also use **wo** and **als**."
    ],
    "formation": [
     "After **etwas, nichts, alles, das (demonstrative)**: relative pronoun is **was** (nominative/accusative inanimate): Das ist etwas, was mir hilft. Etwas, worüber ich mich freue … (with preposition: wor- + prep).",
@@ -7820,7 +8837,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "doppelkonnektoren-vertiefung",
@@ -7829,7 +8847,7 @@
    "level_rank": 4,
    "pattern": "**entweder** A **oder** B / **teils** … **teils** …",
    "use": [
-    "the full paired-connector inventory for formal writing."
+    "This page lists more paired connectors: **teils … teils** (partly … partly), **einerseits … andererseits** (on the one hand … on the other hand), **bald … bald** (now … now)."
    ],
    "formation": [
     "**entweder … oder** (either/or), **weder … noch** (neither/nor), **sowohl … als auch** (both/and), **nicht nur … sondern auch** (not only/but also), **teils … teils** (partly/partly), **bald … bald** (now/now), **einerseits … andererseits** (on the one hand/on the other). Paired elements must match grammatically."
@@ -7894,7 +8912,8 @@
       "window": 14
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "negationswoerter-vertiefung",
@@ -7903,7 +8922,7 @@
    "level_rank": 4,
    "pattern": "**nie / nirgends / nicht mehr**",
    "use": [
-    "the complete negation system for B2/C1 texts."
+    "This page collects all the common ways to negate: **nie/niemals**, **nirgends**, **niemand**, **nichts**, **noch nicht** and **nicht mehr**."
    ],
    "formation": [
     "**nie/niemals** (never), **nirgends/niegendwo** (nowhere), **niemand/nichts** (nobody/nothing), **ohne … zu** (without …ing).",
@@ -7948,7 +8967,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "irgend",
@@ -7957,7 +8977,7 @@
    "level_rank": 4,
    "pattern": "Hat **irgendjemand irgendetwas** gesehen?",
    "use": [
-    "marking that something is unknown/arbitrary (\"some … or other\")."
+    "Add **irgend-** to a question word to mean “some … or other”: **irgendjemand** (somebody), **irgendwann** (sometime), **irgendwie** (somehow)."
    ],
    "formation": [
     "Combines with question words, indefinite articles and indefinite pronouns: irgendjemand/irgendwer/irgendeiner (same meaning), irgendetwas, irgendwas, irgendwelche (plural, declined), irgendein + noun.",
@@ -7994,7 +9014,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "position-direktion",
@@ -8003,13 +9024,13 @@
    "level_rank": 4,
    "pattern": "von oben / oben / nach oben; **hin** (away) vs **her** (toward speaker)",
    "use": [
-    "the full wo/wohin/woher adverb + prefix system."
+    "These adverbs describe position (**oben, unten, draußen**) and movement (**nach oben, runter, raus**). **Hin** means away from the speaker; **her** means towards the speaker."
    ],
    "formation": [
     "Table pattern: von oben (woher) – oben (wo) – nach oben (wohin); likewise unten, drüben, drinnen, draußen, überall, (n)irgendwo; da/dort/dahin/dorthin; hier/hierhin/hierher.",
     "**hin** = away from the speaker, **her** = toward the speaker; in modern use hin/her are less exact and **rauf/runter/rein/raus/rüber** (colloquial) cover both.",
     "Prefixes mirror it: hinauf-/herauf- = rauf-, hinunter-/herunter- = runter-, hinein-/herein- = rein-, hinaus-/heraus- = raus-.",
-    "Combined with standing/putting verbs: stellen/setzen/legen/hängen = wohin? with accusative vs stehen/sitzen/liegen/hängen = wo? with dative (cf. B1 Kap. 67)."
+    "Combined with standing/putting verbs: stellen/setzen/legen/hängen = wohin? with accusative vs stehen/sitzen/liegen/hängen = wo? with dative (see also #positions-direktionsverben)."
    ],
    "examples": [
     {
@@ -8054,7 +9075,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "es",
@@ -8063,7 +9085,7 @@
    "level_rank": 4,
    "pattern": "**Es** regnet. / **Es gibt** … / **Es** wurde viel gelacht.",
    "use": [
-    "es wears many hats — dummy subject, pronoun, placeholder."
+    "**Es** can be a real pronoun (**Ich sehe es**), a placeholder for the weather or time (**Es regnet, es ist kalt**), or a dummy subject (**Es gibt …, Es war einmal …**)."
    ],
    "formation": [
     "**Weather/time**: Es regnet. Es ist kalt. Es ist 8 Uhr.",
@@ -8093,7 +9115,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 162,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "funktionsverbgefuege-1",
@@ -8102,7 +9125,7 @@
    "level_rank": 5,
    "pattern": "Wir müssen jetzt eine **Entscheidung treffen**. / **Abschied nehmen**",
    "use": [
-    "nominal style engines — the noun carries the meaning, the verb is a carrier (formal/academic/bureaucratic prose; some are everyday)."
+    "A Funktionsverbgefüge is a fixed phrase like **eine Entscheidung treffen** or **Abschied nehmen**. The noun carries the meaning and the verb is just a partner; it is often more formal than the simple verb (**entscheiden**)."
    ],
    "formation": [
     "**Präposition + Nomen + Verb**: in Kauf nehmen, zur Kenntnis nehmen, zur Verfügung stellen.",
@@ -8147,7 +9170,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "funktionsverbgefuege-2",
@@ -8156,7 +9180,7 @@
    "level_rank": 4,
    "pattern": "in Aufregung **versetzen** vs **geraten** vs **sein**",
    "use": [
-    "choosing the carrier verb changes who acts/suffers the state."
+    "The partner verb shows whether something is active (**in Aufregung versetzen**), a process (**in Aufregung geraten**) or a state (**in Aufregung sein**)."
    ],
    "formation": [
     "**Active** verbs: versetzen, bringen, stellen, setzen, ziehen, schenken, treten (in Aufregung versetzen = jemanden aufregen).",
@@ -8201,7 +9225,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "da-woerter",
@@ -8210,12 +9235,12 @@
    "level_rank": 4,
    "pattern": "**Da** ist Lindenhof. **Da** habe ich lange gewohnt. **Dabei** wollte ich nie in einem kleinen Ort leben.",
    "use": [
-    "da as place/time adverb and its compounds as the glue of spoken narratives."
+    "**Da** can mean “there” or “then”, and compounds like **dabei, davon, dafür** point back to something already mentioned: **Dabei wollte ich eigentlich …**"
    ],
    "formation": [
     "**da** = dort (place known from context) and = then/at that time (temporal): Da habe ich lange gewohnt. / Da war ich 20.",
     "Compounds **dabei, davon, darauf, damit, dagegen, daher, dazu…** refer back to a previously mentioned thing/matter (cf. #praepositionaladverbien).",
-    "Spoken German doubles da for emphasis with a pointing noun (Kap. 88): Die Übung **da**, die habe ich nicht verstanden."
+    "Spoken German doubles da for emphasis with a pointing noun (in informal spoken German): Die Übung **da**, die habe ich nicht verstanden."
    ],
    "examples": [
     {
@@ -8260,7 +9285,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "modalpartikeln",
@@ -8269,7 +9295,7 @@
    "level_rank": 4,
    "pattern": "Im Kino waren wir **doch** gestern. / Komm **doch mal**!",
    "use": [
-    "particles don't change the facts — they \"oil\" communication and show the speaker's attitude. Meaning must be read from context; mostly informal spoken German — avoid in formal writing."
+    "Words like **doch, mal, halt** and **wohl** do not change the facts; they add the speaker’s attitude, soften a request or show surprise. They are typical of spoken German."
    ],
    "formation": [
     "**Position**: never alone on position 1; always in the middle field, usually before auch/nicht and before modal/local phrases and verb companions. Normally unstressed — exceptions: bloß/nur in warnings, ja in threats.",
@@ -8312,7 +9338,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "nominalisierung",
@@ -8321,8 +9348,9 @@
    "level_rank": 5,
    "pattern": "Der Arzt operiert den Patienten. → **Die Operation des Patienten durch den Arzt**",
    "use": [
-    "Verdichtung — packing clauses into dense noun phrases (the engine of academic/bureaucratic style), and unpacking them when reading.",
-    "Formation (book's conversion table):",
+    "Nominalisation turns a verb or clause into a noun phrase: **Der Arzt operiert den Patienten → Die Operation des Patienten durch den Arzt.** This makes texts more compact and formal."
+   ],
+   "formation": [
     "Subject of intransitive/reflexive verb → **genitive**: Der Arzt erscheint → Das Erscheinen des Arztes; Der Patient freut sich → Die Freude des Patienten.",
     "Accusative object → **genitive**: Er verstand den Text → Das Verstehen des Textes.",
     "Subject + accusative object → genitive (ex-object) + **durch** (ex-subject): Der Arzt operiert den Patienten → Die Operation des Patienten durch den Arzt.",
@@ -8332,7 +9360,6 @@
     "Passive von → durch: Er wurde vom Arzt operiert → Die Operation durch den Arzt.",
     "Connector clauses → prepositions: Wenn der Arzt erscheint → Bei Erscheinen des Arztes; Weil … → Wegen …; modal verb → noun of obligation: Der Arzt muss helfen → Die Pflicht des Arztes."
    ],
-   "formation": [],
    "examples": [
     {
      "text": "**Die Erklärung der Regel durch den Lehrer** dauerte lange.",
@@ -8374,7 +9401,8 @@
       "min_len": 6
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "links-rechtsattribute",
@@ -8383,7 +9411,7 @@
    "level_rank": 5,
    "pattern": "der moderne, sich von selbst reinigende Ofen des neuen Herdes, der gestern angeschlossen wurde",
    "use": [
-    "understanding long academic noun phrases by finding their \"sun\" — the head noun."
+    "Long German noun phrases often have words before and after the noun. Find the main noun first, then read the details on the left and right as describing it."
    ],
    "formation": [
     "**Left attributes** (before the noun): adjectives, participles, genitive-like compounds — der sich selbst reinigende Ofen.",
@@ -8405,7 +9433,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 168,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "praep-adverb-konnektor-temporal",
@@ -8414,7 +9443,7 @@
    "level_rank": 5,
    "pattern": "**Vor** dem Sport esse ich nichts. / **Bevor** ich Sport mache … / **Vorher** esse ich nichts.",
    "use": [
-    "expressing the same temporal relation three ways — and knowing the style price of each."
+    "You can express the same time relation in three ways: with a preposition (**vor dem Sport**), with a subordinate clause (**bevor ich Sport mache**) or with an adverb (**vorher**). The meaning is similar, but the style differs."
    ],
    "formation": [
     "**Prepositional phrase** (nominal, formal/written): Vor dem Tanzen esse ich nichts. / Nach dem Essen …",
@@ -8437,7 +9466,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 169,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "praep-adverb-konnektor-kausal",
@@ -8446,7 +9476,7 @@
    "level_rank": 5,
    "pattern": "**Wegen** ihres Talents hat sie Erfolg. / …, **weil** sie talentiert ist. / Sie ist talentiert, **denn** …",
    "use": [
-    "same three-way choice for causal (and concessive/adversative) relations."
+    "Causes and contrasts can be expressed as a preposition (**wegen**), a subordinate clause (**weil**) or a connector (**denn**). Formal texts often prefer the prepositional form."
    ],
    "formation": [
     "Causal: **wegen + Gen** (prep) — Wegen ihres Talents hat sie großen Erfolg. | **weil** (subordinate) — …, weil sie talentiert ist. | **denn / nämlich** (main-clause connectors, position 0/1) — Sie hat Erfolg, denn sie ist talentiert. / Sie ist nämlich talentiert.",
@@ -8476,7 +9506,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 170,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "praep-adverb-konnektor-modal",
@@ -8485,7 +9516,7 @@
    "level_rank": 5,
    "pattern": "**Bei** guten Chancen werde ich weltberühmt. / **Wenn** ich Chancen habe … / **Sonst** werde ich nicht …",
    "use": [
-    "the third relation family in the same three-way system."
+    "Conditions and manner can also be expressed in three ways: with a preposition (**bei guter Vorbereitung**), a clause (**wenn …**) or an adverb (**sonst**)."
    ],
    "formation": [
     "Conditional: **bei + Dat** (Bei guten Chancen …) ↔ **wenn/falls/sofern** ↔ verb-first conditional (Habe ich gute Chancen, …) ↔ **vorausgesetzt** (main-clause connector) ↔ **sonst/anderenfalls** (adverb, \"otherwise\").",
@@ -8507,7 +9538,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 171,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "kommaregeln",
@@ -8516,11 +9548,11 @@
    "level_rank": 5,
    "pattern": "Er isst seine **Katze** auch??? (comma decides meaning!)",
    "use": [
-    "the complete comma system — subordinate clauses are the core case."
+    "Commas separate clauses and some phrases. A comma is always needed before a subordinate clause; between two main clauses with **und/oder** it is optional. A comma can change the meaning."
    ],
    "formation": [
     "**Always comma**: main + subordinate clause (both orders; embedded subordinate/relative clause gets commas before *and* after); before aber, sondern, jedoch, doch, denn (even in shortened clauses).",
-    "**Infinitive groups with zu**: comma not always obligatory — book recommendation: always set one: Ich freue mich darauf**,** im Sommer ans Meer zu fahren.",
+    "**Infinitive groups with zu**: comma not always obligatory — a good habit is to always set one: Ich freue mich darauf**,** im Sommer ans Meer zu fahren.",
     "**No comma**: two subordinate clauses joined by und/oder (…, dass es nicht regnet und dass es nicht stürmt); lists before und/oder/sowie (Nudeln**,** Salat**,** Pizza und Eis); after position 1 — except when position 1 is a subordinate clause.",
     "**Comma optional**: main+main with und/oder (Alpen(,) oder Pyrenäen), with sentence adverbs (comma or full stop).",
     "**Appositions** are enclosed by commas: Meine Schwester**,** eine begeisterte Leserin**,** fand den Film langweilig."
@@ -8539,13 +9571,14 @@
      "gloss": "I hike, my friend climbs."
     }
    ],
-   "watch_out": "*Er isst seine Katze auch* vs *Er isst, seine Katze auch* — comma placement changes who eats whom (the book's running gag).",
+   "watch_out": "*Er isst seine Katze auch* vs *Er isst, seine Katze auch* — comma placement changes who eats whom.",
    "related": [
     "relativpronomen-nom-akk-dat"
    ],
    "_source_file": "b2c1b.md",
    "order": 172,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "muendliche-sprache",
@@ -8554,7 +9587,7 @@
    "level_rank": 5,
    "pattern": "**Da kommste nich drauf.** / Die Aufgabe, die hab ich nicht verstanden.",
    "use": [
-    "recognising colloquial spoken German — understand it, use it only with care (regional, informal)."
+    "In casual spoken German, words are shortened (**nix, nee, isset**) and sounds or subjects are dropped. You will hear these forms often; use them carefully yourself."
    ],
    "formation": [
     "**Contractions/phonetic reductions**: vonner/beier/aufer (= von der…), aufs/übers/unters/vors/hinters/nebens, hab/hamse, isses/issn, liebn, ma(l) (= einmal), was (= etwas), nix, nee.",
@@ -8587,7 +9620,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 173,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "subjektive-modalverben",
@@ -8596,7 +9630,7 @@
    "level_rank": 4,
    "pattern": "Die Diagnose **muss** falsch sein. / Jonas **dürfte** hochbegabt sein.",
    "use": [
-    "the certainty scale with paraphrases — for academic discussion and presenting hypotheses."
+    "Use modal verbs to show how certain you are: **müssen** (very sure), **dürften** (very likely), **können** (possible), **sollen** (someone else says so) and **wollen** (the person claims it themselves)."
    ],
    "formation": [
     "**High certainty**: müssen (Die Diagnose des Psychologen muss falsch sein.) / nicht können (Er kann nicht zu den besonders Begabten gehören.) / dürfen only in Konjunktiv II (Jonas dürfte … gehören.)",
@@ -8626,7 +9660,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 174,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "passiversatzformen",
@@ -8635,7 +9670,7 @@
    "level_rank": 4,
    "pattern": "Die Regeln **lassen sich** leicht erklären. / Die Regeln **sind** leicht **erklärbar**. / Die Ware **ist verschickt**.",
    "use": [
-    "the full substitute system plus the Zustandspassiv contrast."
+    "Instead of a passive, you can use **sich lassen + infinitive**, **sein + zu + infinitive**, an adjective with **-bar/-lich**, or the resultative **sein + participle** (**Die Ware ist verschickt**)."
    ],
    "formation": [
     "Modal passive paraphrases: müssen/können/sollen-passive → **sein + zu + Infinitiv** (Die Aufgabe ist leicht zu lösen. = muss/kann gelöst werden); können-passive → **sich lassen + Infinitiv** (lassen sich leicht erklären); können-passive → **sein + adjective in -bar/-lich** (sind leicht erklärbar / für alle verständlich).",
@@ -8690,7 +9725,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "modalitaetsverben",
@@ -8699,7 +9735,7 @@
    "level_rank": 5,
    "pattern": "Das Problem ist **unbedingt zu lösen**. / Er hat was **gutzumachen**.",
    "use": [
-    "verb-like constructions with zu-infinitive that paraphrase modal verbs — frequent in formal prose."
+    "Constructions like **ist zu lösen**, **hat zu tun** or **scheint zu handeln** work like modal verbs: **ist zu lösen** = must/can be solved."
    ],
    "formation": [
     "**sein + zu + infinitive** ≈ passive modal: ist schnell aufzuklären (≈ kann aufgeklärt werden), ist unbedingt zu lösen (≈ muss gelöst werden), ist nicht zu unterschätzen (≈ darf nicht unterschätzt werden).",
@@ -8729,7 +9765,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 176,
-   "match": null
+   "match": null,
+   "tables": []
   },
   {
    "slug": "partizipialgruppen",
@@ -8738,7 +9775,7 @@
    "level_rank": 5,
    "pattern": "**Grob geschätzt** wohnen hier fast 100.000 Menschen.",
    "use": [
-    "fixed filler phrases that compress a wenn-clause into two words — typical of spoken and written commentary."
+    "These are short fixed phrases like **genau betrachtet** (looked at closely) or **grob geschätzt** (roughly estimated). They are shortened versions of **wenn man …** clauses."
    ],
    "formation": [
     "participle phrase ≈ wenn + man … clause: grob geschätzt (= wenn man grob schätzt), genau betrachtet, anders formuliert/gesagt, kurz gesagt, oberflächlich betrachtet, im Grunde genommen, streng genommen. Extensions possible: mit + Dat (verglichen mit…), abgesehen von + Dat, ausgehend von + Dat, angenommen, dass…"
@@ -8782,7 +9819,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "weiterfuehrende-nebensaetze",
@@ -8791,7 +9829,7 @@
    "level_rank": 5,
    "pattern": "…, **was** Wissenschaftler in neuen Untersuchungen bestätigen.",
    "use": [
-    "a subordinate clause that comments on/continues the *whole* preceding statement, not a single noun."
+    "A continuing relative clause with **was**, **worüber** or **weshalb** comments on the whole previous statement, not just one noun: **Er kam zu spät, worüber sie sich ärgerte.**"
    ],
    "formation": [
     "introduced by **was**, **wo(r) + Präposition**, or **weshalb/weswegen**; always *after* the main clause; verb at the end.",
@@ -8836,7 +9874,8 @@
       ]
      }
     ]
-   }
+   },
+   "tables": []
   },
   {
    "slug": "nominal-und-verbalstil",
@@ -8845,7 +9884,7 @@
    "level_rank": 5,
    "pattern": "Die Forschung beobachtet den Spracherwerb. → **In der Forschung gibt es Beobachtungen zum Spracherwerb.**",
    "use": [
-    "recognising and switching between lively verbal style (narrative/spoken) and abstract nominal style (academic/bureaucratic writing)."
+    "Verbal style uses many verbs and sounds lively (**Die Forschung beobachtet …**). Nominal style uses many nouns and sounds formal (**In der Forschung gibt es Beobachtungen …**)."
    ],
    "formation": [
     "**Verbalstil**: verbs and nouns roughly balanced, verbs carry strong meaning, text sounds alive — erzählende Texte, mündliche Sprache.",
@@ -8873,7 +9912,8 @@
    ],
    "_source_file": "b2c1b.md",
    "order": 179,
-   "match": null
+   "match": null,
+   "tables": []
   }
  ]
 }

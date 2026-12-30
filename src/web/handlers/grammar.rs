@@ -57,6 +57,7 @@ struct GrammarTopicView {
     pattern: Vec<TextPart>,
     use_lines: Vec<RichLine>,
     formation: Vec<RichLine>,
+    tables: Vec<grammar::Table>,
     examples: Vec<GrammarExampleView>,
     watch_out: Vec<TextPart>,
     has_watch_out: bool,
@@ -205,6 +206,7 @@ pub async fn grammar_topic(
         pattern: split_bold(&topic.pattern),
         use_lines: rich_lines(&topic.use_lines),
         formation: rich_lines(&topic.formation),
+        tables: topic.tables.clone(),
         examples: topic
             .examples
             .iter()

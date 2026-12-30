@@ -13,9 +13,9 @@
   <p class="grammar-topic-pattern">{% for part in topic.pattern %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
   {% endif %}
   {% if !topic.use_lines.is_empty() %}
-  <section class="grammar-topic-section">
-    <h2>{{ lang.pick("Use", "Gebrauch") }}</h2>
-    <ul>
+  <section class="grammar-topic-section grammar-topic-use">
+    <h2>{{ lang.pick("When to use it", "Wann du es benutzt") }}</h2>
+    <ul class="grammar-topic-points">
       {% for line in topic.use_lines %}
       <li>{% for part in line.parts %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</li>
       {% endfor %}
@@ -25,12 +25,39 @@
 
   {% if !topic.formation.is_empty() %}
   <section class="grammar-topic-section">
-    <h2>{{ lang.pick("Formation", "Bildung") }}</h2>
-    <ul>
+    <h2>{{ lang.pick("How it is formed", "So wird es gebildet") }}</h2>
+    <ul class="grammar-topic-points">
       {% for line in topic.formation %}
       <li>{% for part in line.parts %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</li>
       {% endfor %}
     </ul>
+  </section>
+  {% endif %}
+
+  {% if !topic.tables.is_empty() %}
+  <section class="grammar-topic-section grammar-topic-tables">
+    <h2>{{ lang.pick("Overview", "Übersicht") }}</h2>
+    {% for table in topic.tables %}
+    <div class="grammar-table-wrap">
+      {% if !table.title.is_empty() %}<h3 class="grammar-table-title">{{ table.title }}</h3>{% endif %}
+      <div class="grammar-table-scroll">
+        <table class="grammar-table">
+          <thead>
+            <tr>
+              {% for header in table.headers %}<th scope="col">{{ header }}</th>{% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in table.rows %}
+            <tr>
+              {% for cell in row %}<td>{{ cell }}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endfor %}
   </section>
   {% endif %}
 
@@ -50,14 +77,14 @@
 
   {% if topic.has_watch_out %}
   <section class="grammar-topic-section grammar-topic-watchout">
-    <h2>{{ lang.pick("Watch out", "Achtung") }}</h2>
+    <h2>{{ lang.pick("Watch out", "Typische Fehler") }}</h2>
     <p>{% for part in topic.watch_out %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
   </section>
   {% endif %}
 
   {% if !related.is_empty() %}
   <section class="grammar-topic-section">
-    <h2>{{ lang.pick("Related", "Verwandt") }}</h2>
+    <h2>{{ lang.pick("Related topics", "Verwandte Themen") }}</h2>
     <ul class="grammar-topic-related">
       {% for item in related %}
       <li><a href="{{ item.url }}"><span class="grammar-topic-level">{{ item.level }}</span> {{ item.title }}</a></li>

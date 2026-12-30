@@ -8492,3 +8492,104 @@ body.player-focus-mode .player-layout:has(#term-panel:not(:empty)) {
   font-size: 0.82rem;
   overflow-wrap: anywhere;
 }
+
+/* Grammar topic page: beginner-friendly explanations and overview tables */
+.grammar-topic {
+  max-width: 48rem;
+}
+
+.grammar-topic-section p,
+.grammar-topic-section li {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.grammar-topic-section ul.grammar-topic-points {
+  list-style: none;
+  padding-left: 0;
+  gap: 0.55rem;
+}
+
+.grammar-topic-points li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.grammar-topic-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.grammar-topic-tables {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.grammar-topic-tables > h2 {
+  margin-bottom: 0;
+}
+
+.grammar-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.grammar-table-title {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--line);
+}
+
+.grammar-table-scroll {
+  overflow-x: auto;
+}
+
+.grammar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  background: var(--surface);
+}
+
+.grammar-table th,
+.grammar-table td {
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.grammar-table th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.grammar-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.grammar-table td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.grammar-table tbody tr:nth-child(even) td {
+  background: var(--surface-alt);
+}
