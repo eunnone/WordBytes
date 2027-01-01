@@ -3930,7 +3930,7 @@
      "gloss": "You should go to bed earlier."
     }
    ],
-   "watch_out": "for unreal past you need hätte/wäre + participle (B2/C1 deepening) — present Konjunktiv II alone means present/future unreal.",
+   "watch_out": "for unreal past you need hätte/wäre + participle (B2 deepening) — present Konjunktiv II alone means present/future unreal.",
    "related": [
     "konjunktiv2-formen"
    ],
@@ -4706,7 +4706,7 @@
    "formation": [
     "**Gender** from the reference noun, **case** from the verb/preposition inside the relative clause: Das ist mein Freund, **dem** (dat) ich oft helfe. Ist das der Stift, **den** (acc) du suchst?",
     "Forms = definite articles (der/die/das/den/dem/der), except dative plural: **denen**.",
-    "With a preposition, preposition stands *before* the pronoun and determines the case: das Gerät, **mit dem** man Kaffee kochen kann; die Frau, **deren** Hund … (genitive — B2/C1)."
+    "With a preposition, preposition stands *before* the pronoun and determines the case: das Gerät, **mit dem** man Kaffee kochen kann; die Frau, **deren** Hund … (genitive — C1)."
    ],
    "examples": [
     {
@@ -5817,7 +5817,7 @@
   {
    "slug": "wuensche-irreale-bedingungen",
    "title": "Wishes, unreal wishes and conditions",
-   "level": "B2/C1",
+   "level": "B2",
    "level_rank": 4,
    "pattern": "Wenn ich doch Millionär **wäre**! / Hätte ich doch …!",
    "use": [
@@ -6532,8 +6532,8 @@
   {
    "slug": "referenz-praep",
    "title": "Reported-speech and reference prepositions",
-   "level": "B2/C1",
-   "level_rank": 4,
+   "level": "C1",
+   "level_rank": 5,
    "pattern": "**Laut** Statistik … / Der Statistik **zufolge** … / **hinsichtlich** …",
    "use": [
     "Use **laut**, **zufolge** and **nach** to say “according to …”. Use **hinsichtlich**, **bezüglich** and **entsprechend** to say “regarding …” or “in accordance with …”."
@@ -7405,7 +7405,7 @@
   {
    "slug": "lassen-vertiefung",
    "title": "lassen in depth",
-   "level": "B2/C1",
+   "level": "B2",
    "level_rank": 4,
    "pattern": "Leben und **leben lassen**.",
    "use": [
@@ -7980,8 +7980,8 @@
   {
    "slug": "artikelwoerter-adjektiv",
    "title": "Determiners + adjective declension",
-   "level": "B2/C1",
-   "level_rank": 4,
+   "level": "C1",
+   "level_rank": 5,
    "pattern": "Alle kleinen Kinder / dieser unser bester Freund",
    "use": [
     "When several determiners stand before an adjective, the one directly before the adjective decides its ending: **alle unsere neuen Kollegen**. Numbers do not change the ending."
@@ -8492,8 +8492,8 @@
   {
    "slug": "infinitiv-mit-ohne-zu-vertiefung",
    "title": "Infinitives with/without zu in depth",
-   "level": "B2/C1",
-   "level_rank": 4,
+   "level": "C1",
+   "level_rank": 5,
    "pattern": "Wir wollen pünktlich kommen, aber fürchten, zu spät losgefahren zu sein.",
    "use": [
     "This page compares infinitive clauses with **zu** and without **zu**, and shows which verbs use which form, including past infinitives like **losgefahren zu sein**."
@@ -8566,7 +8566,7 @@
   {
    "slug": "finale-modale-infinitive",
    "title": "Final and modal infinitive/subordinate clauses",
-   "level": "B2/C1",
+   "level": "B2",
    "level_rank": 4,
    "pattern": "**um … zu** / **damit** / **anstatt … zu** / **ohne … zu**",
    "use": [
@@ -8788,7 +8788,7 @@
   {
    "slug": "relativpronomen-w-als",
    "title": "Relative pronouns with w- and als",
-   "level": "B2/C1",
+   "level": "B2",
    "level_rank": 4,
    "pattern": "etwas, **was** … / nichts, **worüber** … / der Ort, **wo** …",
    "use": [
@@ -9626,8 +9626,8 @@
   {
    "slug": "subjektive-modalverben",
    "title": "Subjective modal verbs: degrees of certainty",
-   "level": "B2/C1",
-   "level_rank": 4,
+   "level": "C1",
+   "level_rank": 5,
    "pattern": "Die Diagnose **muss** falsch sein. / Jonas **dürfte** hochbegabt sein.",
    "use": [
     "Use modal verbs to show how certain you are: **müssen** (very sure), **dürften** (very likely), **können** (possible), **sollen** (someone else says so) and **wollen** (the person claims it themselves)."
