@@ -2,11 +2,11 @@
 
 use std::collections::HashMap;
 
-use crate::db::Result;
+use crate::db::{now_iso, Result};
 use rusqlite::{params, OptionalExtension, Row};
 
 const PAGE_COLUMNS: &str =
-    "id, text_id, page_number, content, word_count, read_at, seconds_viewed, bottom_reached";
+    "id, text_id, page_number, content, word_count, read_at, seconds_viewed, bottom_reached, formats";
 
 const SUMMARY_SQL: &str = "SELECT t.id, t.title,
          (SELECT COUNT(*) FROM pages p WHERE p.text_id = t.id) AS page_count,
@@ -31,6 +31,8 @@ pub struct Page {
     pub seconds_viewed: i64,
     /// Whether the page bottom/footer was seen at least once.
     pub bottom_reached: bool,
+    /// JSON formatting sidecar (see `text::format`); `None` for plain pages.
+    pub formats: Option<String>,
 }
 
 /// A text with progress information for the library.
@@ -137,6 +139,37 @@ impl TextRepo<'_> {
         Ok(text_id)
     }
 
+    /// Like [`TextRepo::create_with_pages`], but each page also carries its
+    /// optional formatting sidecar payload.
+    pub fn create_with_pages_fmt(
+        &self,
+        title: &str,
+        source: &str,
+        pages: &[(String, i64, Option<String>)],
+    ) -> Result<i64> {
+        self.conn.execute(
+            "INSERT INTO texts (title, source, created_at, current_page)
+             VALUES (?1, ?2, ?3, 1)",
+            params![title, source, now_iso()],
+        )?;
+        let text_id = self.conn.last_insert_rowid();
+
+        let mut stmt = self.conn.prepare(
+            "INSERT INTO pages (text_id, page_number, content, word_count, formats)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
+        )?;
+        for (index, (content, word_count, formats)) in pages.iter().enumerate() {
+            stmt.execute(params![
+                text_id,
+                index as i64 + 1,
+                content,
+                word_count,
+                formats
+            ])?;
+        }
+        Ok(text_id)
+    }
+
     /// Creates a text with chapters. Pages are numbered globally, but each
     /// chapter records the page range it owns. A page never crosses a chapter
     /// boundary because the caller splits each chapter separately.
@@ -146,6 +179,29 @@ impl TextRepo<'_> {
         source: &str,
         chapters: &[(String, Vec<(String, i64)>)],
     ) -> Result<i64> {
+        let converted: Vec<(String, Vec<(String, i64, Option<String>)>)> = chapters
+            .iter()
+            .map(|(chapter_title, pages)| {
+                (
+                    chapter_title.clone(),
+                    pages
+                        .iter()
+                        .map(|(content, word_count)| (content.clone(), *word_count, None))
+                        .collect(),
+                )
+            })
+            .collect();
+        self.create_with_chapters_fmt(title, source, &converted)
+    }
+
+    /// Like [`TextRepo::create_with_chapters`], but each page also carries
+    /// its optional formatting sidecar payload.
+    pub fn create_with_chapters_fmt(
+        &self,
+        title: &str,
+        source: &str,
+        chapters: &[(String, Vec<(String, i64, Option<String>)>)],
+    ) -> Result<i64> {
         self.conn.execute(
             "INSERT INTO texts (title, source, created_at, current_page)
              VALUES (?1, ?2, ?3, 1)",
@@ -154,8 +210,8 @@ impl TextRepo<'_> {
         let text_id = self.conn.last_insert_rowid();
 
         let mut page_stmt = self.conn.prepare(
-            "INSERT INTO pages (text_id, page_number, content, word_count)
-             VALUES (?1, ?2, ?3, ?4)",
+            "INSERT INTO pages (text_id, page_number, content, word_count, formats)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
         )?;
         let mut chapter_stmt = self.conn.prepare(
             "INSERT INTO chapters
@@ -170,8 +226,14 @@ impl TextRepo<'_> {
                 continue;
             }
             let start_page = page_number;
-            for (content, word_count) in pages {
-                page_stmt.execute(params![text_id, page_number, content, word_count])?;
+            for (content, word_count, formats) in pages {
+                page_stmt.execute(params![
+                    text_id,
+                    page_number,
+                    content,
+                    word_count,
+                    formats
+                ])?;
                 page_number += 1;
             }
             let end_page = page_number - 1;
@@ -536,7 +598,7 @@ impl TextRepo<'_> {
         word_count: i64,
     ) -> Result<bool> {
         let updated = self.conn.execute(
-            "UPDATE pages SET content = ?3, word_count = ?4
+            "UPDATE pages SET content = ?3, word_count = ?4, formats = NULL
               WHERE text_id = ?1 AND page_number = ?2",
             params![text_id, page_number, content, word_count],
         )?;
@@ -554,6 +616,7 @@ fn map_page(row: &Row<'_>) -> rusqlite::Result<Page> {
         read_at: row.get(5)?,
         seconds_viewed: row.get(6)?,
         bottom_reached: row.get::<_, i64>(7)? != 0,
+        formats: row.get(8)?,
     })
 }
 
@@ -595,17 +658,11 @@ fn map_word_stats(row: &Row<'_>) -> rusqlite::Result<TextWordStats> {
     })
 }
 
-fn now_iso() -> String {
-    chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn mark_page_read_is_idempotent() {

@@ -7,7 +7,7 @@ use axum::Form;
 use serde::{Deserialize, Serialize};
 
 use crate::i18n::Lang;
-use crate::repo::stats::format_count;
+use crate::services::stats_charts::format_count;
 use crate::services::{
     frequency_words, mark_known, preview_mark_known, MarkKnownScope,
     FREQUENCY_BLOCK_COUNT, FREQUENCY_GROUP_SIZE, FREQUENCY_WORD_LIMIT,

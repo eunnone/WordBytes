@@ -14,6 +14,8 @@ use rusqlite::Row;
 use crate::models::{Status, Term};
 use crate::text::normalize_key;
 
+pub(crate) use crate::db::now_iso;
+
 const TERM_COLUMNS: &str = "id, text, text_lc, meaning, example_sentence, frequency_rank, status, parent_id, NULLIF(pos, '')";
 const UNTOUCHED_UNKNOWN_WHERE: &str = "status = ? AND meaning = '' AND example_sentence = ''
      AND frequency_rank IS NULL
@@ -109,20 +111,13 @@ fn normalize_keys(keys: &[String]) -> Vec<String> {
     normalized
 }
 
-/// Returns the current UTC time as an RFC 3339 timestamp in seconds.
-fn now_iso() -> String {
-    chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::{TermKind, TermQuery, TermSort, TermUpdate};
     use rusqlite::params;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     /// Creates `count` vocabulary items with a prepared statement inside the
     /// given transaction.

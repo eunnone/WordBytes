@@ -216,11 +216,9 @@ fn push_sentence_params(url: &mut String, sentence: &str, sentence_index: Option
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::repo::TermRepo;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn known_word_shows_own_meaning_rank_and_status() {

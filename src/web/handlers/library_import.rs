@@ -5,7 +5,7 @@ use axum::response::{Html, IntoResponse, Response};
 
 use crate::config::{LARGE_SPACY_MODEL, MEDIUM_SPACY_MODEL};
 use crate::i18n::Lang;
-use crate::repo::stats::format_count;
+use crate::services::stats_charts::format_count;
 use crate::services::{import_parsed, import_text};
 use crate::web::error::{render_with_lang as render, with_conn_lang, AppError};
 use crate::web::state::AppState;

@@ -4,13 +4,14 @@ use askama::Template;
 use axum::extract::{Form, Query, State};
 use axum::http::StatusCode;
 use axum::response::Html;
-use chrono::{SecondsFormat, Utc};
+use chrono::Utc;
 use serde::Deserialize;
 
 use crate::db::with_conn;
 use crate::i18n::Lang;
 use crate::models::Status;
-use crate::repo::stats::{format_count, GrowthRange, GrowthSeries, Stats, StatsOptions};
+use crate::repo::stats::{GrowthRange, GrowthSeries, Stats, StatsOptions};
+use crate::services::stats_charts::format_count;
 use crate::repo::StatsRepo;
 use crate::web::error::{render_with_lang as render, with_conn_lang, AppError};
 use crate::web::forms::is_truthy;
@@ -379,7 +380,7 @@ pub async fn record_reading_time(
 
     let now = Utc::now();
     let day = now.format("%Y-%m-%d").to_string();
-    let updated_at = now.to_rfc3339_opts(SecondsFormat::Secs, true);
+    let updated_at = crate::db::format_iso(now);
     match with_conn(&state.pool, move |conn| {
         let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         if seconds > 0 {

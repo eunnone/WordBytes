@@ -12,7 +12,7 @@ use serde::Deserialize;
 
 use crate::i18n::Lang;
 use crate::models::{Pos, Status, Term, TermKind, TermQuery, TermSort};
-use crate::repo::stats::format_count;
+use crate::services::stats_charts::format_count;
 use crate::repo::{TermRepo, UpsertOutcome};
 use crate::services::dictionary;
 use crate::web::error::{render_with_lang as render, with_conn_lang, AppError};
@@ -87,19 +87,14 @@ pub(crate) struct VocabularyRow {
     pub id: i64,
     pub key: String,
     pub text: String,
-    pub meaning: String,
-    pub meaning_inherited: bool,
-    pub meaning_missing: bool,
+    pub(crate) enrichment: crate::services::row_view::RowEnrichment,
     pub lookup_url: String,
     pub status_label: String,
     pub status_class: String,
     pub pos_label: String,
     pub article_label: String,
     pub article_class: String,
-    pub frequency_rank: Option<i64>,
-    pub has_example: bool,
     pub parent_id: Option<i64>,
-    pub parent_text: String,
     pub forms_count: i64,
     pub forms_url: String,
 }
@@ -573,9 +568,7 @@ fn row_from_term(
         id: term.id,
         key: term.text_lc.clone(),
         text: term.text,
-        meaning: enrichment.meaning,
-        meaning_inherited: enrichment.meaning_inherited,
-        meaning_missing: enrichment.meaning_missing,
+        enrichment,
         lookup_url: String::new(),
         status_label: term.status.label(lang).to_string(),
         status_class: term.status.css_class().to_string(),
@@ -584,11 +577,7 @@ fn row_from_term(
             .unwrap_or_else(|| "–".to_string()),
         article_label: article_label.to_string(),
         article_class: article_class.to_string(),
-        // Forms display their base word's rank; only bases carry their own.
-        frequency_rank: enrichment.frequency_rank,
-        has_example: enrichment.has_example,
         parent_id: term.parent_id,
-        parent_text: enrichment.base_word,
         forms_count: form_counts.get(&term.id).copied().unwrap_or(0),
         forms_url: format!(
             "/vocabulary?kind=form&base={}",
@@ -877,10 +866,10 @@ mod tests {
             &HashMap::new(),
             &HashMap::new(),
         );
-        assert!(row.meaning_inherited);
-        assert_eq!(row.meaning, "house");
+        assert!(row.enrichment.meaning_inherited);
+        assert_eq!(row.enrichment.meaning, "house");
         assert!(
-            row.has_example,
+            row.enrichment.has_example,
             "a form must show the example marker inherited from its base"
         );
     }

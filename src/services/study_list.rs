@@ -132,14 +132,7 @@ pub struct StudyListRow {
     pub status: Status,
     pub status_class: String,
     pub status_label: String,
-    pub frequency_rank: Option<i64>,
-    pub frequency_rank_is_base: bool,
-    pub frequency_rank_class: String,
-    pub base_word: String,
-    pub base_panel_url: String,
-    pub meaning: String,
-    pub meaning_inherited: bool,
-    pub meaning_missing: bool,
+    pub(crate) enrichment: row_view::RowEnrichment,
     pub lookup_url: String,
     pub panel_url: String,
     pub likely_name: bool,
@@ -241,7 +234,7 @@ pub fn study_list(
     let likely_names = if candidates.is_empty() {
         std::collections::HashSet::new()
     } else {
-        crate::repo::lemmas::all_likely_name_surfaces(conn)?
+        crate::repo::LemmaRepo::new(conn).all_likely_name_surfaces()?
     };
 
     let keys: Vec<String> = candidates.iter().map(|entry| entry.key.clone()).collect();
@@ -303,14 +296,7 @@ pub fn study_list(
                     status,
                     status_class: status.css_class().to_string(),
                     status_label: String::new(),
-                    frequency_rank: enrichment.frequency_rank,
-                    frequency_rank_is_base: enrichment.frequency_rank_is_base,
-                    frequency_rank_class: enrichment.frequency_rank_class,
-                    base_word: enrichment.base_word,
-                    base_panel_url: enrichment.base_panel_url,
-                    meaning: enrichment.meaning,
-                    meaning_inherited: enrichment.meaning_inherited,
-                    meaning_missing: enrichment.meaning_missing,
+                    enrichment,
                     lookup_url: String::new(),
                     panel_url: row_view::panel_url_existing(term.id, None),
                     likely_name,
@@ -325,14 +311,7 @@ pub fn study_list(
                 status,
                 status_class: status.css_class().to_string(),
                 status_label: String::new(),
-                frequency_rank: None,
-                frequency_rank_is_base: false,
-                frequency_rank_class: String::new(),
-                base_word: String::new(),
-                base_panel_url: String::new(),
-                meaning: row_view::MISSING_MEANING.to_string(),
-                meaning_inherited: false,
-                meaning_missing: true,
+                enrichment: row_view::RowEnrichment::missing(),
                 lookup_url: String::new(),
                 panel_url: row_view::panel_url_new(&entry.key, &entry.display, None),
                 likely_name,
@@ -345,7 +324,7 @@ pub fn study_list(
             StudySort::Hits => right.hits.cmp(&left.hits),
             StudySort::Books => right.book_count.cmp(&left.book_count),
             StudySort::Word => left.text.to_lowercase().cmp(&right.text.to_lowercase()),
-            StudySort::Rank => match (left.frequency_rank, right.frequency_rank) {
+            StudySort::Rank => match (left.enrichment.frequency_rank, right.enrichment.frequency_rank) {
                 (Some(a), Some(b)) => a.cmp(&b),
                 (Some(_), None) => Ordering::Less,
                 (None, Some(_)) => Ordering::Greater,
@@ -374,12 +353,10 @@ pub fn study_list(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::Status;
     use crate::services::import_text;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn aggregates_hits_and_books_across_texts_and_filters_unknown() {
@@ -494,8 +471,8 @@ mod tests {
             .find(|row| row.key == "könntest")
             .unwrap();
         assert_eq!(row.status, Status::Known);
-        assert_eq!(row.meaning, "can; to be able to");
-        assert!(row.meaning_inherited);
+        assert_eq!(row.enrichment.meaning, "can; to be able to");
+        assert!(row.enrichment.meaning_inherited);
     }
 
     #[test]

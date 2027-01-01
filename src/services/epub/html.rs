@@ -6,86 +6,260 @@ use std::io::Read;
 
 use anyhow::Context;
 
+use super::css::{element_flags, parse_stylesheets, CssRule};
 use super::Result;
+use crate::text::{
+    normalize_segments, BlockKind, FormatRun, FMT_BOLD, FMT_CODE, FMT_ITALIC, FMT_STRIKE, FMT_SUB,
+    FMT_SUPER, FMT_UNDERLINE,
+};
 use scraper::{ElementRef, Html, Node, Selector};
 
 use super::MAX_ENTRY_BYTES;
+
+/// Maximum total stylesheet text honored per content document.
+const MAX_CSS_BYTES: usize = 512 * 1024;
 
 #[derive(Debug, Clone)]
 pub(crate) struct Block {
     pub(crate) tag: String,
     pub(crate) text: String,
+    /// Formatting runs over `text` (byte ranges, see `text::format`).
+    pub(crate) runs: Vec<FormatRun>,
+    pub(crate) kind: BlockKind,
 }
 
-pub(crate) fn extract_blocks(html: &str) -> Vec<Block> {
+#[derive(Default)]
+struct ListCtx {
+    ordered: bool,
+    next: u32,
+}
+
+#[derive(Default)]
+struct WalkCtx {
+    segments: Vec<(String, u8)>,
+    tag: Option<String>,
+    quote_depth: usize,
+    lists: Vec<ListCtx>,
+    items: Vec<BlockKind>,
+}
+
+/// Extracts styled blocks from one XHTML document. `loader` resolves a
+/// normalized archive path to stylesheet text (for `<link rel=stylesheet>`).
+pub(crate) fn extract_blocks(
+    html: &str,
+    base_dir: &str,
+    loader: &mut dyn FnMut(&str) -> Option<String>,
+) -> Vec<Block> {
     let document = Html::parse_document(html);
+    let rules = collect_rules(&document, base_dir, loader);
     // Static selector; fall back to the document root if it ever fails to parse.
     let body = Selector::parse("body")
         .ok()
         .and_then(|selector| document.select(&selector).next())
         .unwrap_or_else(|| document.root_element());
     let mut blocks = Vec::new();
-    let mut current = String::new();
-    let mut current_tag = None;
-    walk(body, &mut current, &mut current_tag, &mut blocks);
-    flush(&mut current, &mut current_tag, &mut blocks);
+    let mut ctx = WalkCtx::default();
+    walk(body, 0, &rules, &mut ctx, &mut blocks);
+    flush(&mut ctx, &mut blocks);
     blocks
 }
 
-pub(crate) fn walk(
+/// Stylesheets referenced by the document (`<style>` elements and linked
+/// sheets), in document order.
+fn collect_rules(
+    document: &Html,
+    base_dir: &str,
+    loader: &mut dyn FnMut(&str) -> Option<String>,
+) -> Vec<CssRule> {
+    let mut texts: Vec<String> = Vec::new();
+    let mut total = 0usize;
+    for node in document.root_element().descendants() {
+        let Some(element) = ElementRef::wrap(node) else {
+            continue;
+        };
+        let name = element.value().name();
+        if name == "style" {
+            let text: String = element.text().collect();
+            total += text.len();
+            if total <= MAX_CSS_BYTES {
+                texts.push(text);
+            }
+        } else if name == "link" {
+            let rel = element.value().attr("rel").unwrap_or("");
+            let is_stylesheet = rel
+                .split_whitespace()
+                .any(|part| part.eq_ignore_ascii_case("stylesheet"));
+            if !is_stylesheet {
+                continue;
+            }
+            let Some(href) = element.value().attr("href") else {
+                continue;
+            };
+            let path = resolve_href(base_dir, href);
+            if let Some(mut text) = loader(&path) {
+                total += text.len();
+                if total > MAX_CSS_BYTES {
+                    text.truncate(MAX_CSS_BYTES);
+                }
+                texts.push(text);
+                if total > MAX_CSS_BYTES {
+                    break;
+                }
+            }
+        }
+    }
+    parse_stylesheets(&texts)
+}
+
+/// Formatting flags implied by the tag name alone.
+fn tag_flags(tag: &str) -> u8 {
+    match tag {
+        "strong" | "b" => FMT_BOLD,
+        "em" | "i" => FMT_ITALIC,
+        "u" | "ins" => FMT_UNDERLINE,
+        "s" | "del" | "strike" => FMT_STRIKE,
+        "sup" => FMT_SUPER,
+        "sub" => FMT_SUB,
+        "code" | "kbd" | "samp" | "tt" | "pre" => FMT_CODE,
+        _ => 0,
+    }
+}
+
+fn heading_level(tag: &str) -> Option<u8> {
+    let level = tag.strip_prefix('h')?.parse::<u8>().ok()?;
+    (1..=6).contains(&level).then_some(level)
+}
+
+fn walk(
     element: ElementRef<'_>,
-    current: &mut String,
-    current_tag: &mut Option<String>,
+    inherited: u8,
+    rules: &[CssRule],
+    ctx: &mut WalkCtx,
     blocks: &mut Vec<Block>,
 ) {
     let tag = element.value().name();
     if is_ignored(tag) {
         return;
     }
-    let block = is_block(tag);
-    if block {
-        flush(current, current_tag, blocks);
-        *current_tag = Some(tag.to_string());
-    }
-    if tag == "br" {
-        current.push(' ');
-    }
-    for child in element.children() {
-        if let Some(child) = ElementRef::wrap(child) {
-            walk(child, current, current_tag, blocks);
-        } else if let Node::Text(text) = child.value() {
-            current.push_str(&text.text);
-        }
-    }
-    if block {
-        flush(current, current_tag, blocks);
-        *current_tag = None;
-    }
-}
+    let classes: Vec<String> = element
+        .value()
+        .attr("class")
+        .map(|value| value.split_whitespace().map(ToString::to_string).collect())
+        .unwrap_or_default();
+    let Some(flags) = element_flags(
+        rules,
+        tag,
+        &classes,
+        element.value().attr("id"),
+        element.value().attr("style"),
+        inherited | tag_flags(tag),
+    ) else {
+        return;
+    };
 
-pub(crate) fn flush(
-    current: &mut String,
-    current_tag: &mut Option<String>,
-    blocks: &mut Vec<Block>,
-) {
-    let text = clean_text(current);
-    current.clear();
-    if text.is_empty() {
-        *current_tag = None;
+    if tag == "hr" {
+        flush(ctx, blocks);
+        blocks.push(Block {
+            tag: "hr".to_string(),
+            text: "* * *".to_string(),
+            runs: Vec::new(),
+            kind: BlockKind::SceneBreak,
+        });
         return;
     }
-    blocks.push(Block {
-        tag: current_tag.take().unwrap_or_else(|| "p".to_string()),
-        text,
-    });
+
+    let block = is_block(tag);
+    if block {
+        flush(ctx, blocks);
+        ctx.tag = Some(tag.to_string());
+    }
+    if tag == "br" {
+        ctx.segments.push((" ".to_string(), flags));
+    }
+
+    let pushed_quote = tag == "blockquote";
+    if pushed_quote {
+        ctx.quote_depth += 1;
+    }
+    let pushed_list = tag == "ul" || tag == "ol";
+    if pushed_list {
+        ctx.lists.push(ListCtx {
+            ordered: tag == "ol",
+            next: 1,
+        });
+    }
+    let pushed_item = tag == "li";
+    if pushed_item {
+        let depth = ctx.lists.len().saturating_sub(1) as u8;
+        let kind = match ctx.lists.last_mut() {
+            Some(list) => {
+                let number = list.next;
+                if list.ordered {
+                    list.next += 1;
+                }
+                BlockKind::ListItem {
+                    ordered: list.ordered,
+                    number,
+                    depth,
+                }
+            }
+            None => BlockKind::ListItem {
+                ordered: false,
+                number: 0,
+                depth: 0,
+            },
+        };
+        ctx.items.push(kind);
+    }
+
+    for child in element.children() {
+        if let Some(child) = ElementRef::wrap(child) {
+            walk(child, flags, rules, ctx, blocks);
+        } else if let Node::Text(text) = child.value() {
+            ctx.segments.push((text.text.to_string(), flags));
+        }
+    }
+
+    if block {
+        flush(ctx, blocks);
+        ctx.tag = None;
+    }
+    if pushed_item {
+        ctx.items.pop();
+    }
+    if pushed_list {
+        ctx.lists.pop();
+    }
+    if pushed_quote {
+        ctx.quote_depth -= 1;
+    }
 }
 
-pub(crate) fn clean_text(text: &str) -> String {
-    let text = text
-        .replace('\u{00A0}', " ")
-        .replace('\u{00AD}', "")
-        .replace(['\u{200B}', '\u{200C}', '\u{200D}'], "");
-    text.split_whitespace().collect::<Vec<_>>().join(" ")
+fn flush(ctx: &mut WalkCtx, blocks: &mut Vec<Block>) {
+    let tag = ctx.tag.clone().unwrap_or_else(|| "p".to_string());
+    let preserve = tag == "pre";
+    let segments = std::mem::take(&mut ctx.segments);
+    let (text, runs) = normalize_segments(&segments, preserve);
+    if text.is_empty() {
+        return;
+    }
+    let kind = if preserve {
+        BlockKind::CodeBlock
+    } else if let Some(level) = heading_level(&tag) {
+        BlockKind::Heading(level)
+    } else if let Some(item) = ctx.items.last() {
+        *item
+    } else if ctx.quote_depth > 0 {
+        BlockKind::Blockquote
+    } else {
+        BlockKind::Normal
+    };
+    blocks.push(Block {
+        tag,
+        text,
+        runs,
+        kind,
+    });
 }
 
 pub(crate) fn clean_title(text: &str) -> String {

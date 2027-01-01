@@ -6,7 +6,7 @@
 //! later optimization can use real history.
 
 use anyhow::{anyhow, Context, Result};
-use chrono::{DateTime, Duration, SecondsFormat, Utc};
+use chrono::{DateTime, Duration, Utc};
 use fsrs::{ItemState, MemoryState, FSRS};
 use rusqlite::{params, OptionalExtension};
 
@@ -135,10 +135,6 @@ impl ReviewCard {
     }
 }
 
-fn now_iso(now: DateTime<Utc>) -> String {
-    now.to_rfc3339_opts(SecondsFormat::Secs, true)
-}
-
 fn parse_utc(value: &str) -> Option<DateTime<Utc>> {
     DateTime::parse_from_rfc3339(value)
         .ok()
@@ -168,7 +164,7 @@ fn elapsed_days(card: &ReviewCard, now: DateTime<Utc>) -> f64 {
 /// Existing cards (including suspended ones and their review history) are
 /// left untouched.
 pub fn sync_learning_cards(conn: &rusqlite::Connection, now: DateTime<Utc>) -> Result<usize> {
-    let now = now_iso(now);
+    let now = crate::db::format_iso(now);
     let inserted = conn.execute(
         "INSERT INTO review_cards (term_id, due_at, created_at, updated_at)
          SELECT t.id, ?1, ?1, ?1
@@ -184,7 +180,7 @@ pub fn sync_learning_cards(conn: &rusqlite::Connection, now: DateTime<Utc>) -> R
 
 /// Counts of current Learning-family cards and due cards.
 pub fn review_counts(conn: &rusqlite::Connection, now: DateTime<Utc>) -> Result<ReviewCounts> {
-    let now = now_iso(now);
+    let now = crate::db::format_iso(now);
     let learning: i64 = conn.query_row(
         "SELECT COUNT(*)
            FROM review_cards c
@@ -272,7 +268,7 @@ pub fn next_card(
     now: DateTime<Utc>,
 ) -> Result<Option<ReviewCard>> {
     sync_learning_cards(conn, now)?;
-    let now_text = now_iso(now);
+    let now_text = crate::db::format_iso(now);
     let sql = match queue {
         ReviewQueue::Due => format!(
             "{CARD_SELECT}
@@ -330,7 +326,7 @@ pub fn delete_card(
     tx.execute(
         "INSERT INTO review_exclusions (term_id, excluded_at) VALUES (?1, ?2)
          ON CONFLICT(term_id) DO UPDATE SET excluded_at = ?2",
-        params![card.term_id, now_iso(now)],
+        params![card.term_id, crate::db::format_iso(now)],
     )?;
     let deleted = tx.execute("DELETE FROM review_cards WHERE id = ?1", [card_id])?;
     tx.commit()?;
@@ -403,8 +399,8 @@ pub fn grade_card(
     } else {
         1
     };
-    let reviewed_at = now_iso(now);
-    let due_at = now_iso(now + Duration::days(scheduled_days));
+    let reviewed_at = crate::db::format_iso(now);
+    let due_at = crate::db::format_iso(now + Duration::days(scheduled_days));
     let stability = state.memory.stability;
     let stability_fast = state.memory.stability_fast;
     let difficulty = state.memory.difficulty;
@@ -464,7 +460,7 @@ pub fn set_suspended(
 ) -> Result<usize> {
     let changed = conn.execute(
         "UPDATE review_cards SET suspended = ?2, updated_at = ?3 WHERE id = ?1",
-        params![card_id, if suspended { 1 } else { 0 }, now_iso(now)],
+        params![card_id, if suspended { 1 } else { 0 }, crate::db::format_iso(now)],
     )?;
     Ok(changed)
 }
@@ -629,10 +625,8 @@ pub fn enroll_term(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     fn seed_learning(conn: &rusqlite::Connection, text: &str, meaning: &str) -> i64 {
         let repo = TermRepo::new(conn);

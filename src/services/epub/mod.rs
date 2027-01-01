@@ -1,16 +1,18 @@
 //! EPUB import: reads a DRM-free EPUB archive and turns its spine into
 //! paragraph-preserving chapters.
 //!
-//! The parser deliberately extracts text only. Images, styles, scripts and
-//! remote resources are ignored, so an imported book stays a small SQLite
-//! text record.
+//! The parser extracts text plus semantic formatting (emphasis, headings,
+//! quotes, lists, code, scene breaks) from tags and the EPUB's own CSS.
+//! Presentation (fonts, colors, layout), images, scripts and remote
+//! resources are ignored, so an imported book stays a small SQLite text
+//! record with a compact formatting sidecar.
 
 use roxmltree::Document;
 use std::collections::HashMap;
 use std::io::{Cursor, Read};
 
 use crate::i18n::Lang;
-use crate::text::word_tokens;
+use crate::text::{word_tokens, StyledBuilder};
 
 /// Maximum size of one decompressed archive entry.
 pub(super) const MAX_ENTRY_BYTES: u64 = 64 * 1024 * 1024;
@@ -18,6 +20,7 @@ pub(super) const MAX_ENTRY_BYTES: u64 = 64 * 1024 * 1024;
 pub(super) const MAX_TOTAL_TEXT_BYTES: u64 = 128 * 1024 * 1024;
 /// Maximum number of archive entries, a guard against pathological ZIP files.
 pub(super) const MAX_ENTRIES: usize = 10_000;
+mod css;
 mod html;
 mod package;
 mod toc;
@@ -34,6 +37,9 @@ pub struct EpubBook {
 pub struct EpubChapter {
     pub title: String,
     pub content: String,
+    /// Formatting sidecar payload for `content` (see `text::format`);
+    /// `None` when the chapter carries no formatting.
+    pub formats: Option<String>,
 }
 
 /// Errors returned by the EPUB parser. Messages keep the original
@@ -166,7 +172,17 @@ pub fn parse_epub(bytes: &[u8], lang: Lang) -> Result<EpubBook> {
             return Err(EpubError::TextTooLarge);
         }
         let html = html::decode_text(&bytes);
-        let blocks = html::extract_blocks(&html);
+        let doc_dir = html::parent_path(&item.path);
+        let blocks = {
+            let mut loader = |path: &str| -> Option<String> {
+                let css_bytes = html::read_entry(&mut archive, &names, path).ok().flatten()?;
+                if css_bytes.len() > 512 * 1024 {
+                    return None;
+                }
+                Some(html::decode_text(&css_bytes))
+            };
+            html::extract_blocks(&html, &doc_dir, &mut loader)
+        };
         if blocks.is_empty() {
             continue;
         }
@@ -192,14 +208,17 @@ pub fn parse_epub(bytes: &[u8], lang: Lang) -> Result<EpubBook> {
             }) {
                 blocks.remove(0);
             }
-            let content = blocks
-                .iter()
-                .map(|block| block.text.as_str())
-                .collect::<Vec<_>>()
-                .join("\n\n");
-            let content = content.trim().to_string();
-            let words = word_tokens(&content).len();
-            (words > 0).then_some(EpubChapter { title, content })
+            let mut builder = StyledBuilder::new();
+            for block in &blocks {
+                builder.add_styled_paragraph(block.kind, &block.text, &block.runs);
+            }
+            let styled = builder.build();
+            let words = word_tokens(&styled.text).len();
+            (words > 0).then_some(EpubChapter {
+                title,
+                formats: styled.to_payload(),
+                content: styled.text,
+            })
         })
         .collect::<Vec<_>>();
 
@@ -471,6 +490,39 @@ mod tests {
         );
         let error = parse_epub(&bytes, Lang::De).unwrap_err().to_string();
         assert!(error.contains("lesbaren Text"));
+    }
+
+    #[test]
+    fn semantic_formatting_from_tags_and_css_is_kept() {
+        use crate::text::{BlockKind, StyledText, FMT_BOLD, FMT_ITALIC, FMT_UNDERLINE};
+
+        let doc = r#"<?xml version="1.0" encoding="utf-8"?>
+        <html xmlns="http://www.w3.org/1999/xhtml"><head><link rel="stylesheet" href="style.css"/></head>
+        <body><h1>Eins</h1><p>Ein <strong>fetter</strong> <em>kursiver</em> <span class="it">auch kursiv</span> <span style="text-decoration: underline">unterstrichen</span> Text.</p><blockquote><p>Zitat.</p></blockquote><hr/></body></html>"#;
+        let bytes = build_epub_with_extra(
+            "Buch",
+            &[("one.xhtml", doc)],
+            &[],
+            false,
+            &[("OEBPS/style.css", ".it { font-style: italic; }")],
+        );
+        let book = parse_epub(&bytes, Lang::De).unwrap();
+        let chapter = &book.chapters[0];
+        let styled = StyledText::from_payload(
+            chapter.content.clone(),
+            chapter.formats.as_deref().expect("formatting kept"),
+        );
+        let at = |needle: &str| {
+            let start = styled.text.find(needle).expect(needle);
+            start..start + needle.len()
+        };
+        assert_eq!(styled.flags_at(at("fetter")), FMT_BOLD);
+        assert_eq!(styled.flags_at(at("kursiver")), FMT_ITALIC);
+        assert_eq!(styled.flags_at(at("auch kursiv")), FMT_ITALIC);
+        assert_eq!(styled.flags_at(at("unterstrichen")), FMT_UNDERLINE);
+        assert_eq!(styled.kind_for_paragraph(1), BlockKind::Blockquote);
+        assert_eq!(styled.kind_for_paragraph(2), BlockKind::SceneBreak);
+        assert!(!styled.text.contains("<strong>"), "raw markup must not leak");
     }
 
     #[test]

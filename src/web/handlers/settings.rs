@@ -12,7 +12,7 @@ use axum::Form;
 use serde::Deserialize;
 
 use crate::i18n::Lang;
-use crate::repo::stats::format_count;
+use crate::services::stats_charts::format_count;
 use crate::repo::settings::{
     format_stretch_multiplier, parse_stretch_multiplier, MAX_STRETCH_MULTIPLIER_TENTHS,
 };

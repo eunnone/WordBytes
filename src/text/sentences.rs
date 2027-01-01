@@ -127,6 +127,15 @@ fn is_decimal_point(chars: &[(usize, char)], index: usize) -> bool {
 /// Splits a paragraph into sentences. The boundary lies after the final
 /// punctuation (including closing quotation marks), never mid-sentence.
 pub fn split_sentences(paragraph: &str) -> Vec<String> {
+    split_sentence_ranges(paragraph)
+        .into_iter()
+        .map(|range| paragraph[range].to_string())
+        .collect()
+}
+
+/// Byte ranges of the sentences of a paragraph (trimmed), in order. The
+/// ranges slice exactly the strings [`split_sentences`] returns.
+pub fn split_sentence_ranges(paragraph: &str) -> Vec<std::ops::Range<usize>> {
     let chars: Vec<(usize, char)> = paragraph.char_indices().collect();
     let mut sentences = Vec::new();
     let mut start = 0usize;
@@ -157,9 +166,8 @@ pub fn split_sentences(paragraph: &str) -> Vec<String> {
         if boundary {
             let (byte_index, character) = chars[end_index];
             let end = byte_index + character.len_utf8();
-            let sentence = paragraph[start..end].trim();
-            if !sentence.is_empty() {
-                sentences.push(sentence.to_string());
+            if let Some(range) = trimmed_range(paragraph, start, end) {
+                sentences.push(range);
             }
             start = end;
         }
@@ -167,11 +175,26 @@ pub fn split_sentences(paragraph: &str) -> Vec<String> {
         index = end_index + 1;
     }
 
-    let rest = paragraph[start..].trim();
-    if !rest.is_empty() {
-        sentences.push(rest.to_string());
+    if let Some(range) = trimmed_range(paragraph, start, paragraph.len()) {
+        sentences.push(range);
     }
     sentences
+}
+
+/// The sub-range of `paragraph[start..end]` without surrounding whitespace,
+/// or `None` when only whitespace remains.
+fn trimmed_range(
+    paragraph: &str,
+    start: usize,
+    end: usize,
+) -> Option<std::ops::Range<usize>> {
+    let slice = &paragraph[start..end];
+    let trimmed = slice.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    let offset = slice.len() - slice.trim_start().len();
+    Some(start + offset..start + offset + trimmed.len())
 }
 
 // ---------------------------------------------------------------------------

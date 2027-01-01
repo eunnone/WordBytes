@@ -1,0 +1,389 @@
+/* =========================================================================
+   Vocabulary and Analyze: flat filters, quiet tables
+   ========================================================================= */
+
+.vocabulary-filters,
+.analyze-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6rem 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0 0 0.9rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.vocabulary-filters .inline-field {
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vocabulary-filters .inline-field input,
+.vocabulary-filters .inline-field select {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.vocabulary-filters .filter-actions {
+  align-items: center;
+  margin-left: auto;
+}
+
+.vocabulary-filters .filter-actions .button {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.8rem;
+  box-shadow: none;
+}
+
+.vocab-tabs {
+  display: flex;
+  gap: 1.1rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.vocab-tab {
+  min-height: 0;
+  margin-bottom: -1px;
+  padding: 0.45rem 0.1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.vocab-tab:hover {
+  color: var(--ink);
+}
+
+.vocab-tab.active {
+  border-bottom-color: var(--accent-strong);
+  background: transparent;
+  color: var(--accent-strong);
+}
+
+/* Study List scope switch: whole library vs. one book (former Analyze). */
+.study-scope-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0 1.1rem;
+  margin: 0 0 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.study-scope-switch .vocab-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.1rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Book scope sits in the same tab strip as "Whole library": matching type,
+   height and baseline, with a compact select rather than a full-size field. */
+.study-book-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  margin-bottom: -1px;
+  padding: 0;
+  border-bottom: 2px solid transparent;
+}
+
+.study-book-picker.active {
+  border-bottom-color: var(--accent-strong);
+}
+
+.study-book-label {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.study-book-picker.active .study-book-label {
+  color: var(--accent-strong);
+}
+
+.study-book-picker select {
+  width: auto;
+  min-width: 11rem;
+  max-width: min(22rem, calc(100vw - 8rem));
+  min-height: 2rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--field-bg);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.study-book-picker select:hover {
+  border-color: var(--line-strong);
+}
+
+.vocabulary-results-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.vocabulary-results-head .vocabulary-summary {
+  margin: 0;
+}
+
+.advanced-settings {
+  position: relative;
+  margin: 0 0 0 auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.advanced-settings > summary.advanced-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 0;
+  padding: 0.32rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  list-style: none;
+}
+
+.advanced-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.advanced-trigger::marker {
+  content: "";
+}
+
+.advanced-trigger .nav-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.advanced-settings > summary.advanced-trigger:hover,
+.advanced-settings[open] > summary.advanced-trigger {
+  border-color: var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.advanced-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.advanced-chevron {
+  font-size: 0.68rem;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.advanced-settings[open] .advanced-chevron {
+  transform: rotate(180deg);
+}
+
+.advanced-body {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: var(--z-popover);
+  display: grid;
+  gap: 0.65rem;
+  width: min(28rem, calc(100vw - 2.5rem));
+  max-height: calc(100dvh - var(--header-offset) - 4rem);
+  overflow: auto;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.advanced-warning {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.advanced-action {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+}
+
+
+
+.bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0 0 0.65rem;
+}
+
+.bulk-bar .inline-field {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.vocabulary-table,
+.analyze-table {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  box-shadow: none;
+}
+
+.vocabulary-table th,
+.analyze-table th {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.vocabulary-table td,
+.analyze-table td {
+  padding: 0.55rem 0.65rem;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.vocabulary-table tbody tr:hover,
+.analyze-table tbody tr:hover {
+  background: var(--surface);
+}
+
+.vocabulary-table .button.small,
+.analyze-table .button.small {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.vocabulary-table .button.small:hover,
+.analyze-table .button.small:hover {
+  border-color: var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.status-badge {
+  padding: 0.15rem 0.5rem;
+  border: 0;
+  box-shadow: none;
+  font-size: var(--text-2xs);
+}
+
+.analyze-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.analyze-bulk .button.small {
+  min-height: 2rem;
+  padding: 0.3rem 0.65rem;
+  box-shadow: none;
+}
+
+.analyze-actions form {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.analyze-actions .button.small {
+  min-height: 1.9rem;
+  padding: 0.2rem 0.5rem;
+  font-size: var(--text-2xs);
+}
+
+.analyze-word-cell {
+  white-space: normal;
+}
+
+.analyze-meaning {
+  color: var(--muted);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+}
+
+.pagination-links {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pagination-links-end {
+  justify-content: flex-end;
+}
+
+.pagination .button {
+  box-shadow: none;
+}
+

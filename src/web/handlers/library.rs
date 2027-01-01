@@ -6,7 +6,7 @@ use axum::Form;
 use serde::Deserialize;
 
 use crate::i18n::Lang;
-use crate::repo::stats::format_count;
+use crate::services::stats_charts::format_count;
 use crate::repo::{DifficultyRepo, TextDifficulty, TextRepo, TextSummary, TextWordStats};
 use crate::web::error::{render_with_lang as render, with_conn_lang, AppError};
 use crate::web::state::AppState;

@@ -1,3 +1,2 @@
-{% for paragraph in page.paragraphs %}
-<p>{% for span in paragraph %}{% include "partials/word_span.html" %}{% endfor %}</p>
+{% for para in page.paragraphs %}<{{ para.tag }} class="reader-para{% if !para.css_class.is_empty() %} {{ para.css_class }}{% endif %}">{% match para.marker %}{% when Some with (marker) %}<span class="reader-list-marker">{{ marker }}</span> {% when None %}{% endmatch %}{% for span in para.spans %}{% include "partials/word_span.html" %}{% endfor %}</{{ para.tag }}>
 {% endfor %}

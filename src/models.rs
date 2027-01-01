@@ -2,10 +2,6 @@
 
 use crate::i18n::Lang;
 
-/// CEFR difficulty levels live in the domain layer; re-exported here for
-/// existing `crate::models::DifficultyLevel` paths.
-pub use crate::domain::DifficultyLevel;
-
 /// Learning status of a vocabulary entry.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(i32)]

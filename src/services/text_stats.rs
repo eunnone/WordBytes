@@ -68,7 +68,7 @@ pub fn calculate_text_stats(
         known: counts[2],
         ignored: counts[3],
         likely_names: likely_names_excluded,
-        calculated_at: chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
+        calculated_at: crate::db::now_iso(),
     };
     texts.save_word_stats(text_id, &stats)?;
     Ok(Some(stats))
@@ -106,12 +106,10 @@ pub fn calculate_all_text_stats(conn: &mut rusqlite::Connection) -> Result<usize
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::Status;
     use crate::repo::TermRepo;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn counts_distinct_words_and_missing_terms_as_unknown() {

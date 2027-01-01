@@ -221,7 +221,7 @@ pub fn mark_known(conn: &mut Connection, scope: MarkKnownScope) -> Result<MarkKn
         }
     }
 
-    let now = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    let now = crate::db::now_iso();
     let update_sql = format!(
         "{cte} UPDATE terms
             SET status = {known}, updated_at = ?1
@@ -247,12 +247,10 @@ pub fn mark_known(conn: &mut Connection, scope: MarkKnownScope) -> Result<MarkKn
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::repo::TermRepo;
     use crate::services::import_text;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn returns_ranked_terms_in_order_and_skips_missing_ranks() {

@@ -116,11 +116,9 @@ pub fn separable_verb_hint(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::Status;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn verifies_regular_and_irregular_forms() {

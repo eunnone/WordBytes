@@ -188,12 +188,10 @@ fn dominant(counts: Option<&HashMap<Pos, i64>>) -> Option<Pos> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::Status;
     use crate::repo::TermRepo;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     fn seed(conn: &rusqlite::Connection, text: &str) -> i64 {
         TermRepo::new(conn)

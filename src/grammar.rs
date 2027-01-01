@@ -9,7 +9,7 @@ use std::sync::OnceLock;
 
 use serde::Deserialize;
 
-use crate::text::segment;
+use crate::text::tokenize_with_offsets;
 
 const CATALOG_JSON: &str = include_str!("../grammar_catalog.json");
 
@@ -182,21 +182,17 @@ fn fold_key(key: &str) -> String {
 }
 
 fn tokenize(sentence: &str) -> Vec<Token> {
-    let mut tokens = Vec::new();
-    let mut offset = 0usize;
-    for seg in segment(sentence) {
-        let len = seg.text.len();
-        if let Some(key) = seg.key {
-            tokens.push(Token {
+    tokenize_with_offsets(sentence)
+        .into_iter()
+        .filter_map(|token| {
+            token.key.map(|key| Token {
                 key: fold_key(&key),
-                text: seg.text.clone(),
-                start: offset,
-                end: offset + len,
-            });
-        }
-        offset += len;
-    }
-    tokens
+                text: token.text,
+                start: token.start,
+                end: token.end,
+            })
+        })
+        .collect()
 }
 
 // --------------------------------------------------------------- morphology

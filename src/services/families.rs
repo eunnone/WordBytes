@@ -446,11 +446,9 @@ pub fn normalize_families(conn: &rusqlite::Connection) -> Result<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::repo::TermRepo;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     fn seed(conn: &rusqlite::Connection, text: &str, status: Status) -> i64 {
         let repo = TermRepo::new(conn);

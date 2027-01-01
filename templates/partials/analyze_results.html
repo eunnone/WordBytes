@@ -48,16 +48,16 @@
         <td class="analyze-word-cell">
           <span class="analyze-status-dot {{ word.status_class }}" title="{{ word.status_label }}"></span>
           <button type="button" class="link-button analyze-word" hx-get="{{ word.panel_url }}" hx-target="#term-panel" hx-swap="innerHTML">{{ word.text }}</button>
-          {% call ui::rank_badge(word.frequency_rank, word.frequency_rank_class, word.frequency_rank_is_base, false, lang) %}
+          {% call ui::rank_badge(word.enrichment.frequency_rank, word.enrichment.frequency_rank_class, word.enrichment.frequency_rank_is_base, false, lang) %}
           {% if word.likely_name %}
           <span class="name-mark" title="{{ lang.pick("Likely name", "Wahrscheinlicher Name") }}">◆</span>
           {% endif %}
         </td>
         <td class="analyze-base">
-          {% if !word.base_panel_url.is_empty() %}<button type="button" class="link-button" hx-get="{{ word.base_panel_url }}" hx-target="#term-panel" hx-swap="innerHTML">{{ word.base_word }}</button>{% else %}–{% endif %}
+          {% if !word.enrichment.base_panel_url.is_empty() %}<button type="button" class="link-button" hx-get="{{ word.enrichment.base_panel_url }}" hx-target="#term-panel" hx-swap="innerHTML">{{ word.enrichment.base_word }}</button>{% else %}–{% endif %}
         </td>
         <td class="analyze-meaning">
-          {% call ui::meaning_cell(word.meaning, word.meaning_missing, word.meaning_inherited, false, false, word.lookup_url, word.text, lang) %}
+          {% call ui::meaning_cell(word.enrichment.meaning, word.enrichment.meaning_missing, word.enrichment.meaning_inherited, false, false, word.lookup_url, word.text, lang) %}
         </td>
         <td class="analyze-count">{{ word.hits }}×</td>
         <td class="analyze-actions">

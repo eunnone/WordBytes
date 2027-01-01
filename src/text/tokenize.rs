@@ -92,6 +92,42 @@ pub fn segment(text: &str) -> Vec<Segment> {
     segments
 }
 
+/// A segment together with its byte offsets in the original text.
+/// Shared by consumers that need positions (grammar matching) or token
+/// flags derived from the segment kind (separable-verb detection).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WordToken {
+    pub text: String,
+    pub kind: SegmentKind,
+    /// Normalized key; set only for learnable [`SegmentKind::Word`] tokens.
+    pub key: Option<String>,
+    /// Byte offset of the token start in the original text.
+    pub start: usize,
+    /// Byte offset just past the token end in the original text.
+    pub end: usize,
+}
+
+/// Segments the text and annotates each segment with its byte offsets.
+/// Concatenating all `text` fields yields exactly the input, and
+/// `&text[token.start..token.end] == token.text` for every token.
+pub fn tokenize_with_offsets(text: &str) -> Vec<WordToken> {
+    let mut offset = 0usize;
+    segment(text)
+        .into_iter()
+        .map(|seg| {
+            let start = offset;
+            offset += seg.text.len();
+            WordToken {
+                text: seg.text,
+                kind: seg.kind,
+                key: seg.key,
+                start,
+                end: offset,
+            }
+        })
+        .collect()
+}
+
 /// Returns the display forms of all learnable words in the text.
 pub fn word_tokens(text: &str) -> Vec<String> {
     segment(text)
@@ -196,6 +232,19 @@ mod tests {
         assert!(!is_single_word("z. B."));
         assert!(!is_single_word("zwei Wörter"));
         assert!(!is_single_word(""));
+    }
+
+    #[test]
+    fn tokenize_with_offsets_slices_back_to_the_input() {
+        let text = "Hallo, Welt! Straße 42";
+        for token in tokenize_with_offsets(text) {
+            assert_eq!(&text[token.start..token.end], token.text);
+        }
+        let keys: Vec<_> = tokenize_with_offsets(text)
+            .into_iter()
+            .filter_map(|token| token.key)
+            .collect();
+        assert_eq!(keys, vec!["hallo", "welt", "straße"]);
     }
 
     #[test]

@@ -37,6 +37,8 @@
       if (fontFamily && fontFamily !== "system") { root.setAttribute("data-reader-font", fontFamily); }
       var focus = pick("wordbytes.reader.focus", ["on", "off"]);
       if (focus === "on") { root.setAttribute("data-reader-focus", "on"); }
+      var bookFormats = pick("wordbytes.reader.formats", ["on", "off"]);
+      if (bookFormats === "off") { root.setAttribute("data-reader-formats", "off"); }
       var chaptersSidebar = pick("wordbytes.reader.chaptersSidebar", ["on", "off"]);
       if (chaptersSidebar === "on") { root.setAttribute("data-chapters-sidebar", "on"); }
       var readerMode = read("wordbytes.reader.mode");

@@ -39,7 +39,7 @@ impl<'a> HistoryRepo<'a> {
             .map(|(term_id, status)| (term_id, status.as_i32()))
             .collect::<Vec<_>>())
         .to_string();
-        let now = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+        let now = crate::db::now_iso();
         self.conn.execute(
             "INSERT INTO status_history (action, created_at, payload) VALUES (?1, ?2, ?3)",
             params![action, now, payload],

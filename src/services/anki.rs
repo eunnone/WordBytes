@@ -238,10 +238,8 @@ pub fn export_anki_bytes(rows: &[AnkiRow], format: AnkiFormat) -> Result<Vec<u8>
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn base_export_uses_article_meaning_and_tags() {

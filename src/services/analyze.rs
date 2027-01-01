@@ -201,14 +201,7 @@ pub struct AnalyzeWord {
     pub status: Status,
     pub status_class: String,
     pub status_label: String,
-    pub frequency_rank: Option<i64>,
-    pub frequency_rank_is_base: bool,
-    pub frequency_rank_class: String,
-    pub base_word: String,
-    pub base_panel_url: String,
-    pub meaning: String,
-    pub meaning_inherited: bool,
-    pub meaning_missing: bool,
+    pub(crate) enrichment: row_view::RowEnrichment,
     pub lookup_url: String,
     pub likely_name: bool,
     pub panel_url: String,
@@ -324,14 +317,7 @@ pub fn analyze_book(
                     status,
                     status_class: status.css_class().to_string(),
                     status_label: String::new(),
-                    frequency_rank: enrichment.frequency_rank,
-                    frequency_rank_is_base: enrichment.frequency_rank_is_base,
-                    frequency_rank_class: enrichment.frequency_rank_class,
-                    base_word: enrichment.base_word,
-                    base_panel_url: enrichment.base_panel_url,
-                    meaning: enrichment.meaning,
-                    meaning_inherited: enrichment.meaning_inherited,
-                    meaning_missing: enrichment.meaning_missing,
+                    enrichment,
                     lookup_url: String::new(),
                     likely_name,
                     panel_url: row_view::panel_url_existing(term.id, Some(text_id)),
@@ -346,14 +332,7 @@ pub fn analyze_book(
                 status,
                 status_class: status.css_class().to_string(),
                 status_label: String::new(),
-                frequency_rank: None,
-                frequency_rank_is_base: false,
-                frequency_rank_class: String::new(),
-                base_word: String::new(),
-                base_panel_url: String::new(),
-                meaning: row_view::MISSING_MEANING.to_string(),
-                meaning_inherited: false,
-                meaning_missing: true,
+                enrichment: row_view::RowEnrichment::missing(),
                 lookup_url: String::new(),
                 likely_name,
             },
@@ -378,7 +357,7 @@ pub fn analyze_book(
                 }
             }
             AnalyzeSort::Base => {
-                ordering_empty_last(&left.base_word, &right.base_word, sort.descending)
+                ordering_empty_last(&left.enrichment.base_word, &right.enrichment.base_word, sort.descending)
             }
             AnalyzeSort::Meaning => ordering_empty_last(
                 &meaning_sort_value(left),
@@ -422,16 +401,17 @@ fn ordering_empty_last(left: &str, right: &str, descending: bool) -> Ordering {
 }
 
 fn meaning_sort_value(word: &AnalyzeWord) -> String {
-    if word.meaning == "–" {
+    if word.enrichment.meaning == "–" {
         String::new()
     } else {
-        word.meaning.clone()
+        word.enrichment.meaning.clone()
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::ParentSource;
     use crate::services::{families, import_text};
 
@@ -454,9 +434,6 @@ mod tests {
         assert!(AnalyzeSortSpec::parse(Some("word"), Some("desc")).descending);
     }
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn legacy_text_without_token_counts_is_backfilled_on_analyze() {
@@ -661,21 +638,21 @@ mod tests {
             .iter()
             .find(|word| word.key == "haus")
             .unwrap();
-        assert_eq!(haus_word.frequency_rank, Some(10));
-        assert!(!haus_word.frequency_rank_is_base);
-        assert!(haus_word.base_word.is_empty());
-        assert_eq!(haus_word.meaning, "house");
-        assert!(!haus_word.meaning_inherited);
+        assert_eq!(haus_word.enrichment.frequency_rank, Some(10));
+        assert!(!haus_word.enrichment.frequency_rank_is_base);
+        assert!(haus_word.enrichment.base_word.is_empty());
+        assert_eq!(haus_word.enrichment.meaning, "house");
+        assert!(!haus_word.enrichment.meaning_inherited);
         let haeuser_word = analysis
             .words
             .iter()
             .find(|word| word.key == "häuser")
             .unwrap();
-        assert_eq!(haeuser_word.frequency_rank, Some(10));
-        assert!(haeuser_word.frequency_rank_is_base);
-        assert_eq!(haeuser_word.base_word, "Haus");
-        assert!(haeuser_word.base_panel_url.contains("/panel"));
-        assert_eq!(haeuser_word.meaning, "house");
-        assert!(haeuser_word.meaning_inherited);
+        assert_eq!(haeuser_word.enrichment.frequency_rank, Some(10));
+        assert!(haeuser_word.enrichment.frequency_rank_is_base);
+        assert_eq!(haeuser_word.enrichment.base_word, "Haus");
+        assert!(haeuser_word.enrichment.base_panel_url.contains("/panel"));
+        assert_eq!(haeuser_word.enrichment.meaning, "house");
+        assert!(haeuser_word.enrichment.meaning_inherited);
     }
 }

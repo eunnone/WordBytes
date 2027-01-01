@@ -14,7 +14,7 @@ use crate::services::dictionary;
 use crate::services::{PanelTarget, TermPanelView};
 use crate::text::{normalize_key, normalize_text};
 use crate::web::error::{render_with_lang as render, with_conn_lang, AppError};
-use crate::web::forms::{parse_frequency_rank, parse_status};
+use crate::web::forms::{parse_frequency_rank, parse_status, PanelContext};
 use crate::web::state::AppState;
 use crate::web::views::{CompoundHoverTemplate, QuickLookupTemplate, TermPanelTemplate};
 
@@ -91,17 +91,7 @@ pub struct ParentForm {
 }
 
 /// Hidden context for forms that only need to preserve the panel mode.
-#[derive(Debug, Deserialize)]
-pub struct PanelContextForm {
-    #[serde(default)]
-    pub context: String,
-    #[serde(default)]
-    pub text_id: Option<i64>,
-    #[serde(default)]
-    pub sentence: String,
-    #[serde(default)]
-    pub sentence_index: Option<usize>,
-}
+pub type PanelContextForm = PanelContext;
 
 /// Response for the status change via keyboard shortcut.
 #[derive(Debug, Serialize)]
@@ -868,10 +858,12 @@ pub async fn detach_term_parent(
     Form(form): Form<PanelContextForm>,
 ) -> Result<Response, AppError> {
     let lang = state.lang();
-    let context = form.context;
-    let text_id = form.text_id;
-    let sentence = form.sentence;
-    let sentence_index = form.sentence_index;
+    let PanelContext {
+        context,
+        text_id,
+        sentence,
+        sentence_index,
+    } = form;
     let panel = with_conn_lang(&state, lang, move |conn| {
         let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let conn = &tx;

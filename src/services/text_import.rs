@@ -6,13 +6,15 @@ use anyhow::Context;
 
 use crate::repo::TextRepo;
 use crate::services::epub::EpubBook;
-use crate::text::{split_sentences, word_tokens};
+use crate::text::{split_sentence_ranges, split_sentences, word_tokens, BlockKind, StyledText};
 
 /// A fully split page before it is stored.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PageDraft {
     pub content: String,
     pub word_count: i64,
+    /// Formatting sidecar payload for `content`; `None` for plain pages.
+    pub formats: Option<String>,
 }
 
 /// Result of a text import.
@@ -61,6 +63,97 @@ pub fn split_into_pages(text: &str, target_words: usize) -> Vec<PageDraft> {
     pages
 }
 
+/// Splits styled text into sentence-aligned pages, carrying formatting runs
+/// and block kinds along. Paragraphs are the blank-line-separated blocks the
+/// producer already normalized, so no line heuristics run here. The plain
+/// text of the result matches what the reader tokenizes; runs are rebased
+/// per page and clamped at sentence/page boundaries.
+pub fn split_into_pages_styled(styled: &StyledText, target_words: usize) -> Vec<PageDraft> {
+    struct Sentence {
+        paragraph: usize,
+        kind: BlockKind,
+        range: std::ops::Range<usize>,
+    }
+
+    let mut sentences: Vec<Sentence> = Vec::new();
+    for (paragraph_index, paragraph_range) in styled.paragraph_ranges().into_iter().enumerate() {
+        let kind = styled.kind_for_paragraph(paragraph_index);
+        let text = &styled.text[paragraph_range.start..paragraph_range.end];
+        for range in split_sentence_ranges(text) {
+            sentences.push(Sentence {
+                paragraph: paragraph_index,
+                kind,
+                range: paragraph_range.start + range.start
+                    ..paragraph_range.start + range.end,
+            });
+        }
+    }
+
+    fn render_page(styled: &StyledText, page: &[Sentence]) -> PageDraft {
+        let mut out = StyledText::plain("");
+        let mut last_paragraph: Option<usize> = None;
+        let mut local_paragraph = 0usize;
+        for sentence in page {
+            let piece = styled.slice(sentence.range.clone());
+            let new_paragraph = last_paragraph != Some(sentence.paragraph);
+            if new_paragraph {
+                if !out.text.is_empty() {
+                    out.text.push_str("\n\n");
+                    local_paragraph += 1;
+                }
+                if sentence.kind != BlockKind::Normal {
+                    out.blocks.push(crate::text::BlockMark {
+                        paragraph: local_paragraph,
+                        kind: sentence.kind,
+                    });
+                }
+            } else if !out.text.is_empty() {
+                out.text.push(if sentence.kind == BlockKind::CodeBlock {
+                    '\n'
+                } else {
+                    ' '
+                });
+            }
+            let base = out.text.len();
+            out.text.push_str(&piece.text);
+            for run in piece.runs {
+                out.runs.push(crate::text::FormatRun {
+                    start: base + run.start,
+                    end: base + run.end,
+                    flags: run.flags,
+                });
+            }
+            last_paragraph = Some(sentence.paragraph);
+        }
+        out.normalize_runs();
+        let word_count = word_tokens(&out.text).len() as i64;
+        PageDraft {
+            formats: out.to_payload(),
+            content: out.text,
+            word_count,
+        }
+    }
+
+    let mut pages = Vec::new();
+    let mut current: Vec<Sentence> = Vec::new();
+    let mut current_words = 0usize;
+    for sentence in sentences {
+        // Scene breaks carry no words but must land on a page.
+        let sentence_words = word_tokens(&styled.text[sentence.range.clone()]).len();
+        if !current.is_empty() && current_words + sentence_words > target_words {
+            pages.push(render_page(styled, &current));
+            current.clear();
+            current_words = 0;
+        }
+        current_words += sentence_words;
+        current.push(sentence);
+    }
+    if !current.is_empty() {
+        pages.push(render_page(styled, &current));
+    }
+    pages
+}
+
 /// Counts learnable tokens per key over page drafts: (key, first display
 /// form, hits). This is the persisted index that Analyze, status bars,
 /// and difficulty read instead of re-segmenting whole books.
@@ -98,6 +191,7 @@ pub fn ensure_token_counts(
         .map(|content| PageDraft {
             content,
             word_count: 0,
+            formats: None,
         })
         .collect();
     let counts = token_counts_for_drafts(&drafts);
@@ -134,6 +228,7 @@ pub fn update_page_text(
         .map(|page_content| PageDraft {
             content: page_content,
             word_count: 0,
+            formats: None,
         })
         .collect();
     let counts = token_counts_for_drafts(&drafts);
@@ -187,13 +282,22 @@ pub fn import_epub(
     book: &EpubBook,
     target_words: usize,
 ) -> crate::services::ServiceResult<ImportSummary> {
-    let mut chapters: Vec<(String, Vec<(String, i64)>)> = Vec::new();
+    let mut chapters: Vec<(String, Vec<(String, i64, Option<String>)>)> = Vec::new();
     let mut page_total = 0i64;
     let mut word_total = 0i64;
     let mut merged_counts: HashMap<String, (String, i64)> = HashMap::new();
 
     for chapter in &book.chapters {
-        let drafts = split_into_pages(&chapter.content, target_words);
+        let styled = chapter
+            .formats
+            .as_deref()
+            .map(|payload| StyledText::from_payload(chapter.content.clone(), payload));
+        let drafts = match &styled {
+            Some(styled) if !styled.is_plain() => {
+                split_into_pages_styled(styled, target_words)
+            }
+            _ => split_into_pages(&chapter.content, target_words),
+        };
         if drafts.is_empty() {
             continue;
         }
@@ -205,7 +309,7 @@ pub fn import_epub(
         }
         let pages = drafts
             .into_iter()
-            .map(|draft| (draft.content, draft.word_count))
+            .map(|draft| (draft.content, draft.word_count, draft.formats))
             .collect();
         chapters.push((chapter.title.clone(), pages));
     }
@@ -216,7 +320,7 @@ pub fn import_epub(
 
     let tx = conn.transaction().map_err(crate::db::DbError::from)?;
     let text_id = TextRepo::new(&tx)
-        .create_with_chapters(title, "epub", &chapters)
+        .create_with_chapters_fmt(title, "epub", &chapters)
         .context("Das EPUB konnte nicht gespeichert werden.")?;
     let token_counts: Vec<(String, String, i64)> = merged_counts
         .into_iter()
@@ -247,6 +351,9 @@ pub fn import_parsed(
     if source_kind == "epub" {
         return import_epub(conn, title, parsed, target_words);
     }
+    if source_kind == "md" {
+        return import_styled(conn, title, parsed, target_words);
+    }
     let content = parsed
         .chapters
         .iter()
@@ -254,6 +361,53 @@ pub fn import_parsed(
         .collect::<Vec<_>>()
         .join("\n\n");
     import_text(conn, title, &content, target_words)
+}
+
+/// Imports Markdown as a single styled stream (no chapter rows): chapter
+/// payloads are concatenated paragraph-wise, then paginated with formatting.
+fn import_styled(
+    conn: &mut rusqlite::Connection,
+    title: &str,
+    parsed: &EpubBook,
+    target_words: usize,
+) -> crate::services::ServiceResult<ImportSummary> {
+    let pieces: Vec<StyledText> = parsed
+        .chapters
+        .iter()
+        .map(|chapter| match &chapter.formats {
+            Some(payload) => StyledText::from_payload(chapter.content.clone(), payload),
+            None => StyledText::plain(chapter.content.clone()),
+        })
+        .collect();
+    let styled = StyledText::concat(&pieces);
+    if styled.text.trim().is_empty() {
+        return Err(anyhow::anyhow!("Der Text ist leer.").into());
+    }
+    let drafts = split_into_pages_styled(&styled, target_words);
+    let pages: Vec<(String, i64, Option<String>)> = drafts
+        .iter()
+        .map(|draft| {
+            (
+                draft.content.clone(),
+                draft.word_count,
+                draft.formats.clone(),
+            )
+        })
+        .collect();
+    let token_counts = token_counts_for_drafts(&drafts);
+    let words: i64 = drafts.iter().map(|draft| draft.word_count).sum();
+    let page_count = drafts.len() as i64;
+    let tx = conn.transaction().map_err(crate::db::DbError::from)?;
+    let text_id = TextRepo::new(&tx).create_with_pages_fmt(title, "md", &pages)?;
+    TextRepo::new(&tx).replace_token_counts(text_id, &token_counts)?;
+    crate::services::library_stats::mark_text_dirty(&tx, text_id, true, true)?;
+    tx.commit()?;
+    Ok(ImportSummary {
+        text_id,
+        pages: page_count,
+        words,
+        chapters: 0,
+    })
 }
 
 /// Separates paragraphs and resolves soft line breaks.
@@ -404,18 +558,17 @@ fn render_page(sentences: &[(usize, String)]) -> PageDraft {
     PageDraft {
         content,
         word_count,
+        formats: None,
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::Status;
     use crate::repo::{TermRepo, TextRepo};
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn split_preserves_paragraphs_and_respects_target() {
@@ -561,10 +714,12 @@ mod tests {
                 EpubChapter {
                     title: "Eins".to_string(),
                     content: "Eins zwei drei. Vier fünf sechs.".to_string(),
+                    formats: None,
                 },
                 EpubChapter {
                     title: "Zwei".to_string(),
                     content: "Sieben acht neun.".to_string(),
+                    formats: None,
                 },
             ],
         };

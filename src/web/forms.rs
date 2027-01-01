@@ -5,7 +5,30 @@
 //! parsed manually because repeated fields such as
 //! `term_ids=1&term_ids=2` must collect into a `Vec`.
 
+use serde::Deserialize;
+
 use crate::models::Status;
+
+/// Hidden panel context shared by the reader-panel forms and queries:
+/// where the panel was opened from, in which text, and the clicked
+/// sentence (with the clicked token's index inside it), so actions can
+/// rebuild the panel in the same surroundings.
+///
+/// The JSON extension API flattens this into its request DTOs. The
+/// urlencoded reader-panel forms cannot: axum's `Form`/`Query`
+/// (`serde_urlencoded`) cannot deserialize flattened non-string fields,
+/// so those structs keep flat copies of the same fields instead.
+#[derive(Debug, Default, Deserialize)]
+pub struct PanelContext {
+    #[serde(default)]
+    pub context: String,
+    #[serde(default)]
+    pub text_id: Option<i64>,
+    #[serde(default)]
+    pub sentence: String,
+    #[serde(default)]
+    pub sentence_index: Option<usize>,
+}
 
 /// Reads a status value from a form; invalid values yield `Unknown`.
 pub fn parse_status(value: i32) -> Status {

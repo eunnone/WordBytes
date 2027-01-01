@@ -206,6 +206,120 @@ async fn health() -> &'static str {
     "ok"
 }
 
+/// `app.css` assembled from its banner-section parts in
+/// `static/css_parts/` (cascade order unchanged — see that directory's
+/// README).
+const APP_CSS: &str = concat!(
+    include_str!("../../static/css_parts/01-header.css"),
+    include_str!("../../static/css_parts/02-design-tokens.css"),
+    include_str!("../../static/css_parts/03-states-responsive-adjustments.css"),
+    include_str!("../../static/css_parts/04-fonts-self-hosted.css"),
+    include_str!("../../static/css_parts/05-shared-primitives-used.css"),
+    include_str!("../../static/css_parts/06-reader-calm-reading.css"),
+    include_str!("../../static/css_parts/07-library-quiet-list.css"),
+    include_str!("../../static/css_parts/08-vocabulary-and-analyze.css"),
+    include_str!("../../static/css_parts/09-settings-flat-rows.css"),
+    include_str!("../../static/css_parts/10-statistics-flat-summary.css"),
+    include_str!("../../static/css_parts/11-forms-and-remaining.css"),
+    include_str!("../../static/css_parts/12-lab-experimental-study.css"),
+    include_str!("../../static/css_parts/13-responsive-print-and.css"),
+    include_str!("../../static/css_parts/14-narrow-screens-final.css"),
+    include_str!("../../static/css_parts/15-player-session-only.css"),
+);
+
+/// `app.js` assembled from its feature parts in `static/app_parts/`
+/// (contiguous slices of one IIFE — see that directory's README).
+const APP_JS: &str = concat!(
+    include_str!("../../static/app_parts/01-core.js"),
+    include_str!("../../static/app_parts/02-nav-library.js"),
+    include_str!("../../static/app_parts/03-help.js"),
+    include_str!("../../static/app_parts/04-term-updates.js"),
+    include_str!("../../static/app_parts/05-quick-lookup.js"),
+    include_str!("../../static/app_parts/06-undo-panel.js"),
+    include_str!("../../static/app_parts/07-chapters-reader.js"),
+    include_str!("../../static/app_parts/08-vocabulary.js"),
+    include_str!("../../static/app_parts/09-analyze-settings.js"),
+    include_str!("../../static/app_parts/10-frequency-review.js"),
+    include_str!("../../static/app_parts/11-import-scan.js"),
+    include_str!("../../static/app_parts/12-reader-continuous.js"),
+    include_str!("../../static/app_parts/13-pagejump-misc.js"),
+    include_str!("../../static/app_parts/14-stats.js"),
+);
+
+/// Embedded static assets: (URL path, content type, bytes).
+const STATIC_ASSETS: &[(&str, &str, &[u8])] = &[
+    (
+        "app.css",
+        "text/css; charset=utf-8",
+        APP_CSS.as_bytes(),
+    ),
+    (
+        "app.js",
+        "text/javascript; charset=utf-8",
+        APP_JS.as_bytes(),
+    ),
+    (
+        "player.js",
+        "text/javascript; charset=utf-8",
+        include_bytes!("../../static/player.js"),
+    ),
+    (
+        "htmx.min.js",
+        "text/javascript; charset=utf-8",
+        include_bytes!("../../static/htmx.min.js"),
+    ),
+    (
+        "fonts/atkinson-hyperlegible-400-italic.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/atkinson-hyperlegible-400-italic.woff2"),
+    ),
+    (
+        "fonts/atkinson-hyperlegible-700-italic.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/atkinson-hyperlegible-700-italic.woff2"),
+    ),
+    (
+        "fonts/atkinson-hyperlegible-400-normal.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/atkinson-hyperlegible-400-normal.woff2"),
+    ),
+    (
+        "fonts/atkinson-hyperlegible-700-normal.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/atkinson-hyperlegible-700-normal.woff2"),
+    ),
+    (
+        "fonts/literata-400-italic.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/literata-400-italic.woff2"),
+    ),
+    (
+        "fonts/literata-400-normal.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/literata-400-normal.woff2"),
+    ),
+    (
+        "fonts/lora-400-italic.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/lora-400-italic.woff2"),
+    ),
+    (
+        "fonts/lora-400-normal.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/lora-400-normal.woff2"),
+    ),
+    (
+        "fonts/merriweather-400-italic.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/merriweather-400-italic.woff2"),
+    ),
+    (
+        "fonts/merriweather-400-normal.woff2",
+        "font/woff2",
+        include_bytes!("../../static/fonts/merriweather-400-normal.woff2"),
+    ),
+];
+
 /// Serves the static files embedded in the binary.
 ///
 /// Embedding makes the server independent of the working directory: even a
@@ -217,70 +331,15 @@ async fn static_asset(
     request_headers: HeaderMap,
 ) -> Response {
     let lang = state.lang();
-    let (body, content_type): (&'static [u8], &'static str) = match path.as_str() {
-        "app.css" => (
-            include_bytes!("../../static/app.css"),
-            "text/css; charset=utf-8",
-        ),
-        "app.js" => (
-            include_bytes!("../../static/app.js"),
-            "text/javascript; charset=utf-8",
-        ),
-        "player.js" => (
-            include_bytes!("../../static/player.js"),
-            "text/javascript; charset=utf-8",
-        ),
-        "htmx.min.js" => (
-            include_bytes!("../../static/htmx.min.js"),
-            "text/javascript; charset=utf-8",
-        ),
-        "fonts/atkinson-hyperlegible-400-italic.woff2" => (
-            include_bytes!("../../static/fonts/atkinson-hyperlegible-400-italic.woff2"),
-            "font/woff2",
-        ),
-        "fonts/atkinson-hyperlegible-700-italic.woff2" => (
-            include_bytes!("../../static/fonts/atkinson-hyperlegible-700-italic.woff2"),
-            "font/woff2",
-        ),
-        "fonts/atkinson-hyperlegible-400-normal.woff2" => (
-            include_bytes!("../../static/fonts/atkinson-hyperlegible-400-normal.woff2"),
-            "font/woff2",
-        ),
-        "fonts/atkinson-hyperlegible-700-normal.woff2" => (
-            include_bytes!("../../static/fonts/atkinson-hyperlegible-700-normal.woff2"),
-            "font/woff2",
-        ),
-        "fonts/literata-400-italic.woff2" => (
-            include_bytes!("../../static/fonts/literata-400-italic.woff2"),
-            "font/woff2",
-        ),
-        "fonts/literata-400-normal.woff2" => (
-            include_bytes!("../../static/fonts/literata-400-normal.woff2"),
-            "font/woff2",
-        ),
-        "fonts/lora-400-italic.woff2" => (
-            include_bytes!("../../static/fonts/lora-400-italic.woff2"),
-            "font/woff2",
-        ),
-        "fonts/lora-400-normal.woff2" => (
-            include_bytes!("../../static/fonts/lora-400-normal.woff2"),
-            "font/woff2",
-        ),
-        "fonts/merriweather-400-italic.woff2" => (
-            include_bytes!("../../static/fonts/merriweather-400-italic.woff2"),
-            "font/woff2",
-        ),
-        "fonts/merriweather-400-normal.woff2" => (
-            include_bytes!("../../static/fonts/merriweather-400-normal.woff2"),
-            "font/woff2",
-        ),
-        _ => {
-            return AppError::not_found(
-                lang,
-                lang.pick("This file does not exist.", "Diese Datei gibt es nicht."),
-            )
-            .into_response()
-        }
+    let Some(&(_, content_type, body)) = STATIC_ASSETS
+        .iter()
+        .find(|&&(asset_path, _, _)| asset_path == path.as_str())
+    else {
+        return AppError::not_found(
+            lang,
+            lang.pick("This file does not exist.", "Diese Datei gibt es nicht."),
+        )
+        .into_response();
     };
 
     let etag = format!("\"{}\"", crate::text::stable_hash_hex(body));

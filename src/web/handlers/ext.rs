@@ -29,7 +29,7 @@ use crate::services::subtitles::SubtitleCue;
 use crate::services::{build_player_cues, quick_lookup, QuickLookupView, WordSpan};
 use crate::text::{normalize_key, normalize_text};
 use crate::web::error::{with_conn_lang, AppError};
-use crate::web::forms::parse_status;
+use crate::web::forms::{parse_status, PanelContext};
 use crate::web::handlers::reader_panel::{link_error_message, QuickStatusForm};
 use crate::web::state::AppState;
 
@@ -342,10 +342,8 @@ pub struct ExtPanelQuery {
     pub key: String,
     #[serde(default)]
     pub text: String,
-    #[serde(default)]
-    pub sentence: String,
-    #[serde(default)]
-    pub sentence_index: Option<usize>,
+    #[serde(default, flatten)]
+    pub panel_context: PanelContext,
 }
 
 fn ext_panel_from(state: &AppState, mut panel: TermPanelView, lang: Lang) -> ExtPanel {
@@ -366,8 +364,8 @@ pub async fn panel(
         return Err(AppError::bad_request(lang, lang.pick("Missing word.", "Wort fehlt.")));
     }
     let text = normalize_text(&query.text);
-    let sentence = query.sentence.trim().to_string();
-    let sentence_index = query.sentence_index;
+    let sentence = query.panel_context.sentence.trim().to_string();
+    let sentence_index = query.panel_context.sentence_index;
     let panel = with_conn_lang(&state, lang, move |conn| {
         build_panel(
             conn,
@@ -401,8 +399,8 @@ pub async fn quick_lookup_ext(
         return Err(AppError::bad_request(lang, lang.pick("Missing word.", "Wort fehlt.")));
     }
     let text = normalize_text(&query.text);
-    let sentence = query.sentence.trim().to_string();
-    let sentence_index = query.sentence_index;
+    let sentence = query.panel_context.sentence.trim().to_string();
+    let sentence_index = query.panel_context.sentence_index;
     let mut lookup = with_conn_lang(&state, lang, move |conn| {
         quick_lookup(conn, &key, &text, lang, &sentence, sentence_index, None)
     })
@@ -425,10 +423,8 @@ pub struct ExtNewTerm {
     pub status: i32,
     #[serde(default)]
     pub parent: String,
-    #[serde(default)]
-    pub sentence: String,
-    #[serde(default)]
-    pub sentence_index: Option<usize>,
+    #[serde(default, flatten)]
+    pub panel_context: PanelContext,
 }
 
 /// Creates a vocabulary entry from the extension panel; returns the panel.
@@ -454,8 +450,8 @@ pub async fn create_term_ext(
     let example = form.example_sentence.trim().to_string();
     let parent = form.parent.trim().to_string();
     let pos_key = crate::repo::terms::normalize_pos_key(form.pos.as_deref().unwrap_or(""));
-    let sentence = form.sentence.clone();
-    let sentence_index = form.sentence_index;
+    let sentence = form.panel_context.sentence.clone();
+    let sentence_index = form.panel_context.sentence_index;
     let panel = with_conn_lang(&state, lang, move |conn| {
         let repo = TermRepo::new(conn);
         repo.upsert_seed_pos(&display, &pos_key, &meaning, &example, None, status, &[])?;
@@ -493,10 +489,8 @@ pub struct ExtTermUpdate {
     pub pos: Option<String>,
     #[serde(default)]
     pub status: i32,
-    #[serde(default)]
-    pub sentence: String,
-    #[serde(default)]
-    pub sentence_index: Option<usize>,
+    #[serde(default, flatten)]
+    pub panel_context: PanelContext,
 }
 
 /// Saves meaning/example/status of an existing entry; returns the panel.
@@ -507,8 +501,8 @@ pub async fn update_term_ext(
     Json(form): Json<ExtTermUpdate>,
 ) -> Result<Json<ExtPanel>, AppError> {
     let lang = state.lang();
-    let sentence = form.sentence.clone();
-    let sentence_index = form.sentence_index;
+    let sentence = form.panel_context.sentence.clone();
+    let sentence_index = form.panel_context.sentence_index;
     let panel = with_conn_lang(&state, lang, move |conn| {
         let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let repo = TermRepo::new(&tx);

@@ -8,7 +8,9 @@ use anyhow::Result;
 
 use crate::models::{Status, Term};
 use crate::repo::{LemmaRepo, TermRepo, TextRepo};
-use crate::text::{segment, Segment, SegmentKind};
+use crate::text::{
+    format_class, segment, BlockKind, FormatRun, Segment, SegmentKind, StyledText,
+};
 
 /// A renderable piece of a page: word or unchanged text.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -35,6 +37,94 @@ pub struct WordSpan {
     /// word's rank for a linked form) lies within the violet next-words band.
     /// CSS only colours unknown words, so status changes keep working.
     pub in_stretch_band: bool,
+    /// CSS classes for the source formatting of this span (`fmt-bold`, …);
+    /// empty when the source text is unformatted.
+    pub format_class: String,
+}
+
+/// One paragraph of a reader page with its semantic block kind resolved to
+/// rendering form. Derefs to its word spans for the existing call sites.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ParagraphView {
+    /// HTML tag to render (`p`, `h2`, `blockquote`, `pre`, …).
+    pub tag: String,
+    /// Extra CSS class for the block kind; empty for normal paragraphs.
+    pub css_class: String,
+    /// List marker (`•`, `3.`) or scene-break marker (`* * *`).
+    pub marker: Option<String>,
+    pub spans: Vec<WordSpan>,
+}
+
+impl ParagraphView {
+    fn new(kind: BlockKind, spans: Vec<WordSpan>) -> Self {
+        match kind {
+            BlockKind::Normal => ParagraphView {
+                tag: "p".to_string(),
+                css_class: String::new(),
+                marker: None,
+                spans,
+            },
+            BlockKind::Heading(level) => ParagraphView {
+                tag: format!("h{}", level.clamp(1, 6)),
+                css_class: format!("reader-heading-{}", level.clamp(1, 6)),
+                marker: None,
+                spans,
+            },
+            BlockKind::Blockquote => ParagraphView {
+                tag: "blockquote".to_string(),
+                css_class: "reader-blockquote".to_string(),
+                marker: None,
+                spans,
+            },
+            BlockKind::ListItem {
+                ordered,
+                number,
+                depth,
+            } => ParagraphView {
+                tag: "p".to_string(),
+                css_class: format!(
+                    "reader-list-item{} reader-list-depth-{}",
+                    if ordered { " reader-list-ordered" } else { "" },
+                    depth.min(3)
+                ),
+                marker: Some(if ordered {
+                    format!("{}.", number.max(1))
+                } else {
+                    "•".to_string()
+                }),
+                spans,
+            },
+            BlockKind::CodeBlock => ParagraphView {
+                tag: "pre".to_string(),
+                css_class: "reader-code-block".to_string(),
+                marker: None,
+                spans,
+            },
+            BlockKind::SceneBreak => ParagraphView {
+                tag: "div".to_string(),
+                css_class: "reader-scene-break".to_string(),
+                marker: Some("* * *".to_string()),
+                spans: Vec::new(),
+            },
+        }
+    }
+}
+
+impl std::ops::Deref for ParagraphView {
+    type Target = [WordSpan];
+
+    fn deref(&self) -> &[WordSpan] {
+        &self.spans
+    }
+}
+
+impl<'a> IntoIterator for &'a ParagraphView {
+    type Item = &'a WordSpan;
+    type IntoIter = std::slice::Iter<'a, WordSpan>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.spans.iter()
+    }
 }
 
 /// A chapter link shown in the reader.
@@ -55,7 +145,7 @@ pub struct ReaderPage {
     /// Stored last-read page at the time this page was loaded.
     pub current_page: i64,
     pub page_count: i64,
-    pub paragraphs: Vec<Vec<WordSpan>>,
+    pub paragraphs: Vec<ParagraphView>,
     pub prev_page: Option<i64>,
     pub next_page: Option<i64>,
     pub read_at: Option<String>,
@@ -121,6 +211,16 @@ pub fn load_reader_page(
     // panel. Words that do have a row keep their real status color.
     let likely_names = LemmaRepo::new(conn).likely_name_surfaces(text_id)?;
 
+    let styled_page = page
+        .formats
+        .as_deref()
+        .map(|payload| StyledText::from_payload(page.content.clone(), payload));
+    let fmt_runs: Vec<FormatRun> = styled_page
+        .as_ref()
+        .map(|styled| styled.runs.clone())
+        .unwrap_or_default();
+    let paragraph_ranges = StyledText::plain(page.content.clone()).paragraph_ranges();
+
     let context = ParagraphContext {
         terms: &span_terms.terms,
         pos_hints: &pos_hints,
@@ -130,10 +230,22 @@ pub fn load_reader_page(
         stretch_limit: span_terms.stretch_limit,
         context: "reader",
         text_id: Some(text_id),
+        fmt_runs: &fmt_runs,
     };
     let paragraphs = paragraphs
         .into_iter()
-        .map(|paragraph| build_paragraph(paragraph, &context))
+        .enumerate()
+        .map(|(index, paragraph)| {
+            let kind = styled_page
+                .as_ref()
+                .map(|styled| styled.kind_for_paragraph(index))
+                .unwrap_or_default();
+            let offset = paragraph_ranges
+                .get(index)
+                .map(|range| range.start)
+                .unwrap_or(0);
+            ParagraphView::new(kind, build_paragraph(paragraph, &context, offset))
+        })
         .collect();
 
     let prev_page = (page.page_number > 1).then(|| page.page_number - 1);
@@ -262,7 +374,7 @@ pub(crate) fn load_span_terms(
     // solid violet underline. The multiplier is stored in tenths so decimal
     // values like 1.5 stay exact; 0 turns the band off.
     let stretch_multiplier_tenths =
-        crate::repo::settings::get_reader_stretch_multiplier_tenths(conn)?;
+        crate::repo::SettingsRepo::new(conn).get_reader_stretch_multiplier_tenths()?;
     let stretch_limit = if stretch_multiplier_tenths == 0 {
         0
     } else {
@@ -290,14 +402,21 @@ pub(crate) struct ParagraphContext<'a> {
     pub(crate) stretch_limit: i64,
     pub(crate) context: &'a str,
     pub(crate) text_id: Option<i64>,
+    /// Source formatting runs over the whole page text. Empty for cues and
+    /// plain pages.
+    pub(crate) fmt_runs: &'a [FormatRun],
 }
 
 /// Builds all spans of a paragraph and attaches its sentence to each word.
+/// `fmt_offset` is the paragraph's byte offset inside the page text the
+/// context's formatting runs refer to (0 for cue lines).
 pub(crate) fn build_paragraph(
     segments: Vec<Segment>,
     ctx: &ParagraphContext<'_>,
+    fmt_offset: usize,
 ) -> Vec<WordSpan> {
     let sentences = crate::text::sentences::segment_sentences(&segments);
+    let flags = segment_flags(&segments, fmt_offset, ctx.fmt_runs);
     let mut spans = Vec::new();
     let mut index = 0;
     let mut last_sentence: Option<Arc<str>> = None;
@@ -321,12 +440,14 @@ pub(crate) fn build_paragraph(
                         &mut last_sentence,
                         &mut last_word_index,
                     );
+                    let phrase_flags = flags[index..end].iter().fold(0u8, |acc, flags| acc | flags);
                     spans.push(build_span(
                         synthetic,
                         ctx,
                         case_signal,
                         sentence,
                         sentence_index,
+                        phrase_flags,
                     ));
                     index = end;
                     continue;
@@ -351,6 +472,7 @@ pub(crate) fn build_paragraph(
             case_signal,
             sentence,
             sentence_index,
+            flags[index],
         ));
         index += 1;
     }
@@ -414,6 +536,26 @@ fn match_phrase(
     None
 }
 
+/// Per-segment union of formatting flags. Segments reconstruct the
+/// paragraph exactly, so cumulative lengths give page-relative ranges.
+fn segment_flags(segments: &[Segment], offset: usize, runs: &[FormatRun]) -> Vec<u8> {
+    if runs.is_empty() {
+        return vec![0; segments.len()];
+    }
+    let mut flags = vec![0u8; segments.len()];
+    let mut position = offset;
+    for (index, segment) in segments.iter().enumerate() {
+        let range = position..position + segment.text.len();
+        position = range.end;
+        for run in runs {
+            if run.start < range.end && range.start < run.end {
+                flags[index] |= run.flags;
+            }
+        }
+    }
+    flags
+}
+
 /// Builds a span from a segment. Words without a vocabulary row stay
 /// unknown and point to the create panel — except likely names in this
 /// text, which render plain like known words (still clickable, still
@@ -424,7 +566,9 @@ fn build_span(
     case_signal: Option<crate::services::senses::CaseSignal>,
     sentence: Arc<str>,
     sentence_index: usize,
+    fmt_flags: u8,
 ) -> WordSpan {
+    let format_class = format_class(fmt_flags);
     let Some(key) = segment.key else {
         return WordSpan {
             text: segment.text,
@@ -439,6 +583,7 @@ fn build_span(
             sentence_index: 0,
             ambiguous: false,
             in_stretch_band: false,
+            format_class,
         };
     };
 
@@ -472,6 +617,7 @@ fn build_span(
                 sentence_index,
                 ambiguous: senses.len() > 1,
                 in_stretch_band,
+                format_class,
             }
         }
         None => {
@@ -501,6 +647,7 @@ fn build_span(
                 sentence_index,
                 ambiguous: false,
                 in_stretch_band: false,
+                format_class,
             }
         }
     }
@@ -663,13 +810,11 @@ fn page_unknown_entries(content: &str) -> Vec<(String, String)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::{ParentSource, Status};
     use crate::repo::TermRepo;
     use crate::services::import_text;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn implicit_read_threshold_scales_with_page_length() {
@@ -1013,6 +1158,59 @@ mod tests {
     }
 
     #[test]
+    fn formatted_spans_and_block_kinds_reach_the_reader() {
+        use crate::text::{BlockKind, StyledBuilder, FMT_BOLD, FMT_ITALIC};
+
+        let (_d, pool) = setup();
+        let conn = pool.get().unwrap();
+        let mut builder = StyledBuilder::new();
+        builder.add_paragraph(
+            BlockKind::Heading(2),
+            &[("Titel".to_string(), FMT_BOLD)],
+            false,
+        );
+        builder.add_paragraph(
+            BlockKind::Normal,
+            &[
+                ("Der ".to_string(), 0),
+                ("Hund".to_string(), FMT_ITALIC),
+                (" schläft.".to_string(), 0),
+            ],
+            false,
+        );
+        builder.add_paragraph(
+            BlockKind::ListItem {
+                ordered: true,
+                number: 1,
+                depth: 0,
+            },
+            &[("Punkt".to_string(), 0)],
+            false,
+        );
+        let styled = builder.build();
+        let payload = styled.to_payload();
+        let text_id = TextRepo::new(&conn)
+            .create_with_pages_fmt(
+                "T",
+                "epub",
+                &[(styled.text.clone(), 4, payload)],
+            )
+            .unwrap();
+        let page = load_reader_page(&conn, text_id, 1).unwrap().unwrap();
+        assert_eq!(page.paragraphs[0].tag, "h2");
+        assert_eq!(page.paragraphs[0][0].format_class, "fmt-bold");
+        let hund = page
+            .paragraphs
+            .iter()
+            .flatten()
+            .find(|span| span.text == "Hund")
+            .unwrap();
+        assert_eq!(hund.format_class, "fmt-italic");
+        assert_eq!(hund.sentence, "Der Hund schläft.");
+        assert_eq!(page.paragraphs[2].marker.as_deref(), Some("1."));
+    }
+
+    #[test]
     fn stretch_band_marks_words_up_to_multiplier_times_known_base_words() {
         let (_d, pool) = setup();
         let mut conn = pool.get().unwrap();
@@ -1103,7 +1301,7 @@ mod tests {
         let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
         assert!(page.paragraphs[0][0].in_stretch_band);
 
-        crate::repo::settings::set_reader_stretch_multiplier_tenths(&conn, 0).unwrap();
+        crate::repo::SettingsRepo::new(&conn).set_reader_stretch_multiplier_tenths(0).unwrap();
         let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
         assert!(!page.paragraphs[0][0].in_stretch_band);
     }
@@ -1124,7 +1322,7 @@ mod tests {
                 .unwrap();
         }
         // 1.5 * 2 known base words = rank limit 3.
-        crate::repo::settings::set_reader_stretch_multiplier_tenths(&conn, 15).unwrap();
+        crate::repo::SettingsRepo::new(&conn).set_reader_stretch_multiplier_tenths(15).unwrap();
         import_text(&mut conn, "T", "drei vier", 150).unwrap();
         let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
         let span = |word: &str| {

@@ -103,6 +103,10 @@
                 <input type="checkbox" id="reader-focus" data-reader-focus-toggle>
                 {{ lang.pick("Focus mode", "Fokusmodus") }}
               </label>
+              <label class="reader-toggle" for="reader-formats" title="{{ lang.pick("Show the formatting (bold, italic, …) inherited from the book file", "Formatierung (fett, kursiv, …) aus der Buchdatei anzeigen") }}">
+                <input type="checkbox" id="reader-formats" data-reader-format-toggle checked>
+                {{ lang.pick("Book formatting", "Buchformatierung") }}
+              </label>
             </div>
             <div class="reader-underline-legend" aria-label="{{ lang.pick("Word underline colors", "Farben der Wortunterstreichung") }}">
               <span class="reader-control-label">{{ lang.pick("Underlines", "Unterstreichung") }}</span>

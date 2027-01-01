@@ -49,6 +49,7 @@ fn create_guide(conn: &mut rusqlite::Connection) -> Result<i64> {
         .map(|content| PageDraft {
             content: (*content).to_string(),
             word_count: word_tokens(content).len() as i64,
+            formats: None,
         })
         .collect();
     let token_counts = token_counts_for_drafts(&drafts);

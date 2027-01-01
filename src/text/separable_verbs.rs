@@ -5,7 +5,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use super::{normalize_key, segment, SegmentKind};
+use super::{normalize_key, tokenize_with_offsets, SegmentKind};
 
 /// Hard limit for scanned word tokens in one direction.
 const MAX_SCAN_WORD_TOKENS: usize = 25;
@@ -217,9 +217,9 @@ fn tokenize(sentence: &str) -> (Vec<Token>, HashSet<usize>) {
     let mut break_before = HashSet::new();
     let mut pending_break = false;
 
-    for segment in segment(sentence) {
-        if segment.kind == SegmentKind::Space {
-            if segment.text.contains('\n') && !tokens.is_empty() {
+    for token in tokenize_with_offsets(sentence) {
+        if token.kind == SegmentKind::Space {
+            if token.text.contains('\n') && !tokens.is_empty() {
                 pending_break = true;
             }
             continue;
@@ -228,16 +228,16 @@ fn tokenize(sentence: &str) -> (Vec<Token>, HashSet<usize>) {
             break_before.insert(tokens.len());
             pending_break = false;
         }
-        let is_word = segment.kind == SegmentKind::Word && segment.key.is_some();
-        let lc = segment
+        let is_word = token.kind == SegmentKind::Word && token.key.is_some();
+        let lc = token
             .key
             .clone()
-            .unwrap_or_else(|| normalize_key(&segment.text));
+            .unwrap_or_else(|| normalize_key(&token.text));
         tokens.push(Token {
             is_word,
-            is_capitalized: segment.text.chars().next().is_some_and(char::is_uppercase),
-            is_punct: segment.kind == SegmentKind::Punct,
-            text: segment.text,
+            is_capitalized: token.text.chars().next().is_some_and(char::is_uppercase),
+            is_punct: token.kind == SegmentKind::Punct,
+            text: token.text,
             lc,
         });
     }

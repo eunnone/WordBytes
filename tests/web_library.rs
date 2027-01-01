@@ -775,6 +775,35 @@ async fn epub_upload_imports_chapters_and_reader_navigation() {
 }
 
 #[tokio::test]
+async fn markdown_upload_keeps_formatting_in_reader() {
+    let t = test_app().await;
+    let md = "# Titel\n\nDer **Hund** schläft und die *Katze* wacht.\n\n- eins\n- zwei\n";
+    let (content_type, body) = multipart_fields(&[
+        ("title", "", b""),
+        ("target_words", "", b"150"),
+        ("file", "buch.md", md.as_bytes()),
+    ]);
+    let (status, _h, html) = send(
+        router(t.state.clone()),
+        post_multipart("/texts", &content_type, body),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "import failed: {html}");
+
+    let (status, _h, reader) = send(router(t.state), get("/texts/1/pages/1")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(reader.contains("fmt-bold"), "bold formatting missing: {reader}");
+    assert!(reader.contains("fmt-italic"), "italic formatting missing: {reader}");
+    assert!(reader.contains("reader-heading-1"), "heading block missing: {reader}");
+    assert!(reader.contains("reader-list-item"), "list block missing: {reader}");
+    assert!(!reader.contains("**Hund**"), "markdown markers leaked: {reader}");
+    assert!(
+        reader.contains("data-sentence=\"Der Hund schläft und die Katze wacht.\""),
+        "sentence context must stay plain: {reader}"
+    );
+}
+
+#[tokio::test]
 async fn main_navigation_shows_icons_and_active_highlight_hooks() {
     let t = test_app_with_lang(Lang::En).await;
     let (_s, _h, body) = send(router(t.state.clone()), get("/")).await;

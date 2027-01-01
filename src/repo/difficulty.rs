@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use crate::db::Result;
 use rusqlite::{params, OptionalExtension, Row};
 
-use crate::models::DifficultyLevel;
+use crate::domain::DifficultyLevel;
 
 /// One vocabulary key with its own rank and its base word's key:
 /// (text_lc, frequency_rank, parent text_lc).
@@ -171,10 +171,8 @@ fn map_difficulty(row: &Row<'_>) -> rusqlite::Result<TextDifficulty> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn saves_and_loads_roundtrip() {

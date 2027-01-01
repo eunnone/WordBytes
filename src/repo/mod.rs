@@ -12,10 +12,7 @@ pub use difficulty::{DifficultyRepo, TextDifficulty};
 pub use history::{HistoryEntry, HistoryRepo};
 pub use lemmas::{LemmaIndexEntry, LemmaRepo, TextEntityEntry};
 pub use settings::SettingsRepo;
-pub use stats::{
-    CoverageBand, DailyActivity, GrowthChart, HeatmapDay, HeatmapWeek, Stats, StatsRepo,
-    StatusCounts,
-};
+pub use stats::{CoverageBand, GrowthChart, Stats, StatsRepo, StatusCounts};
 pub use terms::{TermRepo, UpsertOutcome};
 pub use texts::{Page, TextRecord, TextRepo, TextSummary, TextWordStats, TokenCountRow};
 

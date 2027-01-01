@@ -45,7 +45,25 @@ fn pages_do_not_duplicate_nav_with_back_buttons() {
 
 #[test]
 fn stylesheet_keeps_shared_selectors() {
-    let css = include_str!("../static/app.css");
+    // app.css is served as the concatenation of its banner-section parts
+    // (see static/css_parts/README.md); mirror that assembly here.
+    let css = concat!(
+        include_str!("../static/css_parts/01-header.css"),
+        include_str!("../static/css_parts/02-design-tokens.css"),
+        include_str!("../static/css_parts/03-states-responsive-adjustments.css"),
+        include_str!("../static/css_parts/04-fonts-self-hosted.css"),
+        include_str!("../static/css_parts/05-shared-primitives-used.css"),
+        include_str!("../static/css_parts/06-reader-calm-reading.css"),
+        include_str!("../static/css_parts/07-library-quiet-list.css"),
+        include_str!("../static/css_parts/08-vocabulary-and-analyze.css"),
+        include_str!("../static/css_parts/09-settings-flat-rows.css"),
+        include_str!("../static/css_parts/10-statistics-flat-summary.css"),
+        include_str!("../static/css_parts/11-forms-and-remaining.css"),
+        include_str!("../static/css_parts/12-lab-experimental-study.css"),
+        include_str!("../static/css_parts/13-responsive-print-and.css"),
+        include_str!("../static/css_parts/14-narrow-screens-final.css"),
+        include_str!("../static/css_parts/15-player-session-only.css"),
+    );
     for selector in [
         ".word",
         ".status-unknown",
@@ -423,7 +441,24 @@ fn page_templates_keep_their_javascript_hooks() {
 
 #[test]
 fn script_hooks_and_events_survive() {
-    let js = include_str!("../static/app.js");
+    // app.js is served as the concatenation of its parts (see
+    // static/app_parts/README.md); mirror that assembly here.
+    let js = concat!(
+        include_str!("../static/app_parts/01-core.js"),
+        include_str!("../static/app_parts/02-nav-library.js"),
+        include_str!("../static/app_parts/03-help.js"),
+        include_str!("../static/app_parts/04-term-updates.js"),
+        include_str!("../static/app_parts/05-quick-lookup.js"),
+        include_str!("../static/app_parts/06-undo-panel.js"),
+        include_str!("../static/app_parts/07-chapters-reader.js"),
+        include_str!("../static/app_parts/08-vocabulary.js"),
+        include_str!("../static/app_parts/09-analyze-settings.js"),
+        include_str!("../static/app_parts/10-frequency-review.js"),
+        include_str!("../static/app_parts/11-import-scan.js"),
+        include_str!("../static/app_parts/12-reader-continuous.js"),
+        include_str!("../static/app_parts/13-pagejump-misc.js"),
+        include_str!("../static/app_parts/14-stats.js"),
+    );
     for hook in [
         "termUpdated",
         "panelStatusChanged",

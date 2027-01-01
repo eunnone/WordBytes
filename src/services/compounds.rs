@@ -67,10 +67,8 @@ pub fn compound_hint(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn finds_and_orders_stored_parts() {

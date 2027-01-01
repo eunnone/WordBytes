@@ -147,13 +147,13 @@
           <tr data-status="{{ row.status_class }}">
             <td class="analyze-word-cell">
               <button type="button" class="link-button analyze-word {{ row.status_class }}" hx-get="{{ row.panel_url }}" hx-target="#term-panel" hx-swap="innerHTML">{{ row.text }}</button>
-              {% call ui::rank_badge(row.frequency_rank, row.frequency_rank_class, row.frequency_rank_is_base, false, lang) %}
+              {% call ui::rank_badge(row.enrichment.frequency_rank, row.enrichment.frequency_rank_class, row.enrichment.frequency_rank_is_base, false, lang) %}
               {% if row.likely_name %}<span class="name-mark" title="{{ lang.pick("Likely name", "Wahrscheinlicher Name") }}">◆</span>{% endif %}
-              {% if !row.base_word.is_empty() %}<span class="hint">← {{ row.base_word }}</span>{% endif %}
+              {% if !row.enrichment.base_word.is_empty() %}<span class="hint">← {{ row.enrichment.base_word }}</span>{% endif %}
             </td>
             <td>{% call ui::status_badge(row.status_class, row.status_label, "") %}</td>
             <td class="analyze-meaning">
-              {% call ui::meaning_cell(row.meaning, row.meaning_missing, row.meaning_inherited, false, false, row.lookup_url, row.text, lang) %}
+              {% call ui::meaning_cell(row.enrichment.meaning, row.enrichment.meaning_missing, row.enrichment.meaning_inherited, false, false, row.lookup_url, row.text, lang) %}
             </td>
             <td class="analyze-count">{{ row.hits }}×</td>
             <td class="analyze-count">{{ row.book_count }}</td>

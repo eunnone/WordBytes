@@ -205,7 +205,7 @@ pub async fn mark_page_read(
                 }
             }
         }
-        let now = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+        let now = crate::db::now_iso();
         let next_page = mark_page_read_db(conn, id, page_number, &now, set_unknowns_known)?;
         let updates = if wants_json && next_page.is_some() && set_unknowns_known {
             TermRepo::new(&*conn)

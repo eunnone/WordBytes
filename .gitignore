@@ -17,3 +17,4 @@ __pycache__/
 /dist/
 /build.bat
 /build-fast.bat
+/docs/code-bloat-audit.md

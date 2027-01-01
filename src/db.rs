@@ -146,6 +146,10 @@ const MIGRATIONS: &[(i64, &str)] = &[
         27,
         include_str!("../migrations/0027_text_stats_dirty.sql"),
     ),
+    (
+        28,
+        include_str!("../migrations/0028_page_formats.sql"),
+    ),
 ];
 
 /// Applies all pending migrations.
@@ -312,8 +316,13 @@ pub fn vacuum_into(conn: &rusqlite::Connection, path: &Path) -> Result<()> {
 }
 
 /// Current UTC timestamp in ISO 8601 format with a `Z` suffix.
-fn now_iso() -> String {
-    chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
+pub(crate) fn now_iso() -> String {
+    format_iso(chrono::Utc::now())
+}
+
+/// Formats a UTC timestamp in ISO 8601 format with a `Z` suffix.
+pub(crate) fn format_iso(value: chrono::DateTime<chrono::Utc>) -> String {
+    value.to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
 }
 
 /// Shared fixture for unit tests: a migrated file-backed pool in a temp
@@ -387,7 +396,7 @@ mod tests {
         let count: i64 = conn
             .query_row("SELECT COUNT(*) FROM schema_migrations", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(count, 27);
+        assert_eq!(count, 28);
     }
 
     #[test]
@@ -505,7 +514,7 @@ mod tests {
             conn.query_row("SELECT COUNT(*) FROM schema_migrations", [], |row| row
                 .get::<_, i64>(0))
                 .unwrap(),
-            27
+            28
         );
         assert_eq!(
             conn.query_row("PRAGMA integrity_check", [], |row| row.get::<_, String>(0))

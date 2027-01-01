@@ -273,12 +273,10 @@ pub fn sentence_hits(conn: &Connection, term_id: i64, limit: usize) -> Result<Ve
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::Status;
     use crate::services::import_text;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn quality_rejects_fragments_numbers_and_prefers_medium_sentences() {

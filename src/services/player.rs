@@ -56,6 +56,7 @@ pub fn build_player_cues(conn: &Connection, cues: &[SubtitleCue]) -> Result<Vec<
         stretch_limit: span_terms.stretch_limit,
         context: "player",
         text_id: None,
+        fmt_runs: &[],
     };
 
     let mut views = Vec::with_capacity(cues.len());
@@ -64,7 +65,7 @@ pub fn build_player_cues(conn: &Connection, cues: &[SubtitleCue]) -> Result<Vec<
         let mut token_index = 0usize;
         let mut lines = Vec::with_capacity(line_segments.len());
         for segments in line_segments {
-            let mut spans = build_paragraph(segments, &context);
+            let mut spans = build_paragraph(segments, &context, 0);
             for span in &mut spans {
                 if span.is_word {
                     span.sentence = cue_sentence.clone();
@@ -86,13 +87,11 @@ pub fn build_player_cues(conn: &Connection, cues: &[SubtitleCue]) -> Result<Vec<
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::Status;
     use crate::repo::TermRepo;
     use crate::services::parse_subtitles;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn tokenizes_cues_with_statuses_meanings_and_player_panel_links() {

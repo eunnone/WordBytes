@@ -106,7 +106,7 @@ impl DifficultyContext {
             ranked_hits: total_hits - unlisted_hits,
             unlisted_hits,
             outside_top_5000_hits: outside_top_hits,
-            calculated_at: chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
+            calculated_at: crate::db::now_iso(),
         };
         DifficultyRepo::new(conn).save(&difficulty)?;
         Ok(Some(difficulty))
@@ -159,41 +159,19 @@ pub fn ensure_all_difficulties(conn: &Connection) -> Result<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::models::{DifficultyLevel, ParentSource, Status};
-    use crate::repo::{lemmas, TermRepo, TextRepo};
+    use crate::test_support::{seed_unknown, setup};
+    use crate::domain::DifficultyLevel;
+    use crate::models::ParentSource;
+    use crate::repo::TextRepo;
     use crate::services::{families, import_text};
-
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
-
-    fn seed(conn: &Connection, text: &str, rank: Option<i64>) -> i64 {
-        let repo = TermRepo::new(conn);
-        repo.upsert_seed(text, "", "", rank, Status::Unknown, &[])
-            .unwrap();
-        repo.find_by_lc(text).unwrap().unwrap().id
-    }
-
-    #[test]
-    fn weighted_percentile_handles_weights_and_small_samples() {
-        let mut weights = BTreeMap::new();
-        weights.insert(10, 9);
-        weights.insert(500, 1);
-        assert_eq!(crate::domain::weighted_percentile(&weights, 90), Some(10));
-        assert_eq!(crate::domain::weighted_percentile(&weights, 95), Some(500));
-        assert_eq!(
-            crate::domain::weighted_percentile(&BTreeMap::new(), 90),
-            None
-        );
-    }
 
     #[test]
     fn surface_forms_use_their_base_rank() {
         let (_d, pool) = setup();
         let mut conn = pool.get().unwrap();
         let text = import_text(&mut conn, "T", "Häuser Häuser Häuser.", 150).unwrap();
-        let haus = seed(&conn, "Haus", Some(10));
-        let haeuser = seed(&conn, "Häuser", None);
+        let haus = seed_unknown(&conn, "Haus", Some(10));
+        let haeuser = seed_unknown(&conn, "Häuser", None);
         families::link_parent(&conn, haeuser, haus, ParentSource::Manual).unwrap();
 
         let difficulty = calculate_text_difficulty(&conn, text.text_id)
@@ -213,12 +191,10 @@ mod tests {
         let text = TextRepo::new(&conn)
             .create_with_pages("T", "paste", &[("Häuser".into(), 1)])
             .unwrap();
-        let haus = seed(&conn, "Haus", Some(50));
-        let haeuser = seed(&conn, "Häuser", Some(9_000));
+        let haus = seed_unknown(&conn, "Haus", Some(50));
+        let haeuser = seed_unknown(&conn, "Häuser", Some(9_000));
         families::link_parent(&conn, haeuser, haus, ParentSource::Manual).unwrap();
-        lemmas::replace_for_text(
-            &conn,
-            text,
+        crate::repo::LemmaRepo::new(&conn).replace_for_text(text,
             &[crate::repo::LemmaIndexEntry {
                 surface_key: "häuser".into(),
                 lemma_key: "haus".into(),
@@ -242,7 +218,7 @@ mod tests {
         let text = TextRepo::new(&conn)
             .create_with_pages("T", "paste", &[("Haus fremdwort".into(), 2)])
             .unwrap();
-        seed(&conn, "Haus", Some(10));
+        seed_unknown(&conn, "Haus", Some(10));
 
         let difficulty = calculate_text_difficulty(&conn, text).unwrap().unwrap();
         assert_eq!(difficulty.total_hits, 2);
@@ -273,8 +249,8 @@ mod tests {
         let mut conn = pool.get().unwrap();
         import_text(&mut conn, "Eins", "Haus Baum.", 150).unwrap();
         import_text(&mut conn, "Zwei", "Katze Hund.", 150).unwrap();
-        seed(&conn, "Haus", Some(10));
-        seed(&conn, "Baum", Some(20));
+        seed_unknown(&conn, "Haus", Some(10));
+        seed_unknown(&conn, "Baum", Some(20));
         assert_eq!(calculate_all_difficulties(&conn).unwrap(), 2);
         assert_eq!(DifficultyRepo::new(&conn).count().unwrap(), 2);
         assert_eq!(ensure_all_difficulties(&conn).unwrap(), 0);
@@ -284,18 +260,5 @@ mod tests {
             .unwrap();
         assert_eq!(ensure_all_difficulties(&conn).unwrap(), 2);
         assert_eq!(DifficultyRepo::new(&conn).count().unwrap(), 2);
-    }
-
-    #[test]
-    fn level_boundaries_are_stable() {
-        assert_eq!(DifficultyLevel::from_rank(250), DifficultyLevel::A1Low);
-        assert_eq!(DifficultyLevel::from_rank(251), DifficultyLevel::A1High);
-        assert_eq!(DifficultyLevel::from_rank(500), DifficultyLevel::A1High);
-        assert_eq!(DifficultyLevel::from_rank(501), DifficultyLevel::A2Low);
-        assert_eq!(DifficultyLevel::from_rank(1_500), DifficultyLevel::B1Low);
-        assert_eq!(DifficultyLevel::from_rank(1_501), DifficultyLevel::B1High);
-        assert_eq!(DifficultyLevel::from_rank(3_000), DifficultyLevel::B2Low);
-        assert_eq!(DifficultyLevel::from_rank(3_001), DifficultyLevel::B2High);
-        assert_eq!(DifficultyLevel::from_rank(12_001), DifficultyLevel::C2High);
     }
 }

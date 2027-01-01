@@ -54,6 +54,7 @@ pub mod senses;
 pub mod sentences;
 pub mod separable_verbs;
 pub mod srs;
+pub mod stats_charts;
 pub mod status;
 pub mod study_list;
 pub mod subtitles;

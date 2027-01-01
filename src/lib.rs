@@ -18,6 +18,13 @@ pub mod shortcuts;
 pub mod text;
 pub mod web;
 
+#[cfg(test)]
+pub(crate) mod test_support;
+
+#[cfg(any(test, feature = "test-fixtures"))]
+#[doc(hidden)]
+pub mod test_fixtures;
+
 /// Starts the local HTTP server and blocks until it is shut down.
 pub async fn run(config: Config) -> anyhow::Result<()> {
     ensure_seed_database(&config.db_path, config.seed_db_path.as_deref())?;

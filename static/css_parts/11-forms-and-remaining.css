@@ -1,0 +1,27 @@
+/* =========================================================================
+   Forms and remaining maintenance pages
+   ========================================================================= */
+
+.form-panel {
+  padding: 0.25rem 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.csv-preview {
+  max-width: 56rem;
+}
+
+.csv-warnings {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.import-summary.diagnostics-list {
+  max-width: 42rem;
+}
+

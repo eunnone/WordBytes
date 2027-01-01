@@ -9,6 +9,7 @@ pub(crate) const MEANING_PREVIEW_CHARS: usize = 80;
 pub(crate) const MISSING_MEANING: &str = "–";
 
 /// Display-ready enrichment shared by table rows.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct RowEnrichment {
     pub meaning: String,
     pub meaning_inherited: bool,
@@ -19,6 +20,23 @@ pub(crate) struct RowEnrichment {
     pub frequency_rank_class: String,
     pub base_word: String,
     pub base_panel_url: String,
+}
+
+impl RowEnrichment {
+    /// Enrichment for a word that has no vocabulary row yet.
+    pub(crate) fn missing() -> Self {
+        Self {
+            meaning: MISSING_MEANING.to_string(),
+            meaning_inherited: false,
+            meaning_missing: true,
+            has_example: false,
+            frequency_rank: None,
+            frequency_rank_is_base: false,
+            frequency_rank_class: String::new(),
+            base_word: String::new(),
+            base_panel_url: String::new(),
+        }
+    }
 }
 
 /// Truncates Unicode-safely to at most `max_chars` characters, appending an

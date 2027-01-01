@@ -12,6 +12,12 @@ know, save what they mean, and keep reading.
 - Import a book by pasting text or uploading a TXT, Markdown, or EPUB file.
   EPUB books keep their chapters. Only the text is imported, and books with
   DRM protection are rejected.
+- Semantic formatting from Markdown and EPUB files is kept in the reader:
+  bold, italic, underline, strikethrough, superscript/subscript and inline
+  code, plus subheadings, blockquotes, lists, code blocks and scene breaks.
+  Fonts, colors and layout are not imported. The Display panel can hide the
+  book's formatting without affecting the word-status underlines. Editing a
+  Markdown page clears that page's formatting.
 - Books are split into pages of about 150 words. You can choose a different
   page size when importing.
 - The library table shows each book's progress, word count, a colored bar
@@ -183,8 +189,9 @@ vocabulary as everything else.
 
 - Windows desktop only (no phone layout). Interface in English or German;
   texts are German.
-- EPUB: DRM-free, text only. Image-only and fixed-layout books are not
-  supported, and EPUB pages cannot be edited.
+- EPUB: DRM-free, text plus semantic formatting (no fonts, colors, images
+  or layout). Image-only and fixed-layout books are not supported, and EPUB
+  pages cannot be edited.
 - Player: playback depends on your browser's codecs. Image subtitles are
   not supported, and opened files are never saved.
 - Automatic word-form matching is cautious: ambiguous forms are left

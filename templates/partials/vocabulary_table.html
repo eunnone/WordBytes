@@ -22,7 +22,7 @@
       <td class="vocabulary-family">
         {% match row.parent_id %}
         {% when Some with (parent_id) %}
-        <button class="link-button" type="button" hx-get="/terms/{{ parent_id }}/panel" hx-target="#term-panel" hx-swap="innerHTML">{{ row.parent_text }}</button>
+        <button class="link-button" type="button" hx-get="/terms/{{ parent_id }}/panel" hx-target="#term-panel" hx-swap="innerHTML">{{ row.enrichment.base_word }}</button>
         {% when None %}
         {% if row.forms_count > 0 %}
         <a class="link-button" href="{{ row.forms_url }}">{% if row.forms_count == 1 %}1 {{ lang.pick("form", "Form") }}{% else %}{{ row.forms_count }} {{ lang.pick("forms", "Formen") }}{% endif %}</a>
@@ -32,10 +32,10 @@
         {% endmatch %}
       </td>
       <td class="vocabulary-meaning">
-        {% call ui::meaning_cell(row.meaning, row.meaning_missing, row.meaning_inherited, row.has_example, true, row.lookup_url, row.text, lang) %}
+        {% call ui::meaning_cell(row.enrichment.meaning, row.enrichment.meaning_missing, row.enrichment.meaning_inherited, row.enrichment.has_example, true, row.lookup_url, row.text, lang) %}
       </td>
       <td>{% call ui::status_badge(row.status_class, row.status_label, row.status_class) %}</td>
-      <td>{% match row.frequency_rank %}{% when Some with (rank) %}{{ rank }}{% when None %}–{% endmatch %}</td>
+      <td>{% match row.enrichment.frequency_rank %}{% when Some with (rank) %}{{ rank }}{% when None %}–{% endmatch %}</td>
     </tr>
     {% endfor %}
   </tbody>

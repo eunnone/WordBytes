@@ -248,13 +248,11 @@ pub fn process_dirty_rows(conn: &mut Connection) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::Status;
     use crate::repo::{TermRepo, TextRepo};
     use crate::services::import_text;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     #[test]
     fn marking_and_processing_clears_generations() {

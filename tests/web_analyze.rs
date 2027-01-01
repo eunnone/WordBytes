@@ -351,5 +351,5 @@ async fn library_row_links_to_analyze() {
     let t = seeded_reader_app().await;
     let (_s, _h, body) = send(router(t.state), get("/")).await;
     assert!(body.contains("href=\"/study-list?book=1\""), "body: {body}");
-    assert!(body.contains("Analysieren"), "body: {body}");
+    assert!(body.contains("Wörter lernen"), "body: {body}");
 }

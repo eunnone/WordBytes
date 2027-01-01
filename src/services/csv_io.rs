@@ -301,7 +301,7 @@ fn apply_csv(
     let headers = reader.headers()?.clone();
     let mapping = HeaderMapping::new(&headers);
     let mut index = TermIndex::load(conn)?;
-    let now = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    let now = crate::db::now_iso();
     let mut update_stmt = conn.prepare_cached(
         "UPDATE terms
             SET text = ?2,
@@ -634,13 +634,11 @@ fn parse_status(raw: &str, line: usize, warnings: &mut Vec<CsvWarning>) -> Optio
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::setup;
     use crate::models::TermKind;
     use crate::models::{Status, TermQuery, TermSort};
     use crate::repo::TermRepo;
 
-    fn setup() -> (tempfile::TempDir, crate::db::Pool) {
-        crate::db::test_pool()
-    }
 
     fn all_terms_query() -> TermQuery {
         TermQuery {

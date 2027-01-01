@@ -196,12 +196,12 @@ pub async fn study_list_page(
             text_id: 0,
             rows: result.rows,
             total_matching: result.total_matching,
-            total_matching_label: crate::repo::stats::format_count(result.total_matching as i64),
-            total_distinct_words_label: crate::repo::stats::format_count(
+            total_matching_label: crate::services::stats_charts::format_count(result.total_matching as i64),
+            total_distinct_words_label: crate::services::stats_charts::format_count(
                 result.total_distinct_words as i64,
             ),
             hidden_names: result.hidden_names,
-            hidden_names_label: crate::repo::stats::format_count(result.hidden_names as i64),
+            hidden_names_label: crate::services::stats_charts::format_count(result.hidden_names as i64),
             status_value: status.key().to_string(),
             names_value: names.key().to_string(),
             min_hits: min_hits.to_string(),
@@ -333,12 +333,12 @@ async fn study_book_page(
             text_id: book_id,
             rows: Vec::new(),
             total_matching: analysis.total_matching,
-            total_matching_label: crate::repo::stats::format_count(
+            total_matching_label: crate::services::stats_charts::format_count(
                 analysis.total_matching as i64,
             ),
             total_distinct_words_label: "0".to_string(),
             hidden_names,
-            hidden_names_label: crate::repo::stats::format_count(hidden_names as i64),
+            hidden_names_label: crate::services::stats_charts::format_count(hidden_names as i64),
             status_value: status_filter.key().to_string(),
             names_value: name_filter.key().to_string(),
             min_hits: String::new(),

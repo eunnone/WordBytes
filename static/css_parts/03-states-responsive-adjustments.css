@@ -1,0 +1,75 @@
+/* =========================================================================
+   States, responsive adjustments and late overrides
+   ========================================================================= */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Dark gray theme: subtle teal ambient glow behind the page. */
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(58rem 40rem at 100% 6%, rgba(20, 112, 99, 0.14), transparent 68%),
+    radial-gradient(46rem 34rem at 0% 92%, rgba(34, 74, 74, 0.1), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+  font-family: var(--font-serif);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-bottom: 0.2rem;
+  font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.35rem);
+  line-height: 1.12;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 1.4rem;
+  line-height: 1.22;
+}
+
+h3 {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0.4rem 0;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  max-width: 65ch;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] ::selection {
+  background: var(--selection-bg);
+}
+

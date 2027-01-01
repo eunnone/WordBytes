@@ -95,7 +95,7 @@ pub async fn reader_page(
         if let Some(page) = &page {
             if !peek {
                 let now =
-                    chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+                    crate::db::now_iso();
                 // Moving forward past the previously current page completes
                 // it if its accumulated dwell passes the threshold. Jumps
                 // only ever evaluate the page that was actually left.
@@ -246,7 +246,7 @@ pub async fn visit_reader_page(
         if TextRepo::new(&tx).get_page(id, page_number)?.is_none() {
             return Ok(false);
         }
-        let now = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+        let now = crate::db::now_iso();
         let previous = TextRepo::new(&tx)
             .get(id)?
             .map(|record| record.current_page)
