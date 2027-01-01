@@ -1,0 +1,10 @@
+{% if is_oob %}
+<nav id="vocab-tabs" class="vocab-tabs" aria-label="{{ lang.pick("Vocabulary sections", "Vokabelbereiche") }}" hx-swap-oob="true">
+  <a class="vocab-tab{% if kind_value == "all" %} active{% endif %}" href="{{ all_url }}">{{ lang.pick("All", "Alle") }}</a>
+  <a class="vocab-tab{% if kind_value == "base" %} active{% endif %}" href="{{ base_url }}">{{ lang.pick("Base words", "Grundformen") }}</a>
+  <a class="vocab-tab{% if kind_value == "form" %} active{% endif %}" href="{{ form_url }}">{{ lang.pick("Forms", "Formen") }}</a>
+  <a class="vocab-tab" href="/vocabulary/frequency">{{ lang.pick("Frequency", "Häufigkeit") }}</a>
+</nav>
+<a id="export-link" class="button" href="{{ export_url }}" hx-swap-oob="true">{% include "partials/icons/download.html" %}{{ lang.pick("Export CSV", "CSV exportieren") }}</a>
+{% endif %}
+{% include "partials/vocabulary_results.html" %}

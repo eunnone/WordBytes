@@ -1,0 +1,26 @@
+<section class="reader-page" id="page-{{ page.page_number }}" data-reader-page data-page-number="{{ page.page_number }}" data-loaded="true" data-chapter-heading="{% if show_chapter_heading %}true{% else %}false{% endif %}" data-last-page="{% if has_next %}false{% else %}true{% endif %}"{% match page.chapter_start %}{% when Some with (start) %} data-chapter-start="{{ start }}"{% when None %}{% endmatch %}>
+  {% if show_chapter_heading %}
+  {% match page.chapter %}
+  {% when Some with (chapter) %}
+  <div class="reader-chapter-heading">
+    <span class="reader-chapter-label">{{ lang.pick("Chapter", "Kapitel") }}</span>
+    <span class="reader-chapter-title">{{ chapter.title }}</span>
+  </div>
+  {% when None %}
+  {% endmatch %}
+  {% endif %}
+  <article class="reader-text"{% if hover_meaning %} data-hover-compound="on"{% endif %}>
+    {% include "partials/reader_paragraphs.html" %}
+  </article>
+  <div class="reader-page-end" data-reader-page-end>
+    <span class="reader-page-end-label">{{ lang.pick("Page", "Seite") }} {{ page.page_number }} / {{ page.page_count }}</span>
+    {% if page.read_at.is_some() %}
+    <span class="reader-page-read-state">✓ {{ lang.pick("Read", "Gelesen") }}</span>
+    {% else %}
+    <form method="post" action="/texts/{{ page.text_id }}/pages/{{ page.page_number }}/read" class="reader-page-read-form" data-reader-inline-read data-read-label="{{ lang.pick("Read", "Gelesen") }}">
+      <button class="button small reader-page-read-button" type="submit">{{ lang.pick("Page read", "Seite gelesen") }}</button>
+    </form>
+    {% endif %}
+  </div>
+  {% if include_footer %}{% include "partials/reader_footer.html" %}{% endif %}
+</section>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} – WordBytes{% endblock %}
+
+{% block content %}
+<section class="empty-state">
+  <p class="error-status">{{ lang.pick("Error", "Fehler") }} {{ status }}</p>
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  <a class="button" href="/">{{ lang.pick("Back to library", "Zurück zur Bibliothek") }}</a>
+</section>
+{% endblock %}

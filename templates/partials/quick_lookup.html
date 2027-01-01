@@ -1,0 +1,50 @@
+{% import "partials/macros.html" as ui %}
+<div class="quick-lookup-content" data-quick-lookup-key="{{ lookup.key }}">
+  <div class="quick-lookup-head">
+    <div class="quick-lookup-title">
+      {% if lookup.article_class != "" %}{% call ui::article_badge("", lookup.article_label, lookup.article_class) %} {% endif %}<strong>{{ lookup.text }}</strong>
+      <span class="compound-part-dot {{ lookup.status_class }} quick-lookup-status-dot" title="{{ lookup.status_label }}"></span>
+      {% call ui::rank_badge(lookup.frequency_rank, lookup.frequency_rank_class, lookup.frequency_rank_is_base, true, lang) %}
+      <button type="button" class="quick-lookup-pronounce" data-pronounce="{{ lookup.text }}" title="{{ lang.pick("Hear pronunciation", "Aussprache anhören") }}" aria-label="{{ lang.pick("Hear pronunciation", "Aussprache anhören") }}">{% include "partials/icons/volume.html" %}</button>
+    </div>
+    <button type="button" class="quick-lookup-close" data-quick-lookup-close aria-label="{{ lang.pick("Close quick lookup", "Schnellansicht schließen") }}" title="{{ lang.pick("Close", "Schließen") }}">{% include "partials/icons/x.html" %}</button>
+  </div>
+
+  {% if !lookup.exists %}
+  <p class="quick-lookup-missing">{{ lang.pick("Not in vocabulary", "Nicht im Vokabular") }}</p>
+  {% endif %}
+
+  {% if lookup.meaning != "" %}
+  <p class="quick-lookup-meaning">{{ lookup.meaning }}</p>
+  {% else %}
+  {% if lookup.exists %}
+  <p class="quick-lookup-empty">{{ lang.pick("No meaning yet", "Noch keine Bedeutung") }}</p>
+  {% endif %}
+  {% endif %}
+
+  {% match lookup.base_word %}
+  {% when Some with (base) %}
+  <p class="quick-lookup-base">{{ lang.pick("Base word:", "Basiswort:") }} <strong>{{ base }}</strong></p>
+  {% when None %}
+  {% endmatch %}
+
+  {% call ui::separable_hint(lookup.separable, true, lang) %}
+
+  {% call ui::compound_hint(lookup.compound_parts, lang) %}
+
+  {% match lookup.base_hint %}
+  {% when Some with (hint) %}
+  <div class="base-hint quick-lookup-base-hint">
+    <p class="base-hint-text">
+      {{ lang.pick("Possible base:", "Mögliches Basiswort:") }}
+      <strong>{{ hint.text }}</strong>{% if hint.meaning != "" %} <span class="base-hint-meaning">— {{ hint.meaning }}</span>{% endif %}
+    </p>
+  </div>
+  {% when None %}
+  {% endmatch %}
+
+  <div class="quick-lookup-actions">
+    {% if lookup.meaning != "" %}{% call ui::dict_link(lookup.lookup_url, lookup.text, false, "", "", lang) %}{% else %}{% call ui::dict_link(lookup.lookup_url, lookup.text, true, "", lang.pick("Look up", "Nachschlagen"), lang) %}{% endif %}
+    <a class="button small" href="{{ lookup.panel_url }}" hx-get="{{ lookup.panel_url }}" hx-target="#term-panel" hx-swap="innerHTML" data-quick-lookup-open>{{ lang.pick("Open full panel", "Vollständige Ansicht öffnen") }}</a>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+{% if sentences.is_empty() %}
+<p class="hint">{{ lang.pick("No suitable sentences found in your books yet.", "Noch keine passenden Sätze in deinen Büchern gefunden.") }}</p>
+{% else %}
+<p class="review-sentences-title">{{ lang.pick("Top sentences from your books", "Beste Sätze aus deinen Büchern") }}</p>
+<ol class="review-sentence-list">
+  {% for item in sentences %}
+  <li class="review-sentence-item">
+    <blockquote class="review-context">{{ item.sentence }}</blockquote>
+    <p class="review-sentence-source">
+      <a href="{{ item.url() }}">{{ lang.pick("Open in book", "Im Buch öffnen") }}</a>
+      <span class="hint">{{ item.text_title }} · {{ lang.pick("Page", "Seite") }} {{ item.page_number }}</span>
+    </p>
+  </li>
+  {% endfor %}
+</ol>
+{% endif %}

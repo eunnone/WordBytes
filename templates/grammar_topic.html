@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.title }} – WordBytes{% endblock %}
+
+{% block content %}
+<article class="grammar-topic">
+  {% if lang.is_de() %}
+  <div class="notice grammar-language-notice" role="note">
+    <strong>Hinweis:</strong> Die Grammatik-Notizen sind derzeit auf Englisch. Die Erklärungen, Beispiele und Tabellen bleiben auf Englisch, bis eine Übersetzung vorliegt.
+  </div>
+  {% endif %}
+  <p class="grammar-topic-kicker">
+    <span class="grammar-topic-level">{{ topic.level }}</span>
+    Grammar note
+  </p>
+  <h1>{{ topic.title }}</h1>
+  {% if !topic.pattern.is_empty() %}
+  <p class="grammar-topic-pattern">{% for part in topic.pattern %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
+  {% endif %}
+  {% if !topic.use_lines.is_empty() %}
+  <section class="grammar-topic-section grammar-topic-use">
+    <h2>When to use it</h2>
+    <ul class="grammar-topic-points">
+      {% for line in topic.use_lines %}
+      <li>{% for part in line.parts %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if !topic.formation.is_empty() %}
+  <section class="grammar-topic-section">
+    <h2>How it is formed</h2>
+    <ul class="grammar-topic-points">
+      {% for line in topic.formation %}
+      <li>{% for part in line.parts %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if !topic.tables.is_empty() %}
+  <section class="grammar-topic-section grammar-topic-tables">
+    <h2>Overview</h2>
+    <p class="grammar-table-hint">{{ lang.pick("Scroll horizontally to see all columns.", "Horizontal scrollen, um alle Spalten zu sehen.") }}</p>
+    {% for table in topic.tables %}
+    <div class="grammar-table-wrap">
+      {% if !table.title.is_empty() %}<h3 class="grammar-table-title">{{ table.title }}</h3>{% endif %}
+      <div class="grammar-table-scroll">
+        <table class="grammar-table">
+          <thead>
+            <tr>
+              {% for header in table.headers %}<th scope="col">{{ header }}</th>{% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in table.rows %}
+            <tr>
+              {% for cell in row %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if !topic.examples.is_empty() %}
+  <section class="grammar-topic-section">
+    <h2>Examples</h2>
+    <ul class="grammar-topic-examples">
+      {% for example in topic.examples %}
+      <li>
+        <p class="grammar-topic-example">{% for part in example.parts %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
+        {% if !example.gloss.is_empty() %}<p class="grammar-topic-gloss">{{ example.gloss }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if topic.has_watch_out %}
+  <section class="grammar-topic-section grammar-topic-watchout">
+    <h2>Watch out</h2>
+    <p>{% for part in topic.watch_out %}{% if part.bold %}<strong>{{ part.text }}</strong>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
+  </section>
+  {% endif %}
+
+  {% if !related.is_empty() %}
+  <section class="grammar-topic-section">
+    <h2>Related topics</h2>
+    <ul class="grammar-topic-related">
+      {% for item in related %}
+      <li><a href="{{ item.url }}"><span class="grammar-related-level">{{ item.level }}</span> {{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

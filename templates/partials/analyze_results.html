@@ -1,0 +1,78 @@
+{% import "partials/macros.html" as ui %}
+<form id="analyze-bulk" class="bulk-bar analyze-bulk" method="post" action="/study-list/bulk">
+  <input type="hidden" name="book" value="{{ text_id }}">
+  <input type="hidden" name="status" value="{{ status_value }}">
+  <input type="hidden" name="min" value="{{ min_value }}">
+  <input type="hidden" name="names" value="{{ names_value }}">
+  <input type="hidden" name="limit" value="{{ limit_value }}">
+  <input type="hidden" name="sort" value="{{ sort_value }}">
+  <input type="hidden" name="dir" value="{{ sort_dir }}">
+  <button class="button small status-pill-known" type="submit" name="action" value="known">{{ lang.pick("Mark selected Known", "Ausgewählte als bekannt") }}</button>
+  <button class="button small status-pill-learning" type="submit" name="action" value="learning">{{ lang.pick("Mark selected Learning", "Ausgewählte als lernend") }}</button>
+  <button class="button small status-pill-ignored" type="submit" name="action" value="ignore">{{ lang.pick("Ignore selected", "Ausgewählte ignorieren") }}</button>
+  <span class="hint">{{ lang.pick("Applies to checked rows.", "Gilt für angehakte Zeilen.") }}</span>
+</form>
+
+{% if words.is_empty() %}
+<section class="empty-state">
+  <h2>{{ lang.pick("No matching words", "Keine passenden Wörter") }}</h2>
+  <p>{{ lang.pick("Adjust the filters or lower the minimum count.", "Passe die Filter an oder senke die Mindestanzahl.") }}</p>
+</section>
+{% else %}
+<p class="vocabulary-summary">
+  {{ lang.pick("Showing", "Angezeigt") }} {{ words.len() }}
+  {% if total_matching > words.len() %}{{ lang.pick("of", "von") }} {{ total_matching }}{% endif %}
+  {{ lang.pick("matching words", "passende Wörter") }}
+  {% if limit_value == "all" %}· {{ limit_label }}{% else %}· {{ lang.pick("top", "Top") }} {{ limit_label }}{% endif %}
+  {% if names_value == "hide" && hidden_names > 0 %}· {{ hidden_names }} {{ lang.pick("names hidden", "Namen ausgeblendet") }}{% endif %}
+</p>
+
+<div class="table-scroll">
+  <table class="table analyze-table">
+    <thead>
+      <tr>
+        <th class="select-col"><input type="checkbox" data-analyze-select-all aria-label="{{ lang.pick("Select all", "Alle auswählen") }}"></th>
+        <th><a class="sort-header" href="{{ word_sort_url }}" hx-get="{{ word_sort_url }}" hx-target="#analyze-results" hx-swap="innerHTML" hx-push-url="true">{{ lang.pick("Word", "Wort") }}{% if sort_value == "word" %}<span class="sort-arrow" aria-hidden="true">{% if sort_dir == "desc" %}▼{% else %}▲{% endif %}</span>{% endif %}</a></th>
+        <th><a class="sort-header" href="{{ base_sort_url }}" hx-get="{{ base_sort_url }}" hx-target="#analyze-results" hx-swap="innerHTML" hx-push-url="true">{{ lang.pick("Base word", "Basiswort") }}{% if sort_value == "base" %}<span class="sort-arrow" aria-hidden="true">{% if sort_dir == "desc" %}▼{% else %}▲{% endif %}</span>{% endif %}</a></th>
+        <th><a class="sort-header" href="{{ meaning_sort_url }}" hx-get="{{ meaning_sort_url }}" hx-target="#analyze-results" hx-swap="innerHTML" hx-push-url="true">{{ lang.pick("Meaning", "Bedeutung") }}{% if sort_value == "meaning" %}<span class="sort-arrow" aria-hidden="true">{% if sort_dir == "desc" %}▼{% else %}▲{% endif %}</span>{% endif %}</a></th>
+        <th><a class="sort-header" href="{{ count_sort_url }}" hx-get="{{ count_sort_url }}" hx-target="#analyze-results" hx-swap="innerHTML" hx-push-url="true">{{ lang.pick("Count", "Anzahl") }}{% if sort_value == "count" %}<span class="sort-arrow" aria-hidden="true">{% if sort_dir == "desc" %}▼{% else %}▲{% endif %}</span>{% endif %}</a></th>
+        <th class="analyze-actions">{{ lang.pick("Actions", "Aktionen") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for word in words %}
+      <tr data-status="{{ word.status_class }}">
+        <td class="select-col">
+          <input type="checkbox" name="selected" value="{{ word.key }}" form="analyze-bulk" aria-label='{{ lang.pick("Select", "Auswählen") }} {{ word.text }}'>
+        </td>
+        <td class="analyze-word-cell">
+          <span class="analyze-status-dot {{ word.status_class }}" title="{{ word.status_label }}"></span>
+          <button type="button" class="link-button analyze-word" hx-get="{{ word.panel_url }}" hx-target="#term-panel" hx-swap="innerHTML">{{ word.text }}</button>
+          {% call ui::rank_badge(word.enrichment.frequency_rank, word.enrichment.frequency_rank_class, word.enrichment.frequency_rank_is_base, false, lang) %}
+          {% if word.likely_name %}
+          <span class="name-mark" title="{{ lang.pick("Likely name", "Wahrscheinlicher Name") }}">◆</span>
+          {% endif %}
+        </td>
+        <td class="analyze-base">
+          {% if !word.enrichment.base_panel_url.is_empty() %}<button type="button" class="link-button" hx-get="{{ word.enrichment.base_panel_url }}" hx-target="#term-panel" hx-swap="innerHTML">{{ word.enrichment.base_word }}</button>{% else %}–{% endif %}
+        </td>
+        <td class="analyze-meaning">
+          {% call ui::meaning_cell(word.enrichment.meaning, word.enrichment.meaning_missing, word.enrichment.meaning_inherited, false, false, word.lookup_url, word.text, lang) %}
+        </td>
+        <td class="analyze-count">{{ word.hits }}×</td>
+        <td class="analyze-actions">
+          <form method="post" action="/study-list/status" hx-post="/study-list/status" hx-target="closest tr" hx-swap="outerHTML">
+            <input type="hidden" name="book" value="{{ text_id }}">
+            <input type="hidden" name="key" value="{{ word.key }}">
+            <input type="hidden" name="text" value="{{ word.text }}">
+            <button class="button small status-pill-known" type="submit" name="status" value="2">{{ lang.pick("Known", "Bekannt") }}</button>
+            <button class="button small status-pill-learning" type="submit" name="status" value="1">{{ lang.pick("Learning", "Lernend") }}</button>
+            <button class="button small status-pill-ignored" type="submit" name="status" value="3">{{ lang.pick("Ignore", "Ignorieren") }}</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}

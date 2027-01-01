@@ -1,0 +1,8 @@
+<nav class="lab-tools" aria-label="{{ lang.pick("Lab tools", "Labor-Werkzeuge") }}">
+  <a class="lab-tool-button{% if active_tool == "review" %} is-active{% endif %}" href="/lab/review">
+    {{ lang.pick("Review", "Wiederholen") }}
+  </a>
+  <a class="lab-tool-button{% if active_tool == "anki" %} is-active{% endif %}" href="/lab/anki-export">
+    {{ lang.pick("Anki Export", "Anki-Export") }}
+  </a>
+</nav>

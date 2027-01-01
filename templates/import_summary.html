@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Text imported", "Text importiert") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Import complete", "Import abgeschlossen") }}</h1>
+  </div>
+</div>
+
+<section class="section stack">
+  <h2>{{ title }}</h2>
+  <dl class="import-summary">
+    {% if chapters > 0 %}<div><dt>{{ lang.pick("Chapters", "Kapitel") }}</dt><dd>{{ chapters }}</dd></div>{% endif %}
+    <div><dt>{{ lang.pick("Pages", "Seiten") }}</dt><dd>{{ pages }}</dd></div>
+    <div><dt>{{ lang.pick("Words", "Wörter") }}</dt><dd>{{ words }}</dd></div>
+  </dl>
+  {% match lemmatization_notice %}
+  {% when Some with (notice) %}
+  <div class="notice" role="status">{{ notice }}</div>
+  {% when None %}{% endmatch %}
+  {% match lemmatization_warning %}
+  {% when Some with (warning) %}
+  <div class="alert" role="alert">{{ warning }}</div>
+  {% when None %}{% endmatch %}
+  <p class="hint">{{ lang.pick("Vocabulary entries are only created when you save a word while reading or mark a page as known.", "Vokabeln entstehen erst, wenn du beim Lesen ein Wort speicherst oder eine Seite als bekannt markierst.") }}</p>
+  <div class="form-actions">
+    <a class="button primary" href="/texts/{{ text_id }}">{{ lang.pick("Open reader", "Zum Leser") }}</a>
+    <a class="button" href="/">{{ lang.pick("Back to library", "Zur Bibliothek") }}</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Settings", "Einstellungen") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Settings", "Einstellungen") }}</h1>
+  </div>
+</div>
+
+<div class="settings-layout">
+  <p class="hint settings-intro">{{ lang.pick("Applies immediately.", "Wird sofort übernommen.") }}</p>
+  {% if has_error %}
+  <div class="alert" role="alert">{{ error }}</div>
+  {% endif %}
+
+  <section class="section settings-section" aria-label="{{ lang.pick("Preferences", "Einstellungen") }}">
+    <div class="settings-row">
+      <div class="settings-row-head">
+        <h2>{{ lang.pick("Language", "Sprache") }}</h2>
+      </div>
+      <form class="settings-form settings-form-inline" method="post" action="/settings/language" data-instant-language>
+        <div class="choice-group" role="radiogroup" aria-label="{{ lang.pick("Language", "Sprache") }}">
+          <label class="choice">
+            <input type="radio" name="lang" value="en"{% if !current_lang.is_de() %} checked{% endif %}>
+            English
+          </label>
+          <label class="choice">
+            <input type="radio" name="lang" value="de"{% if current_lang.is_de() %} checked{% endif %}>
+            Deutsch
+          </label>
+        </div>
+        <noscript><button class="button small primary" type="submit">{{ lang.pick("Save", "Speichern") }}</button></noscript>
+      </form>
+    </div>
+
+    <div class="settings-row">
+      <div class="settings-row-head">
+        <h2>{{ lang.pick("Appearance", "Darstellung") }}</h2>
+      </div>
+      <div class="settings-row-control">
+        <span class="settings-label">{{ lang.pick("Theme", "Theme") }}</span>
+        <div class="choice-group" data-theme-choice role="radiogroup" aria-label="{{ lang.pick("Theme", "Theme") }}">
+          <label class="choice">
+            <input type="radio" name="theme" value="system" checked>
+            {{ lang.pick("System", "System") }}
+          </label>
+          <label class="choice">
+            <input type="radio" name="theme" value="light">
+            {{ lang.pick("Light", "Hell") }}
+          </label>
+          <label class="choice">
+            <input type="radio" name="theme" value="dark">
+            {{ lang.pick("Dark", "Dunkel") }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <div class="settings-row-head">
+        <h2>{{ lang.pick("Dictionary", "Wörterbuch") }}</h2>
+        <p class="hint">{{ lang.pick("Choose the active template used by every Look up button. Keep {WORD} where the search term belongs. Up to 5 templates.", "Wähle die aktive Vorlage für jeden Nachschlagen-Button. {WORD} bleibt für den Suchbegriff stehen. Bis zu 5 Vorlagen.") }}</p>
+      </div>
+      <form class="settings-form settings-dictionary-form" method="post" action="/settings/dictionary">
+        <div class="settings-dictionary-list" data-dictionary-templates data-max-templates="{{ dictionary_max_templates }}">
+          {% for template in dictionary_templates %}
+          <div class="settings-dictionary-row" data-dictionary-row>
+            <label class="choice dictionary-active-choice" title="{{ lang.pick("Use this template for the Look up buttons", "Diese Vorlage für die Nachschlagen-Buttons verwenden") }}">
+              <input type="radio" name="dictionary_active" value="{{ loop.index0 }}"{% if loop.index0 == dictionary_active %} checked{% endif %}>
+              {{ lang.pick("Active", "Aktiv") }}
+            </label>
+            <input class="dictionary-template-input" type="text" name="dictionary_template" value="{{ template }}" maxlength="500" placeholder="https://www.dict.cc/?s={WORD}" autocomplete="off" spellcheck="false" aria-label="{{ lang.pick("URL template", "URL-Vorlage") }}">
+            <button class="button small dictionary-remove" type="button" data-dictionary-remove title="{{ lang.pick("Remove template", "Vorlage entfernen") }}" aria-label="{{ lang.pick("Remove template", "Vorlage entfernen") }}"{% if dictionary_templates.len() <= 1 %} hidden{% endif %}>{% include "partials/icons/trash.html" %}</button>
+          </div>
+          {% endfor %}
+        </div>
+        <template data-dictionary-row-template>
+          <div class="settings-dictionary-row" data-dictionary-row>
+            <label class="choice dictionary-active-choice" title="{{ lang.pick("Use this template for the Look up buttons", "Diese Vorlage für die Nachschlagen-Buttons verwenden") }}">
+              <input type="radio" name="dictionary_active" value="">
+              {{ lang.pick("Active", "Aktiv") }}
+            </label>
+            <input class="dictionary-template-input" type="text" name="dictionary_template" value="" maxlength="500" placeholder="https://www.dict.cc/?s={WORD}" autocomplete="off" spellcheck="false" aria-label="{{ lang.pick("URL template", "URL-Vorlage") }}">
+            <button class="button small dictionary-remove" type="button" data-dictionary-remove title="{{ lang.pick("Remove template", "Vorlage entfernen") }}" aria-label="{{ lang.pick("Remove template", "Vorlage entfernen") }}">{% include "partials/icons/trash.html" %}</button>
+          </div>
+        </template>
+        <div class="settings-dictionary-footer">
+          <button class="button small" type="button" data-dictionary-add{% if dictionary_templates.len() >= dictionary_max_templates %} hidden{% endif %}>{% include "partials/icons/plus.html" %}{{ lang.pick("Add template", "Vorlage hinzufügen") }}</button>
+          <button class="button small primary" type="submit">{{ lang.pick("Save", "Speichern") }}</button>
+        </div>
+        <p class="hint">{{ lang.pick("Default: https://www.dict.cc/?s={WORD}. Leave all fields blank to restore the default. Links open in a new tab, with a short cooldown to avoid rate limits.", "Standard: https://www.dict.cc/?s={WORD}. Alle Felder leer lassen, um den Standard wiederherzustellen. Links öffnen in einem neuen Tab, mit kurzer Wartezeit gegen Abfragelimits.") }}</p>
+      </form>
+    </div>
+
+    <div class="settings-row">
+      <div class="settings-row-head">
+        <h2>{{ lang.pick("Reading", "Lesen") }}</h2>
+      </div>
+      <form class="settings-form settings-form-inline settings-reading-form" method="post" action="/settings/hover-meaning" data-instant-hover-meaning>
+        <label class="choice">
+          <input type="checkbox" name="hover_meaning" value="true"{% if hover_meaning %} checked{% endif %} data-hover-meaning-toggle>
+          {{ lang.pick("Show meaning on hover", "Bedeutung beim Überfahren zeigen") }}
+        </label>
+        <noscript><button class="button small primary" type="submit">{{ lang.pick("Save", "Speichern") }}</button></noscript>
+        <p class="hint">{{ lang.pick("Show the meaning on hover. Turn it off if you would rather look words up yourself first.", "Zeigt die Bedeutung beim Darüberfahren. Schalte es aus, wenn du lieber erst selbst überlegst.") }}</p>
+      </form>
+    </div>
+
+    <div class="settings-row">
+      <div class="settings-row-head">
+        <h2>{{ lang.pick("Violet underline", "Violette Unterstreichung") }}</h2>
+        <p class="hint">{{ lang.pick("Unknown words up to this multiple of your known base words get a solid violet underline instead of a dotted one.", "Unbekannte Wörter bis zum Vielfachen deiner bekannten Grundwörter erhalten eine durchgezogene violette statt einer gepunkteten Unterstreichung.") }}</p>
+      </div>
+      <form class="settings-form settings-reading-form" method="post" action="/settings/stretch-multiplier" data-instant-stretch>
+        <div class="settings-stretch-row">
+          <label class="settings-stretch-label" for="stretch-multiplier">{{ lang.pick("Multiplier", "Faktor") }}</label>
+          <input id="stretch-multiplier" class="settings-stretch-input" type="number" name="multiplier" min="0" max="10" step="0.1" value="{{ stretch_multiplier_input }}" required inputmode="decimal">
+          <span class="hint">{{ lang.pick("× known base words", "× bekannte Grundwörter") }}</span>
+          <noscript><button class="button small primary" type="submit">{{ lang.pick("Save", "Speichern") }}</button></noscript>
+        </div>
+        <p class="hint">{{ stretch_preview }}</p>
+        <p class="hint">{{ lang.pick("0 turns it off. Default: 2.", "0 schaltet sie aus. Standard: 2.") }}</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section settings-section" id="word-forms" aria-label="{{ lang.pick("Word forms", "Wortformen") }}">
+    <div class="settings-row-head">
+      <div>
+        <h2>{{ lang.pick("Word forms", "Wortformen") }}</h2>
+        <p class="hint">{{ lang.pick("Word forms such as Häuser → Haus are recognized automatically when you import a book. Run a full scan if you imported books earlier or added new base words.", "Wortformen wie Häuser → Haus werden beim Importieren eines Buchs automatisch erkannt. Starte einen vollständigen Scan, wenn du Bücher früher importiert oder neue Grundwörter hinzugefügt hast.") }}</p>
+      </div>
+    </div>
+    <p class="hint settings-word-forms-status">{{ lemmatize_index_count_label }} {{ lang.pick("mappings", "Zuordnungen") }}{% match lemmatize_last_built_label %}{% when Some with (built) %} · {{ lang.pick("last built", "zuletzt gebaut") }}: <time datetime="{{ lemmatize_last_built_exact.as_deref().unwrap_or("") }}" title="{{ lemmatize_last_built_exact.as_deref().unwrap_or("") }}">{{ built }}</time>{% when None %}{% endmatch %}</p>
+    {% match lemmatize_scan_error %}
+    {% when Some with (message) %}
+    <div class="alert" role="alert">{{ message }}</div>
+    {% when None %}
+    {% endmatch %}
+    <form method="post" action="/settings/lemmatize" data-scan-form aria-describedby="scan-status"{% if lemmatize_large_model_available %} data-large-model-available="true"{% endif %}>
+      <input type="hidden" name="model" value="" data-model-input>
+      <button class="button primary" type="submit" data-scan-button>
+        <span data-scan-label-default>{{ lang.pick("Scan all books", "Alle Bücher scannen") }}</span>
+        <span data-scan-label-busy hidden><span class="spinner" aria-hidden="true"></span> {{ lang.pick("Scanning… this may take a few minutes", "Scannen… das kann ein paar Minuten dauern") }}</span>
+      </button>
+      <p id="scan-status" class="hint scan-status" role="status" aria-live="polite" hidden>{{ lang.pick("Scanning all books with spaCy. Please keep this page open — the button stays disabled until the scan finishes.", "Alle Bücher werden mit spaCy gescannt. Bitte halte diese Seite geöffnet — die Schaltfläche bleibt deaktiviert, bis der Scan fertig ist.") }}</p>
+    </form>
+    {% match lemmatize_summary %}
+    {% when Some with (summary) %}
+    <p class="hint lemmatize-result">{{ lang.pick("Scanned", "Gescannt") }} {{ summary.texts_scanned_label }} {{ lang.pick("books", "Bücher") }} · {{ summary.forms_added_label }} {{ lang.pick("forms added", "Formen ergänzt") }} · {{ summary.linked_label }} {{ lang.pick("forms linked", "Formen verknüpft") }}</p>
+    {% if summary.stats_refreshed %}<p class="hint">{{ lang.pick("Library status bars will refresh on the next Library visit.", "Die Statusbalken der Bibliothek werden beim nächsten Besuch der Bibliothek aktualisiert.") }}</p>{% endif %}
+    {% when None %}
+    {% endmatch %}
+    {% if lemmatize_large_model_available %}
+    <dialog id="model-dialog" class="model-dialog" data-model-dialog aria-labelledby="model-dialog-title"{% if lemmatize_model_dialog_open %} open{% endif %}>
+      <h2 id="model-dialog-title">{{ lang.pick("Which spaCy model should be used?", "Welches spaCy-Modell soll verwendet werden?") }}</h2>
+      <p class="hint">{{ lang.pick("The large German model is installed. It can be more accurate, but a scan takes longer.", "Das große deutsche Modell ist installiert. Es kann genauer sein, aber ein Scan dauert länger.") }}</p>
+      <form method="post" action="/settings/lemmatize" class="model-dialog-choices" data-model-form>
+        <button class="button primary" type="submit" name="model" value="de_core_news_lg" data-model-choice="de_core_news_lg">{{ lang.pick("Large model (de_core_news_lg)", "Großes Modell (de_core_news_lg)") }}</button>
+        <button class="button" type="submit" name="model" value="de_core_news_md" data-model-choice="de_core_news_md">{{ lang.pick("Default model (de_core_news_md)", "Standardmodell (de_core_news_md)") }}</button>
+        <a class="button" href="/settings#word-forms">{{ lang.pick("Cancel", "Abbrechen") }}</a>
+      </form>
+    </dialog>
+    {% endif %}
+  </section>
+
+  <section class="section settings-section" aria-label="{{ lang.pick("Keyboard shortcuts", "Tastenkürzel") }}">
+    <div class="settings-row-head">
+      <div>
+        <h2>{{ lang.pick("Keyboard shortcuts", "Tastenkürzel") }}</h2>
+        <p class="hint">{{ lang.pick("Click a box, then press a key. Backspace clears it. n and p flip pages. Quick lookup: hover a word and hold the modifier key to show its meaning.", "Klicke ein Feld an und drücke eine Taste. Rücktaste löscht sie. Mit n und p blätterst du. Schnellansicht: Wort anfahren und Zusatztaste gedrückt halten, um die Bedeutung zu sehen.") }}</p>
+      </div>
+    </div>
+    <form class="settings-form" method="post" action="/settings/shortcuts" data-instant-shortcuts>
+      <div class="settings-shortcut-groups">
+        <fieldset class="settings-shortcut-group">
+          <legend>{{ lang.pick("Status keys", "Statustasten") }}</legend>
+          <div class="shortcut-grid">
+            <label class="field">{{ lang.pick("Unknown", "Unbekannt") }}
+              <input class="shortcut-input" type="text" name="unknown" maxlength="1" value="{{ shortcuts.unknown }}" data-key-capture placeholder="–" autocomplete="off" autocapitalize="off" spellcheck="false" required title="{{ lang.pick("Click, then press a letter or digit.", "Klicken, dann einen Buchstaben oder eine Ziffer drücken.") }}" aria-label="{{ lang.pick("Unknown status key", "Taste für Unbekannt") }}">
+            </label>
+            <label class="field">{{ lang.pick("Learning", "Lernend") }}
+              <input class="shortcut-input" type="text" name="learning" maxlength="1" value="{{ shortcuts.learning }}" data-key-capture placeholder="–" autocomplete="off" autocapitalize="off" spellcheck="false" required title="{{ lang.pick("Click, then press a letter or digit.", "Klicken, dann einen Buchstaben oder eine Ziffer drücken.") }}" aria-label="{{ lang.pick("Learning status key", "Taste für Lernend") }}">
+            </label>
+            <label class="field">{{ lang.pick("Known", "Bekannt") }}
+              <input class="shortcut-input" type="text" name="known" maxlength="1" value="{{ shortcuts.known }}" data-key-capture placeholder="–" autocomplete="off" autocapitalize="off" spellcheck="false" required title="{{ lang.pick("Click, then press a letter or digit.", "Klicken, dann einen Buchstaben oder eine Ziffer drücken.") }}" aria-label="{{ lang.pick("Known status key", "Taste für Bekannt") }}">
+            </label>
+            <label class="field">{{ lang.pick("Ignored", "Ignoriert") }}
+              <input class="shortcut-input" type="text" name="ignored" maxlength="1" value="{{ shortcuts.ignored }}" data-key-capture placeholder="–" autocomplete="off" autocapitalize="off" spellcheck="false" required title="{{ lang.pick("Click, then press a letter or digit.", "Klicken, dann einen Buchstaben oder eine Ziffer drücken.") }}" aria-label="{{ lang.pick("Ignored status key", "Taste für Ignoriert") }}">
+            </label>
+            <label class="field">{{ lang.pick("Sentence translation", "Satzübersetzung") }}
+              <input class="shortcut-input" type="text" name="translate" maxlength="1" value="{{ shortcuts.translate }}" data-key-capture placeholder="–" autocomplete="off" autocapitalize="off" spellcheck="false" required title="{{ lang.pick("Click, then press a letter or digit.", "Klicken, dann einen Buchstaben oder eine Ziffer drücken.") }}" aria-label="{{ lang.pick("Sentence translation key", "Taste für Satzübersetzung") }}">
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="settings-shortcut-group settings-shortcut-lookup">
+          <legend class="sr-only">{{ lang.pick("Quick lookup", "Schnellansicht") }}</legend>
+          <label class="field">{{ lang.pick("Quick lookup", "Schnellansicht") }}
+            <input class="shortcut-input{% if shortcuts.lookup.is_off() %} is-off{% endif %}" type="text" value="{{ shortcuts.lookup_label(lang) }}" data-modifier-capture placeholder="–" autocomplete="off" autocapitalize="off" spellcheck="false" title="{{ lang.pick("Click, then press Alt, Ctrl or Shift. Backspace turns it off.", "Klicken, dann Alt, Strg oder Umschalt drücken. Mit Rücktaste deaktivierst du sie.") }}" aria-label="{{ lang.pick("Quick lookup key", "Taste für Schnellansicht") }}">
+            <input type="hidden" name="lookup" value="{{ shortcuts.lookup.as_str() }}" data-modifier-value>
+          </label>
+        </fieldset>
+      </div>
+      <noscript>
+        <div class="form-actions">
+          <button class="button small primary" type="submit">{{ lang.pick("Save shortcuts", "Tastenkürzel speichern") }}</button>
+        </div>
+      </noscript>
+    </form>
+  </section>
+
+  <section class="section settings-section" aria-label="{{ lang.pick("About and diagnostics", "Info und Diagnose") }}">
+    <div class="settings-row-head">
+      <div>
+        <h2>{{ lang.pick("About and diagnostics", "Info und Diagnose") }}</h2>
+        <p class="hint">{{ lang.pick("The first things to check when a scan fails.", "Das Erste, was du prüfen solltest, wenn ein Scan fehlschlägt.") }}</p>
+      </div>
+    </div>
+    <dl class="import-summary diagnostics-list">
+      <div class="diagnostics-db">
+        <dt>{{ lang.pick("Database", "Datenbank") }}</dt>
+        <dd>
+          <span class="db-path" title="{{ db_path }}">{{ db_file_name }} <span class="db-size">({{ db_size_label }})</span></span>
+          <a class="button small primary" href="/settings/backup" download>{{ lang.pick("Download", "Herunterladen") }}</a>
+        </dd>
+      </div>
+    </dl>
+    <p class="settings-note">{{ lang.pick("The download is a consistent SQLite snapshot (texts, vocabulary and settings); the server keeps running.", "Der Download ist eine konsistente SQLite-Kopie (Texte, Vokabeln und Einstellungen); der Server läuft weiter.") }}</p>
+    <details class="settings-diagnostics">
+      <summary>{{ lang.pick("Environment details", "Umgebungsdetails") }}</summary>
+      <dl class="import-summary diagnostics-list">
+        <div><dt>{{ lang.pick("App version", "App-Version") }}</dt><dd>{{ app_version }}</dd></div>
+        <div><dt>Python</dt><dd>{{ python }}</dd></div>
+        <div><dt>spaCy {{ lang.pick("model", "Modell") }}</dt><dd>{{ spacy_model }}</dd></div>
+        <div><dt>{{ lang.pick("Lemmatizer script", "Lemmatizer-Skript") }}</dt><dd>{{ lemmatizer_script }}</dd></div>
+      </dl>
+    </details>
+  </section>
+</div>
+{% endblock %}

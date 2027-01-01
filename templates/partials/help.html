@@ -1,0 +1,36 @@
+<div class="help-head">
+  <h2>{{ lang.pick("Help", "Hilfe") }}</h2>
+  <button type="button" class="help-close" data-help-close aria-label="{{ lang.pick("Close help", "Hilfe schließen") }}" title="{{ lang.pick("Close", "Schließen") }}">{% include "partials/icons/x.html" %}</button>
+</div>
+
+<ol class="help-steps">
+  <li><strong>{{ lang.pick("Import a text.", "Text importieren.") }}</strong> {{ lang.pick("Library → Import text: paste, or upload .txt/.md or a DRM-free EPUB.", "Bibliothek → Text importieren: einfügen oder .txt/.md bzw. DRM-freies EPUB hochladen.") }}</li>
+  <li><strong>{{ lang.pick("Read and click a word.", "Lesen und Wort anklicken.") }}</strong> {{ lang.pick("The panel shows its meaning and example. Hover over a word to see its meaning.", "Das Panel zeigt Bedeutung und Beispiel. Fahre mit der Maus über ein Wort, um die Bedeutung zu sehen.") }}</li>
+  <li><strong>{{ lang.pick("Set its status.", "Status setzen.") }}</strong> {{ lang.pick("Click a status, or press its key. Forms share status, meaning, and example with their base word.", "Status anklicken oder Taste drücken. Formen teilen Status, Bedeutung und Beispiel mit ihrem Basiswort.") }}</li>
+  <li><strong>{{ lang.pick("Mark the page read.", "Seite als gelesen markieren.") }}</strong> {{ lang.pick("Pages also complete automatically after enough reading time.", "Seiten vervollständigen sich nach genug Lesezeit auch automatisch.") }}</li>
+</ol>
+
+<h3 class="help-sub">{{ lang.pick("Word colors", "Wortfarben") }}</h3>
+<p class="help-colors">
+  <span><i class="help-dot help-dot-unknown"></i>{{ lang.pick("Unknown", "Unbekannt") }}</span>
+  <span><i class="help-dot help-dot-learning"></i>{{ lang.pick("Learning", "Lernend") }}</span>
+  <span><i class="help-dot help-dot-known"></i>{{ lang.pick("Known", "Bekannt") }}</span>
+  <span><i class="help-dot help-dot-ignored"></i>{{ lang.pick("Ignored", "Ignoriert") }}</span>
+</p>
+
+<h3 class="help-sub">{{ lang.pick("Reader shortcuts", "Tastenkürzel im Lesemodus") }}</h3>
+<table class="help-keys">
+  <tbody>
+    <tr><td><kbd>n</kbd> / <kbd>→</kbd></td><td>{{ lang.pick("Next page", "Nächste Seite") }}</td></tr>
+    <tr><td><kbd>p</kbd> / <kbd>←</kbd></td><td>{{ lang.pick("Previous page", "Vorherige Seite") }}</td></tr>
+    <tr><td><kbd>{{ shortcuts.unknown }}</kbd> <kbd>{{ shortcuts.learning }}</kbd> <kbd>{{ shortcuts.known }}</kbd> <kbd>{{ shortcuts.ignored }}</kbd></td><td>{{ lang.pick("Set status of the word under the pointer", "Status des Wortes unter dem Zeiger setzen") }}</td></tr>
+    <tr><td><kbd>{{ shortcuts.translate }}</kbd></td><td>{{ lang.pick("Translate the sentence of the hovered word or open panel", "Den Satz des überfahrenen Wortes oder des offenen Panels übersetzen") }}</td></tr>
+    {% if !shortcuts.lookup.is_off() %}
+    <tr><td><kbd>{{ shortcuts.lookup_label(lang) }}</kbd></td><td>{{ lang.pick("Toggle quick lookup for the hovered word", "Schnellansicht für das Wort unter dem Zeiger umschalten") }}</td></tr>
+    {% endif %}
+    <tr><td><kbd>Ctrl+Z</kbd> / <kbd>⌘Z</kbd></td><td>{{ lang.pick("Undo the last status change", "Letzte Statusänderung rückgängig") }}</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>{{ lang.pick("Close help / popup / panel", "Hilfe / Popup / Panel schließen") }}</td></tr>
+  </tbody>
+</table>
+
+<p class="hint">{{ lang.pick("Language, theme, shortcuts and backup live in Settings. Under Word forms you can rebuild the word index if a scan is needed.", "Sprache, Theme, Tastenkürzel und Backup findest du in den Einstellungen. Unter Wortformen kannst du den Wortindex neu aufbauen, falls ein Scan nötig ist.") }}</p>

@@ -1,0 +1,8 @@
+<div class="compound-parts">
+  {% for part in parts %}
+  <span class="compound-part">
+    <span class="compound-part-dot {{ part.status_class }}" title="{{ part.status_label }}"></span>
+    <strong>{{ part.text }}</strong>{% if !part.meaning.is_empty() %} <span class="compound-part-meaning">{{ part.meaning }}</span>{% endif %}
+  </span>
+  {% endfor %}
+</div>

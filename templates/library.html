@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Library", "Bibliothek") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Library", "Bibliothek") }}</h1>
+  </div>
+  <div class="page-actions">
+    <form class="site-search library-search" action="/" method="get" role="search">
+      {% include "partials/icons/search.html" %}
+      <input class="site-search-input" type="search" name="q" value="{{ search_query }}" placeholder="{{ lang.pick("Search library…", "Bibliothek durchsuchen…") }}" aria-label="{{ lang.pick("Search library", "Bibliothek durchsuchen") }}">
+    </form>
+    <a class="button primary" href="/texts/new">{% include "partials/icons/file-plus.html" %}{{ lang.pick("Import text", "Text importieren") }}</a>
+  </div>
+</div>
+
+{% match hero %}
+{% when Some with (hero) %}
+<section class="continue-hero" aria-label="{{ lang.pick("Continue reading", "Weiterlesen") }}">
+  <div class="continue-main">
+    <p class="continue-label">{{ lang.pick("Continue reading", "Weiterlesen") }}</p>
+    <h2><a class="text-title" href="/texts/{{ hero.id }}">{{ hero.title }}</a></h2>
+    {% if hero.chapter_title != "" %}<p class="continue-chapter">{{ hero.chapter_title }}</p>{% endif %}
+    <div class="progress-bar" role="img" aria-label="{{ hero.progress_percent }}%"><span style="width: {{ hero.progress_percent }}%"></span></div>
+    <p class="continue-meta"><strong>{{ hero.progress_percent }}%</strong> · {{ lang.pick("Page", "Seite") }} {{ hero.current_page }}/{{ hero.page_count }} · ~{{ hero.words_remaining_label }} {{ lang.pick("words left", "Wörter übrig") }}</p>
+  </div>
+  <div class="continue-actions">
+    {% match hero.difficulty %}
+    {% when Some with (level) %}
+    <span class="level-badge {{ level.class }}" title="{{ level.tooltip }}">{{ level.label }}</span>
+    {% when None %}
+    {% endmatch %}
+    <a class="button primary" href="/texts/{{ hero.id }}">{{ lang.pick("Continue", "Weiterlesen") }}{% include "partials/icons/arrow-right.html" %}</a>
+    <a class="button" href="/study-list?book={{ hero.id }}">{% include "partials/icons/analyze.html" %}{{ lang.pick("Study words", "Wörter lernen") }}</a>
+  </div>
+</section>
+{% when None %}
+{% endmatch %}
+
+
+{% if texts.is_empty() && !search_query.is_empty() %}
+<section class="empty-state">
+  <h2>{{ lang.pick("No matches", "Keine Treffer") }}</h2>
+  <p>{{ lang.pick("No texts match", "Keine Texte passend zu") }} „{{ search_query }}“.</p>
+  <p><a class="button" href="/">{{ lang.pick("Clear search", "Suche löschen") }}</a></p>
+</section>
+{% else if texts.is_empty() %}
+<section class="empty-state">
+  <h2>{{ lang.pick("No texts yet", "Noch keine Texte") }}</h2>
+  <p>{{ lang.pick("Import your first German text to start reading.", "Importiere deinen ersten deutschen Text, um mit dem Lesen zu beginnen.") }}</p>
+  <ol class="empty-steps">
+    <li>{{ lang.pick("Import a text (paste, .txt/.md, or a DRM-free EPUB).", "Text importieren (einfügen, .txt/.md oder ein DRM-freies EPUB).") }}</li>
+    <li>{{ lang.pick("Click a word — or hover over it to see its meaning.", "Wort anklicken — oder mit der Maus darüberfahren, um die Bedeutung zu sehen.") }}</li>
+    <li>{{ lang.pick("Set its status and meaning; it lands in Vocabulary.", "Status und Bedeutung setzen; das Wort landet im Vokabular.") }}</li>
+  </ol>
+  <p>{{ lang.pick("You can also import vocabulary from CSV on the Vocabulary page.", "Deine Vokabeln kannst du zusätzlich auf der Seite Vokabeln per CSV importieren.") }}</p>
+  <a class="button primary" href="/texts/new">{{ lang.pick("Import text", "Text importieren") }}</a>
+</section>
+{% else %}
+<div class="library-legend" aria-label="{{ lang.pick("Word status colors", "Farben der Wortstatus") }}">
+  <span><i class="legend-dot status-unknown-dot"></i>{{ lang.pick("Unknown", "Unbekannt") }}</span>
+  <span><i class="legend-dot status-learning-dot"></i>{{ lang.pick("Learning", "Lernend") }}</span>
+  <span><i class="legend-dot status-known-dot"></i>{{ lang.pick("Known", "Bekannt") }}</span>
+  <span><i class="legend-dot status-ignored-dot"></i>{{ lang.pick("Ignored", "Ignoriert") }}</span>
+</div>
+<div class="table-scroll">
+  <table class="table library-table">
+    <thead>
+      <tr>
+        {% for header in headers %}
+        <th scope="col" class="{{ header.class }}" aria-sort="{{ header.aria_sort }}">
+          <a class="sort-link" href="{{ header.url }}" title="{{ header.tooltip }}">{{ header.label }}{% if header.active %}<span class="sort-indicator" aria-hidden="true">{{ header.indicator }}</span>{% endif %}</a>
+        </th>
+        {% endfor %}
+        <th scope="col"><span class="sr-only">{{ lang.pick("Actions", "Aktionen") }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for text in texts %}
+      <tr>
+        <td class="library-title-cell">
+          <span data-title-display>
+            <a class="text-title" href="/texts/{{ text.id }}">{{ text.title }}</a>
+            <span class="text-progress">({{ text.current_page }}/{{ text.page_count }})</span>
+            <button type="button" class="rename-trigger" data-rename-trigger="rename-form-{{ text.id }}" aria-label="{{ lang.pick("Rename", "Umbenennen") }}" title="{{ lang.pick("Rename", "Umbenennen") }}">{% include "partials/icons/pencil.html" %}</button>
+          </span>
+          <form class="rename-inline" id="rename-form-{{ text.id }}" method="post" action="/texts/{{ text.id }}/rename" hidden>
+            <label class="sr-only" for="title-{{ text.id }}">{{ lang.pick("New title", "Neuer Titel") }}</label>
+            <input id="title-{{ text.id }}" type="text" name="title" value="{{ text.title }}" maxlength="200" required>
+            <button type="submit" class="rename-save" aria-label="{{ lang.pick("Save", "Speichern") }}" title="{{ lang.pick("Save", "Speichern") }}">{% include "partials/icons/check.html" %}</button>
+            <button type="button" class="rename-cancel" data-rename-cancel="rename-form-{{ text.id }}" aria-label="{{ lang.pick("Cancel", "Abbrechen") }}" title="{{ lang.pick("Cancel", "Abbrechen") }}">{% include "partials/icons/x.html" %}</button>
+          </form>
+        </td>
+        <td class="library-number">{{ text.total_words_label }}</td>
+        <td class="library-level-cell">
+          {% match text.difficulty %}
+          {% when Some with (level) %}
+          <span class="level-badge {{ level.class }}" title="{{ level.tooltip }}">{{ level.label }}</span>
+          {% when None %}
+          <span class="level-badge level-none" title="{{ lang.pick("Not enough ranked words to estimate a level.", "Zu wenige gelistete Wörter für eine Einschätzung.") }}">–</span>
+          {% endmatch %}
+        </td>
+        <td class="library-status-cell">
+          {% if text.has_stats %}
+          <div class="status-bar" role="img" aria-label="{{ text.bar_label }}" title="{{ text.bar_label }}">
+            {% for segment in text.segments %}{% if segment.count > 0 %}<span class="bar-seg {{ segment.class }}" style="flex-grow: {{ segment.count }}" title="{{ segment.label }}: {{ segment.count }} ({{ segment.percent_label }})"></span>{% endif %}{% endfor %}
+          </div>
+          {% else %}
+          <div class="status-bar status-bar-empty" aria-hidden="true"></div>
+          {% endif %}
+        </td>
+        <td class="library-last-read">{{ text.last_read }}</td>
+        <td class="row-actions">
+          <details class="row-menu">
+            <summary aria-label="{{ lang.pick("Actions", "Aktionen") }}">…</summary>
+            <div class="row-menu-panel">
+              <a class="menu-item" href="/study-list?book={{ text.id }}">
+                <span class="menu-icon" aria-hidden="true">{% include "partials/icons/analyze.html" %}</span>
+                <span>{{ lang.pick("Study words", "Wörter lernen") }}</span>
+              </a>
+              <form class="menu-action" method="post" action="/texts/{{ text.id }}/delete" data-delete-form>
+                <button class="menu-item menu-item-danger" type="button" data-delete-start>
+                  <span class="menu-icon" aria-hidden="true">{% include "partials/icons/trash.html" %}</span>
+                  <span>{{ lang.pick("Delete", "Löschen") }}</span>
+                </button>
+                <div class="delete-confirm" hidden>
+                  <span>{{ lang.pick("Really delete?", "Wirklich löschen?") }}</span>
+                  <button type="submit" class="button small danger">{{ lang.pick("Delete", "Löschen") }}</button>
+                  <button type="button" class="button small" data-delete-cancel>{{ lang.pick("Cancel", "Abbrechen") }}</button>
+                </div>
+              </form>
+            </div>
+          </details>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

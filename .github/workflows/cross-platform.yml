@@ -1,0 +1,136 @@
+name: Cross-platform CI
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: cross-platform-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            label: macOS arm64
+          - runner: ubuntu-22.04
+            label: Linux x86_64
+    name: Rust tests (${{ matrix.label }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Show runner details
+        run: |
+          uname -a
+          sw_vers 2>/dev/null || true
+          rustc -Vv
+          python3 --version || true
+
+      - name: Run Rust tests
+        run: cargo test --locked
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Verify binary architecture
+        run: |
+          file target/release/wordbytes
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            arch -arm64 target/release/wordbytes --version
+          else
+            ./target/release/wordbytes --version
+          fi
+
+      - name: Smoke-test the server
+        run: |
+          set -euo pipefail
+          db="$RUNNER_TEMP/wordbytes-ci-${RUNNER_OS}.db"
+          log="$RUNNER_TEMP/wordbytes-ci-${RUNNER_OS}.log"
+          ./target/release/wordbytes --no-open --port 18787 --db "$db" > "$log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18787/ >/dev/null; then
+              echo "WordBytes responded on http://127.0.0.1:18787/"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "WordBytes did not start in time"
+          cat "$log"
+          exit 1
+
+  lemmatizer-smoke:
+    # Exercises the Python/spaCy lemmatizer with multiple worker processes
+    # (spawn on macOS, fork on Linux).
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            label: macOS arm64
+          - runner: ubuntu-22.04
+            label: Linux x86_64
+    name: Lemmatizer smoke (${{ matrix.label }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install spaCy and the German model
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install spacy
+          python -m spacy download de_core_news_md
+
+      - name: Run the lemmatizer with multiple workers
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import pathlib
+
+          path = pathlib.Path("lemmatizer-input.jsonl")
+          with path.open("w", encoding="utf-8") as handle:
+              for text_id, content in enumerate(
+                  ["Die Häuser sind groß.", "Ich gehe nach Hause."], start=1
+              ):
+                  handle.write(
+                      json.dumps({"text_id": text_id, "content": content}, ensure_ascii=False)
+                      + "\n"
+                  )
+          PY
+          python scripts/lemmatize.py \
+            --model de_core_news_md \
+            --input lemmatizer-input.jsonl \
+            --jobs 2 > lemmatizer-output.jsonl
+          python - <<'PY'
+          import json
+          import pathlib
+
+          rows = [
+              json.loads(line)
+              for line in pathlib.Path("lemmatizer-output.jsonl")
+              .read_text(encoding="utf-8")
+              .splitlines()
+              if line.strip()
+          ]
+          assert rows, "lemmatizer produced no output"
+          assert any(row["lemma_key"] == "haus" for row in rows), rows
+          print(f"OK: {len(rows)} mappings, lemma 'haus' found")
+          PY
+

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Anki Export", "Anki-Export") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Anki Export", "Anki-Export") }}</h1>
+    <p class="subtitle">{{ lang.pick("Export your vocabulary for Anki.", "Exportiere deine Vokabeln für Anki.") }}</p>
+  </div>
+</div>
+
+{% include "partials/lab_nav.html" %}
+
+<form class="stack form-panel lab-anki-form" method="get" action="/lab/anki-export/download">
+  <input type="hidden" name="submitted" value="true">
+  <label class="field field-narrow">{{ lang.pick("Entries", "Einträge") }}
+    <select name="kind">
+      <option value="base"{% if kind_value == "base" %} selected{% endif %}>{{ lang.pick("Base words / families (recommended)", "Grundwörter / Wortfamilien (empfohlen)") }}</option>
+      <option value="all"{% if kind_value == "all" %} selected{% endif %}>{{ lang.pick("All words including forms", "Alle Wörter inklusive Formen") }}</option>
+    </select>
+  </label>
+
+  <fieldset class="lab-check-group">
+    <legend>{{ lang.pick("Statuses to include", "Einzuschließende Status") }}</legend>
+    <label class="choice"><input type="checkbox" name="status_unknown" value="true"{% if status_unknown %} checked{% endif %}>{{ lang.pick("Unknown", "Unbekannt") }}</label>
+    <label class="choice"><input type="checkbox" name="status_learning" value="true"{% if status_learning %} checked{% endif %}>{{ lang.pick("Learning", "Lernend") }}</label>
+    <label class="choice"><input type="checkbox" name="status_known" value="true"{% if status_known %} checked{% endif %}>{{ lang.pick("Known", "Bekannt") }}</label>
+    <label class="choice"><input type="checkbox" name="status_ignored" value="true"{% if status_ignored %} checked{% endif %}>{{ lang.pick("Ignored", "Ignoriert") }}</label>
+  </fieldset>
+
+  <label class="choice">
+    <input type="checkbox" name="only_with_meaning" value="true"{% if only_with_meaning %} checked{% endif %}>
+    {{ lang.pick("Only entries with a meaning", "Nur Einträge mit Bedeutung") }}
+  </label>
+
+  <label class="field field-narrow">{{ lang.pick("File format", "Dateiformat") }}
+    <select name="format">
+      <option value="tsv"{% if format_value == "tsv" %} selected{% endif %}>{{ lang.pick("Anki TSV (.txt) — recommended", "Anki TSV (.txt) — empfohlen") }}</option>
+      <option value="csv"{% if format_value == "csv" %} selected{% endif %}>{{ lang.pick("CSV with headers (.csv)", "CSV mit Kopfzeile (.csv)") }}</option>
+    </select>
+  </label>
+
+  <div class="form-actions lab-form-actions">
+    <button class="button primary" type="submit">{% include "partials/icons/download.html" %}{{ lang.pick("Download Anki file", "Anki-Datei herunterladen") }}</button>
+  </div>
+</form>
+
+<section class="section stack lab-help-section">
+  <h2>{{ lang.pick("How to import into Anki", "So importierst du in Anki") }}</h2>
+  <p>{{ lang.pick("Use Anki's File → Import and pick the downloaded file. The columns are:", "Nutze in Anki Datei → Importieren und wähle die heruntergeladene Datei. Die Spalten sind:") }}</p>
+  <ol class="lab-steps">
+    <li><strong>Front</strong> — {{ lang.pick("word, with der/die/das for nouns when known", "Wort, bei Nomen mit der/die/das, wenn bekannt") }}</li>
+    <li><strong>Back</strong> — {{ lang.pick("meaning, plus plural when known", "Bedeutung, plus Plural wenn bekannt") }}</li>
+    <li><strong>Example</strong> — {{ lang.pick("example sentence", "Beispielsatz") }}</li>
+    <li><strong>Tags</strong> — {{ lang.pick("wordbytes, status, and part of speech", "wordbytes, Status und Wortart") }}</li>
+  </ol>
+  <p class="hint">{{ lang.pick("For the TSV file, choose Tab as the field separator and do not enable “First line is a header”.", "Wähle bei der TSV-Datei Tab als Trennzeichen und aktiviere nicht „Erste Zeile ist Kopfzeile“.") }}</p>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+<footer class="reader-footer">
+  {% if !page.is_guide %}
+  <div class="reader-footer-main">
+    {% if show_page_nav %}
+    <div class="reader-nav">
+      {% if has_prev %}<a id="prev-page" class="button" href="{{ prev_url }}">{% include "partials/icons/arrow-left.html" %}{{ lang.pick("Previous", "Zurück") }}</a>{% else %}<span></span>{% endif %}
+      {% if has_next %}<a id="next-page" class="button" href="{{ next_url }}">{{ lang.pick("Next", "Weiter") }}{% include "partials/icons/arrow-right.html" %}</a>{% else %}<span></span>{% endif %}
+    </div>
+    {% endif %}
+    <form method="post" action="/texts/{{ page.text_id }}/pages/{{ page.page_number }}/read" class="mark-read-form" data-reader-inline-read data-read-label="{{ lang.pick("Read", "Gelesen") }}">
+      <label class="mark-read-label">
+        <input type="checkbox" name="set_unknowns_known" value="true">
+        {{ lang.pick("Also mark unknown words as known", "Auch unbekannte Wörter als bekannt markieren") }}
+      </label>
+      <button class="button primary" type="submit">{% include "partials/icons/check.html" %}{{ lang.pick("Page read", "Seite gelesen") }}</button>
+    </form>
+  </div>
+  {% endif %}
+  {% if page.source != "epub" || has_prev_chapter || has_next_chapter %}
+  <div class="reader-footer-secondary">
+    {% if page.source != "epub" %}<a class="reader-footer-link" href="/texts/{{ page.text_id }}/pages/{{ page.page_number }}/edit">{% include "partials/icons/pencil.html" %}{{ lang.pick("Edit page", "Seite bearbeiten") }}</a>{% endif %}
+    {% if has_prev_chapter || has_next_chapter %}
+    <div class="reader-chapter-nav">
+      {% if has_prev_chapter %}<a class="reader-footer-link" href="{{ prev_chapter_url }}">{% include "partials/icons/arrow-left.html" %}{{ lang.pick("Previous chapter", "Vorheriges Kapitel") }}</a>{% else %}<span></span>{% endif %}
+      {% if has_next_chapter %}<a class="reader-footer-link" href="{{ next_chapter_url }}">{{ lang.pick("Next chapter", "Nächstes Kapitel") }}{% include "partials/icons/arrow-right.html" %}</a>{% else %}<span></span>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</footer>

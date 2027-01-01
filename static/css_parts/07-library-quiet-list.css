@@ -1,0 +1,103 @@
+/* =========================================================================
+   Library: quiet list and responsive rows
+   ========================================================================= */
+
+.page-header .site-search,
+.library-search {
+  margin-left: 0;
+}
+
+.library-search .site-search-input {
+  width: 13rem;
+  background: var(--field-bg);
+}
+
+.page-header .page-actions {
+  flex-wrap: wrap;
+}
+
+.library-table {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.library-table th {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.library-table td {
+  padding: 0.7rem 0.65rem;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.library-table tbody tr:nth-child(even),
+.library-table tbody tr {
+  background: transparent;
+}
+
+.library-table tbody tr:hover {
+  background: var(--surface);
+}
+
+.library-table .text-title {
+  font-size: 1.05rem;
+}
+
+.library-table .text-progress {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.level-badge {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.level-badge.level-none {
+  color: var(--muted);
+}
+
+.library-table .status-bar {
+  height: 0.45rem;
+}
+
+.row-actions {
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.row-menu summary {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+}
+
+.library-table .row-actions .button.small {
+  padding: 0.3rem 0.55rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.library-table .row-actions .button.small:hover {
+  border-color: var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Add vocabulary", "Vokabel hinzufügen") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Add vocabulary", "Vokabel hinzufügen") }}</h1>
+  </div>
+</div>
+
+{% if has_error %}
+<div class="alert">{{ error }}</div>
+{% endif %}
+
+<form class="form-grid form-panel" method="post" action="/vocabulary">
+  <label class="field">{{ lang.pick("Word", "Wort") }}
+    <input type="text" name="text" value="{{ text }}" required autofocus>
+  </label>
+
+  <label class="field">{{ lang.pick("Meaning", "Bedeutung") }}
+    <input type="text" name="meaning" value="{{ meaning }}">
+  </label>
+
+  <label class="field field-full">{{ lang.pick("Example sentence", "Beispielsatz") }}
+    <textarea class="compact-textarea" name="example_sentence" rows="3">{{ example_sentence }}</textarea>
+  </label>
+
+  <label class="field">{{ lang.pick("Frequency rank", "Häufigkeitsrang") }}
+    <input type="number" name="frequency_rank" min="0" value="{{ frequency_rank }}">
+  </label>
+
+  <label class="field">{{ lang.pick("Part of speech", "Wortart") }}
+    <select name="pos">
+      {% for option in pos_options %}
+      <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label class="field">{{ lang.pick("Status", "Status") }}
+    <select name="status">
+      {% for option in status_choices %}
+      <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label class="field">{{ lang.pick("Base word (optional)", "Basiswort (optional)") }}
+    <input type="text" name="parent" data-base-suggest autocomplete="off" value="{{ parent }}">
+  </label>
+  <p class="hint field-full">{{ lang.pick("Linking saves this word as a form of the base word, inheriting its meaning, example sentence and status.", "Verknüpft dieses Wort als Form des Basisworts und übernimmt Bedeutung, Beispielsatz und Status.") }}</p>
+
+  <div class="form-actions field-full">
+    <button class="button primary" type="submit">{{ lang.pick("Add", "Hinzufügen") }}</button>
+  </div>
+</form>
+{% endblock %}

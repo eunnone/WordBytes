@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lang.pick("Grammar", "Grammatik") }} – WordBytes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ lang.pick("Grammar", "Grammatik") }}</h1>
+    <p class="subtitle">{{ lang.pick("German grammar from A1 to C1, easiest to hardest. Click a topic for notes and examples.", "Deutsche Grammatik von A1 bis C1, vom Leichtesten zum Schwersten. Klicke ein Thema für Notizen und Beispiele.") }}</p>
+  </div>
+</div>
+
+{% if lang.is_de() %}
+<div class="notice grammar-language-notice" role="note">
+  <strong>Hinweis:</strong> Die Grammatik-Notizen sind derzeit auf Englisch. Die Themen und Erklärungen bleiben auf Englisch, bis eine Übersetzung vorliegt.
+</div>
+{% endif %}
+
+<form class="grammar-filter-bar" method="get" action="/grammar">
+  <label class="grammar-filter-search">
+    <span class="sr-only">{{ lang.pick("Search grammar topics", "Grammatikthemen suchen") }}</span>
+    <input type="search" name="q" value="{{ query }}" placeholder="{{ lang.pick("Search topics…", "Themen suchen…") }}">
+  </label>
+  <label class="grammar-filter-level">
+    <span class="sr-only">{{ lang.pick("Level", "Stufe") }}</span>
+    <select name="level">
+      {% for level in levels %}
+      <option value="{{ level.value }}"{% if level.selected %} selected{% endif %}>{{ level.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="button small" type="submit">{{ lang.pick("Filter", "Filtern") }}</button>
+  {% if has_filter %}
+  <a class="grammar-filter-reset" href="/grammar">{{ lang.pick("Reset", "Zurücksetzen") }}</a>
+  {% endif %}
+</form>
+
+<p class="grammar-index-count">
+  {% if has_filter %}
+  {{ topics.len() }} {{ lang.pick("of", "von") }} {{ total_count }} {{ lang.pick("topics", "Themen") }}
+  {% else %}
+  {{ total_count }} {{ lang.pick("topics, A1 to C1", "Themen, A1 bis C1") }}
+  {% endif %}
+</p>
+
+{% if topics.is_empty() %}
+<div class="empty-state">
+  <p>{{ lang.pick("No grammar topics match this filter.", "Keine Grammatikthemen passen zu diesem Filter.") }}</p>
+  <a class="button" href="/grammar">{{ lang.pick("Show all topics", "Alle Themen anzeigen") }}</a>
+</div>
+{% else %}
+<nav class="grammar-level-jump" aria-label="{{ lang.pick("Grammar levels", "Grammatikstufen") }}">
+  {% for group in groups %}
+  <a href="#level-{{ group.anchor }}">{{ group.level }} <span>{{ group.topics.len() }}</span></a>
+  {% endfor %}
+</nav>
+{% for group in groups %}
+<section class="grammar-level-group" id="level-{{ group.anchor }}" aria-label="{{ group.level }}">
+  <h2 class="grammar-level-heading">{{ group.level }} <span>{{ group.topics.len() }} {{ lang.pick("topics", "Themen") }}</span></h2>
+  <div class="grammar-index">
+    {% for topic in group.topics %}
+    <a class="grammar-index-row" href="{{ topic.url }}">
+      <span class="grammar-index-rank">#{{ topic.order }}</span>
+      <span class="grammar-index-main">
+        <span class="grammar-index-title">{{ topic.title }}</span>
+        <span class="grammar-index-pattern">{{ topic.pattern }}</span>
+      </span>
+      <span class="grammar-topic-level">{{ topic.level }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}
