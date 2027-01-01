@@ -15,7 +15,12 @@ needed.
 - **Reader**: import TXT, Markdown, or DRM-free EPUB books (or paste text);
   click words for meanings, mark them Unknown / Learning / Known / Ignored,
   adjust typography and dark mode, use Focus mode, Read aloud, and sentence
-  translation.
+  translation. Semantic formatting from Markdown and EPUB files (bold,
+  italic, headings, lists, quotes) is preserved in the reader.
+- **Grammar**: browse German grammar topics from A1 to C1 with beginner
+  notes and examples. When you click a word, the word panel scans that
+  sentence and shows likely grammar matches as chips linking to the topic
+  notes, with the matched words highlighted in the sentence.
 - **Player**: play local video or audio with interactive subtitles from SRT,
   VTT, or embedded MKV text tracks. Add a second subtitle file as a
   translation, open the transcript sidebar, and click words just like in the

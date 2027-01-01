@@ -62,6 +62,19 @@ know, save what they mean, and keep reading.
   back, `Esc` closes the panel. Status keys default to `u`, `l`, `k`, `x`
   and can be remapped in Settings.
 
+## Grammar
+
+- The **Grammar** tab lists German grammar topics from A1 to C1, easiest to
+  hardest, with a search box and level filter. Each topic page has beginner
+  notes — pattern, use, and formation — plus examples and watch-outs. The
+  notes are currently in English even in the German interface.
+- When you click a word in the Reader, the word panel scans that sentence
+  for grammar patterns under a "Grammar in this sentence" heading. It shows
+  up to three matches as chips with the topic title, level, and the matched
+  evidence; solid matches are certain and the rest are marked "likely".
+  Clicking a chip opens the topic, and the panel can also show the sentence
+  with the matched words highlighted.
+
 ## Player
 
 - Open a local video or audio file and play it in your browser. Files are
