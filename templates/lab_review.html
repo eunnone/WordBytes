@@ -59,9 +59,9 @@
     <table class="table analyze-table lab-review-table">
       <thead>
         <tr>
-          <th>{{ lang.pick("Word", "Wort") }}</th>
-          <th>{{ lang.pick("Meaning", "Bedeutung") }}</th>
-          <th title="{{ lang.pick("FSRS difficulty (1 easy – 10 hard)", "FSRS-Schwierigkeit (1 leicht – 10 schwer)") }}">{{ lang.pick("Difficulty", "Schwierigkeit") }}</th>
+          <th title="{{ lang.pick("Sort by word", "Nach Wort sortieren") }}"><a class="review-sort-link" href="/lab/review?queue=all&sort=word&dir={% if sort_value == "word" && !sort_descending %}desc{% else %}asc{% endif %}">{{ lang.pick("Word", "Wort") }}{% if sort_value == "word" %} {% if sort_descending %}▼{% else %}▲{% endif %}{% endif %}</a></th>
+          <th title="{{ lang.pick("Sort by meaning", "Nach Bedeutung sortieren") }}"><a class="review-sort-link" href="/lab/review?queue=all&sort=meaning&dir={% if sort_value == "meaning" && !sort_descending %}desc{% else %}asc{% endif %}">{{ lang.pick("Meaning", "Bedeutung") }}{% if sort_value == "meaning" %} {% if sort_descending %}▼{% else %}▲{% endif %}{% endif %}</a></th>
+          <th title="{{ lang.pick("FSRS difficulty (1 easy – 10 hard) – click to sort", "FSRS-Schwierigkeit (1 leicht – 10 schwer) – klicken zum Sortieren") }}"><a class="review-sort-link" href="/lab/review?queue=all&sort=difficulty&dir={% if sort_value == "difficulty" && !sort_descending %}desc{% else %}asc{% endif %}">{{ lang.pick("Difficulty", "Schwierigkeit") }}{% if sort_value == "difficulty" %} {% if sort_descending %}▼{% else %}▲{% endif %}{% endif %}</a></th>
           <th class="analyze-actions">{{ lang.pick("Actions", "Aktionen") }}</th>
         </tr>
       </thead>
@@ -78,6 +78,8 @@
           <td class="analyze-actions">
             <form method="post" action="/lab/review/delete" class="review-delete-form">
               <input type="hidden" name="card_id" value="{{ card.id }}">
+              <input type="hidden" name="sort" value="{{ sort_value }}">
+              <input type="hidden" name="dir" value="{% if sort_descending %}desc{% else %}asc{% endif %}">
               <button class="button small review-delete-button" type="submit">{{ lang.pick("Delete from SRS", "Aus SRS löschen") }}</button>
             </form>
           </td>
@@ -110,7 +112,7 @@
   {% endif %}
 
   <div class="review-sentences-toolbar">
-    <a class="button small" href="/lab/review?queue={{ queue_value }}&mode={{ mode_value }}&show_sentences=1" hx-get="/lab/review/sentences?term_id={{ card.term_id }}" hx-target="#review-sentences" hx-swap="innerHTML" data-review-sentences-button>{{ lang.pick("Show sentences", "Sätze anzeigen") }}</a>
+    <a class="button small" href="/lab/review?queue={{ queue_value }}&mode={{ mode_value }}{% if !show_sentences %}&show_sentences=1{% endif %}" data-review-sentences-button data-term-id="{{ card.term_id }}" data-show-label="{{ lang.pick("Show sentences", "Sätze anzeigen") }}" data-hide-label="{{ lang.pick("Hide sentences", "Sätze ausblenden") }}" aria-expanded="{% if show_sentences %}true{% else %}false{% endif %}">{% if show_sentences %}{{ lang.pick("Hide sentences", "Sätze ausblenden") }}{% else %}{{ lang.pick("Show sentences", "Sätze anzeigen") }}{% endif %}</a>
   </div>
   <div id="review-sentences" class="review-sentences" aria-live="polite">
     {% if show_sentences %}{% include "partials/review_sentences.html" %}{% endif %}

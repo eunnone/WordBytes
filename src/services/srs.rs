@@ -291,16 +291,59 @@ pub fn next_card(
         .optional()?)
 }
 
-/// Lists every Learning-family card for the "All Learning" management tab.
+/// Sort column of the "All Learning" management list.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum LearningSort {
+    #[default]
+    Word,
+    Meaning,
+    Difficulty,
+}
+
+impl LearningSort {
+    pub fn parse(raw: Option<&str>) -> Self {
+        match raw.map(str::trim) {
+            Some("meaning") => Self::Meaning,
+            Some("difficulty") => Self::Difficulty,
+            _ => Self::Word,
+        }
+    }
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Word => "word",
+            Self::Meaning => "meaning",
+            Self::Difficulty => "difficulty",
+        }
+    }
+}
+
+/// Lists every Learning-family card for the "All Learning" management tab,
+/// ordered by `sort` (new cards without a difficulty always sort last).
 pub fn all_learning_cards(
     conn: &rusqlite::Connection,
     now: DateTime<Utc>,
+    sort: LearningSort,
+    descending: bool,
 ) -> Result<Vec<ReviewCard>> {
     sync_learning_cards(conn, now)?;
+    let direction = if descending { "DESC" } else { "ASC" };
+    let order_by = match sort {
+        LearningSort::Word => format!("t.text_lc COLLATE NOCASE {direction}, c.id ASC"),
+        LearningSort::Meaning => format!(
+            "CASE WHEN t.meaning = '' THEN 1 ELSE 0 END ASC, \
+             t.meaning COLLATE NOCASE {direction}, \
+             t.text_lc COLLATE NOCASE ASC, c.id ASC"
+        ),
+        LearningSort::Difficulty => format!(
+            "c.difficulty IS NULL ASC, c.difficulty {direction}, \
+             t.text_lc COLLATE NOCASE ASC, c.id ASC"
+        ),
+    };
     let sql = format!(
         "{CARD_SELECT}
           WHERE t.status = ?1 AND t.parent_id IS NULL
-          ORDER BY t.text_lc COLLATE NOCASE ASC, c.id ASC"
+          ORDER BY {order_by}"
     );
     let mut stmt = conn.prepare(&sql)?;
     let rows = stmt.query_map([Status::Learning.as_i32()], map_card)?;
@@ -717,7 +760,9 @@ mod tests {
         let now = Utc::now();
         let card = next_card(&conn, ReviewQueue::Due, now).unwrap().unwrap();
         assert_eq!(delete_card(&conn, card.id, now).unwrap(), 1);
-        assert!(all_learning_cards(&conn, now).unwrap().is_empty());
+        assert!(all_learning_cards(&conn, now, LearningSort::Word, false)
+            .unwrap()
+            .is_empty());
         let status: i32 = conn
             .query_row("SELECT status FROM terms WHERE text_lc = 'hund'", [], |row| {
                 row.get(0)

@@ -387,6 +387,37 @@
     }
     var details = card.querySelector("[data-review-reveal]");
 
+    var sentencesButton = card.querySelector("[data-review-sentences-button]");
+    var sentencesBox = card.querySelector("#review-sentences");
+    if (sentencesButton && sentencesBox) {
+      sentencesButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        var expanded = sentencesButton.getAttribute("aria-expanded") === "true";
+        if (expanded) {
+          sentencesBox.innerHTML = "";
+          sentencesButton.setAttribute("aria-expanded", "false");
+          sentencesButton.textContent = sentencesButton.getAttribute("data-show-label");
+          return;
+        }
+        var termId = sentencesButton.getAttribute("data-term-id");
+        fetch("/lab/review/sentences?term_id=" + encodeURIComponent(termId), {
+          headers: { Accept: "text/html" },
+        })
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error("sentences failed");
+            }
+            return response.text();
+          })
+          .then(function (html) {
+            sentencesBox.innerHTML = html;
+            sentencesButton.setAttribute("aria-expanded", "true");
+            sentencesButton.textContent = sentencesButton.getAttribute("data-hide-label");
+          })
+          .catch(function () {});
+      });
+    }
+
     card.querySelectorAll("[data-review-choice]").forEach(function (choice) {
       choice.addEventListener("click", function () {
         var all = card.querySelectorAll("[data-review-choice]");

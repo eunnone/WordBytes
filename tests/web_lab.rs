@@ -282,6 +282,15 @@ async fn review_shows_sentences_on_demand_and_supports_reveal_choice_and_suspend
     );
     assert!(body.contains(">der</span>"), "body: {body}");
     assert!(body.contains("Show sentences"), "body: {body}");
+    assert!(body.contains("aria-expanded=\"false\""), "body: {body}");
+    assert!(
+        body.contains("data-hide-label=\"Hide sentences\""),
+        "toggle must carry the hide label: {body}"
+    );
+    assert!(
+        !body.contains(">Hide sentences</a>"),
+        "button starts as Show: {body}"
+    );
     assert!(
         !body.contains("Der Hund bellt laut."),
         "sentences must not appear automatically: {body}"
@@ -294,6 +303,10 @@ async fn review_shows_sentences_on_demand_and_supports_reveal_choice_and_suspend
     assert!(
         body.contains("Der Hund bellt laut."),
         "full-page show_sentences should list sentences: {body}"
+    );
+    assert!(
+        body.contains(">Hide sentences</a>") && body.contains("aria-expanded=\"true\""),
+        "expanded state must relabel the button to Hide: {body}"
     );
 
     let term_id: i64 = {
@@ -471,6 +484,107 @@ async fn all_learning_tab_lists_words_with_difficulty_and_delete_from_srs() {
     assert_eq!(status, StatusCode::SEE_OTHER);
     let (_s, _h, body) = send(router(t.state), get("/lab/review?queue=all")).await;
     assert!(body.contains("Hund") && body.contains("Katze"), "body: {body}");
+}
+
+#[tokio::test]
+async fn all_learning_tab_sorts_by_word_meaning_and_difficulty() {
+    let t = test_app_with_lang(Lang::En).await;
+    {
+        let mut conn = t.state.pool.get().unwrap();
+        import_text(
+            &mut conn,
+            "Buch",
+            "Der Hund bellt. Die Katze schläft. Der Baum wächst.",
+            150,
+        )
+        .unwrap();
+        let repo = TermRepo::new(&conn);
+        repo.upsert_seed("Hund", "dog", "", None, Status::Learning, &[])
+            .unwrap();
+        repo.upsert_seed("Katze", "cat", "", None, Status::Learning, &[])
+            .unwrap();
+        repo.upsert_seed("Baum", "tree", "", None, Status::Learning, &[])
+            .unwrap();
+    }
+    let pos = |body: &str, word: &str| {
+        body.find(&format!("<strong>{word}</strong>"))
+            .unwrap_or_else(|| panic!("{word} missing: {body}"))
+    };
+    let ordered = |body: &str, words: &[&str]| {
+        let positions: Vec<usize> = words.iter().map(|word| pos(body, word)).collect();
+        positions.windows(2).all(|pair| pair[0] < pair[1])
+    };
+
+    // Default: alphabetical by word.
+    let (_s, _h, body) = send(router(t.state.clone()), get("/lab/review?queue=all")).await;
+    assert!(ordered(&body, &["Baum", "Hund", "Katze"]), "default word asc: {body}");
+    assert!(body.contains("▲"), "active word sort shows arrow: {body}");
+    assert!(
+        body.contains("sort=word&dir=desc"),
+        "active column toggles direction: {body}"
+    );
+
+    let (_s, _h, body) = send(
+        router(t.state.clone()),
+        get("/lab/review?queue=all&sort=word&dir=desc"),
+    )
+    .await;
+    assert!(ordered(&body, &["Katze", "Hund", "Baum"]), "word desc: {body}");
+    assert!(body.contains("▼"), "descending arrow: {body}");
+
+    // Meaning: cat (Katze) < dog (Hund) < tree (Baum).
+    let (_s, _h, body) = send(
+        router(t.state.clone()),
+        get("/lab/review?queue=all&sort=meaning&dir=asc"),
+    )
+    .await;
+    assert!(ordered(&body, &["Katze", "Hund", "Baum"]), "meaning asc: {body}");
+    let (_s, _h, body) = send(
+        router(t.state.clone()),
+        get("/lab/review?queue=all&sort=meaning&dir=desc"),
+    )
+    .await;
+    assert!(ordered(&body, &["Baum", "Hund", "Katze"]), "meaning desc: {body}");
+
+    // Difficulty: only Hund has one after grading; new cards sort last.
+    let hund_card: i64 = {
+        let conn = t.state.pool.get().unwrap();
+        conn.query_row(
+            "SELECT c.id FROM review_cards c JOIN terms t ON t.id = c.term_id WHERE t.text_lc = 'hund'",
+            [],
+            |row| row.get(0),
+        )
+        .unwrap()
+    };
+    {
+        let conn = t.state.pool.get().unwrap();
+        wordbytes::services::grade_card(
+            &conn,
+            hund_card,
+            wordbytes::services::ReviewRating::Hard,
+            chrono::Utc::now(),
+        )
+        .unwrap();
+    }
+    for dir in ["asc", "desc"] {
+        let (_s, _h, body) = send(
+            router(t.state.clone()),
+            get(&format!("/lab/review?queue=all&sort=difficulty&dir={dir}")),
+        )
+        .await;
+        assert!(
+            ordered(&body, &["Hund", "Baum", "Katze"]),
+            "difficulty {dir}: graded card first, new cards last by word: {body}"
+        );
+    }
+
+    // Unknown sort values fall back to word order.
+    let (_s, _h, body) = send(
+        router(t.state.clone()),
+        get("/lab/review?queue=all&sort=bogus&dir=sideways"),
+    )
+    .await;
+    assert!(ordered(&body, &["Baum", "Hund", "Katze"]), "invalid sort falls back: {body}");
 }
 
 #[tokio::test]

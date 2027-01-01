@@ -9,8 +9,8 @@ use serde::Deserialize;
 use crate::i18n::Lang;
 use crate::services::{
     all_learning_cards, delete_card, distractor_meanings, enroll_term, grade_card, next_card,
-    preview_intervals, review_counts, sentence_hits, set_suspended, ReviewCard, ReviewCounts,
-    ReviewMode, ReviewQueue, ReviewRating, SentenceHit, REVIEW_SENTENCE_LIMIT,
+    preview_intervals, review_counts, sentence_hits, set_suspended, LearningSort, ReviewCard,
+    ReviewCounts, ReviewMode, ReviewQueue, ReviewRating, SentenceHit, REVIEW_SENTENCE_LIMIT,
 };
 use crate::web::error::{render_with_lang as render, with_conn_lang, AppError};
 use crate::web::state::AppState;
@@ -23,6 +23,8 @@ pub struct ReviewQuery {
     pub days: Option<String>,
     pub enrolled: Option<String>,
     pub show_sentences: Option<String>,
+    pub sort: Option<String>,
+    pub dir: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -53,6 +55,10 @@ pub struct SuspendForm {
 #[derive(Debug, Deserialize)]
 pub struct DeleteForm {
     pub card_id: i64,
+    #[serde(default)]
+    pub sort: String,
+    #[serde(default)]
+    pub dir: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -83,6 +89,8 @@ struct LabReviewTemplate {
     counts: ReviewCounts,
     queue_value: String,
     mode_value: String,
+    sort_value: String,
+    sort_descending: bool,
     notice: Option<String>,
     again_days: i64,
     hard_days: i64,
@@ -125,10 +133,12 @@ pub async fn review_page(
     let queue = ReviewQueue::parse(query.queue.as_deref());
     let mode = ReviewMode::parse(query.mode.as_deref());
     let show_sentences = query.show_sentences.is_some();
+    let sort = LearningSort::parse(query.sort.as_deref());
+    let descending = query.dir.as_deref() == Some("desc");
     let now = crate::services::srs::now_utc();
     let loaded = with_conn_lang(&state, lang, move |conn| {
         if queue == ReviewQueue::AllLearning {
-            let learning_cards = all_learning_cards(conn, now)?;
+            let learning_cards = all_learning_cards(conn, now, sort, descending)?;
             let counts = review_counts(conn, now)?;
             return Ok((None, learning_cards, counts, [1, 1, 1, 1], Vec::new(), Vec::new()));
         }
@@ -194,6 +204,8 @@ pub async fn review_page(
             counts,
             queue_value: queue.key().to_string(),
             mode_value: mode.key().to_string(),
+            sort_value: sort.key().to_string(),
+            sort_descending: descending,
             notice,
             again_days: previews[0],
             hard_days: previews[1],
@@ -289,7 +301,14 @@ pub async fn delete(
         Ok(())
     })
     .await?;
-    Ok(Redirect::to("/lab/review?queue=all"))
+    let sort = LearningSort::parse(Some(form.sort.as_str()));
+    let target = if form.sort.is_empty() {
+        "/lab/review?queue=all".to_string()
+    } else {
+        let dir = if form.dir == "desc" { "desc" } else { "asc" };
+        format!("/lab/review?queue=all&sort={}&dir={dir}", sort.key())
+    };
+    Ok(Redirect::to(&target))
 }
 
 /// Adds a word from the Study List to the Review queue (marks it Learning).

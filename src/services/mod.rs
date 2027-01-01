@@ -101,7 +101,8 @@ pub use sentences::{
 pub use srs::{
     all_learning_cards, delete_card, distractor_meanings, enroll_term, grade_card, next_card,
     preview_intervals, review_counts, set_suspended, sync_learning_cards, GradeOutcome,
-    ReviewCard, ReviewCounts, ReviewMode, ReviewQueue, ReviewRating, DESIRED_RETENTION,
+    LearningSort, ReviewCard, ReviewCounts, ReviewMode, ReviewQueue, ReviewRating,
+    DESIRED_RETENTION,
 };
 pub use status::set_status_for_keys;
 pub use study_list::{
