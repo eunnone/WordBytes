@@ -31,25 +31,103 @@ async fn lists_terms_with_frequency_and_status() {
     assert!(body.contains("data-vocabulary-filters"));
 }
 
+// Consolidates filters_by_status_and_search, filters_by_part_of_speech and
+// invalid_status_and_sort_fall_back_to_defaults (shared seed).
 #[tokio::test]
-async fn filters_by_status_and_search() {
+async fn vocabulary_filters_by_status_search_and_pos_with_invalid_fallback() {
     let t = test_app().await;
     seed_terms(
         &t,
         &[
             ("Haus", "house", Some(10), Status::Unknown),
             ("gehen", "go", Some(5), Status::Known),
+            ("schön", "beautiful", Some(900), Status::Learning),
+            ("der", "the", Some(10), Status::Known),
+            ("die", "the", Some(11), Status::Known),
+            ("das", "the", Some(12), Status::Known),
         ],
     )
     .await;
+    {
+        let conn = t.state.pool.get().unwrap();
+        for (key, pos) in [
+            ("haus", "noun"),
+            ("gehen", "verb"),
+            ("schön", "adjective"),
+            ("der", "article"),
+            ("die", "article"),
+            ("das", "article"),
+        ] {
+            conn.execute("UPDATE terms SET pos = ?1 WHERE text_lc = ?2", [pos, key])
+                .unwrap();
+        }
+    }
 
+    // filters_by_status_and_search: status filter.
     let (_s, _h, body) = send(router(t.state.clone()), get("/vocabulary?status=known")).await;
-    assert!(body.contains("gehen"));
-    assert!(!body.contains("Haus"));
+    assert!(body.contains("gehen"), "case status=known: {body}");
+    assert!(!body.contains("Haus"), "case status=known: {body}");
 
-    let (_s, _h, body) = send(router(t.state), get("/vocabulary?q=house")).await;
-    assert!(body.contains("Haus"));
-    assert!(!body.contains("gehen"));
+    // filters_by_status_and_search: text search.
+    let (_s, _h, body) = send(router(t.state.clone()), get("/vocabulary?q=house")).await;
+    assert!(body.contains("Haus"), "case q=house: {body}");
+    assert!(!body.contains("gehen"), "case q=house: {body}");
+
+    // filters_by_part_of_speech: noun.
+    let (_s, _h, body) = send(
+        router(t.state.clone()),
+        get("/vocabulary?kind=all&pos=noun"),
+    )
+    .await;
+    assert!(body.contains("Wortart"), "case pos=noun: {body}");
+    let expected = ">Haus</button></td>";
+    assert!(body.contains(expected), "case pos=noun missing {expected}: {body}");
+    for unexpected in [
+        ">gehen</button></td>",
+        ">schön</button></td>",
+        ">der</button></td>",
+        ">die</button></td>",
+        ">das</button></td>",
+    ] {
+        assert!(
+            !body.contains(unexpected),
+            "case pos=noun unexpected {unexpected}: {body}"
+        );
+    }
+
+    // filters_by_part_of_speech: article.
+    let (_s, _h, body) = send(
+        router(t.state.clone()),
+        get("/vocabulary?kind=all&pos=article"),
+    )
+    .await;
+    for expected in [
+        ">der</button></td>",
+        ">die</button></td>",
+        ">das</button></td>",
+    ] {
+        assert!(body.contains(expected), "case pos=article missing {expected}: {body}");
+    }
+    assert!(!body.contains(">Haus</button></td>"), "case pos=article: {body}");
+
+    // filters_by_part_of_speech: adjective.
+    let (_s, _h, body) = send(
+        router(t.state.clone()),
+        get("/vocabulary?kind=all&pos=adjective"),
+    )
+    .await;
+    assert!(body.contains(">schön</button></td>"), "case pos=adjective: {body}");
+    assert!(!body.contains(">Haus</button></td>"), "case pos=adjective: {body}");
+
+    // invalid_status_and_sort_fall_back_to_defaults.
+    let (status, _h, body) = send(
+        router(t.state),
+        get("/vocabulary?status=unbekannt&sort=zufall"),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "case invalid status/sort");
+    assert!(body.contains("Haus"), "case invalid status/sort: {body}");
+    assert!(body.contains("gehen"), "case invalid status/sort: {body}");
 }
 
 #[tokio::test]
@@ -135,76 +213,6 @@ async fn shows_colored_articles_for_gendered_nouns() {
 }
 
 #[tokio::test]
-async fn filters_by_part_of_speech() {
-    let t = test_app().await;
-    seed_terms(
-        &t,
-        &[
-            ("Haus", "house", Some(10), Status::Unknown),
-            ("gehen", "go", Some(5), Status::Known),
-            ("schön", "beautiful", Some(900), Status::Learning),
-            ("der", "the", Some(10), Status::Known),
-            ("die", "the", Some(11), Status::Known),
-            ("das", "the", Some(12), Status::Known),
-        ],
-    )
-    .await;
-    {
-        let conn = t.state.pool.get().unwrap();
-        for (key, pos) in [
-            ("haus", "noun"),
-            ("gehen", "verb"),
-            ("schön", "adjective"),
-            ("der", "article"),
-            ("die", "article"),
-            ("das", "article"),
-        ] {
-            conn.execute("UPDATE terms SET pos = ?1 WHERE text_lc = ?2", [pos, key])
-                .unwrap();
-        }
-    }
-
-    let (_s, _h, body) = send(
-        router(t.state.clone()),
-        get("/vocabulary?kind=all&pos=noun"),
-    )
-    .await;
-    assert!(body.contains("Wortart"), "body: {body}");
-    let expected = ">Haus</button></td>";
-    assert!(body.contains(expected), "missing {expected}: {body}");
-    for unexpected in [
-        ">gehen</button></td>",
-        ">schön</button></td>",
-        ">der</button></td>",
-        ">die</button></td>",
-        ">das</button></td>",
-    ] {
-        assert!(
-            !body.contains(unexpected),
-            "unexpected {unexpected}: {body}"
-        );
-    }
-
-    let (_s, _h, body) = send(
-        router(t.state.clone()),
-        get("/vocabulary?kind=all&pos=article"),
-    )
-    .await;
-    for expected in [
-        ">der</button></td>",
-        ">die</button></td>",
-        ">das</button></td>",
-    ] {
-        assert!(body.contains(expected), "missing {expected}: {body}");
-    }
-    assert!(!body.contains(">Haus</button></td>"), "body: {body}");
-
-    let (_s, _h, body) = send(router(t.state), get("/vocabulary?kind=all&pos=adjective")).await;
-    assert!(body.contains(">schön</button></td>"));
-    assert!(!body.contains(">Haus</button></td>"));
-}
-
-#[tokio::test]
 async fn htmx_filter_returns_results_and_oob_tabs() {
     let t = test_app().await;
     seed_terms(
@@ -248,39 +256,11 @@ async fn full_page_renders_tabs_and_export_link_once() {
     assert!(!body.contains("hx-swap-oob"), "body: {body}");
 }
 
+// Consolidates paginates_at_100_per_page,
+// out_of_range_page_clamps_to_last_page, pagination_links_preserve_filters
+// and invalid_page_falls_back_to_the_first_page (one seed of 150 terms).
 #[tokio::test]
-async fn invalid_status_and_sort_fall_back_to_defaults() {
-    let t = test_app().await;
-    seed_terms(
-        &t,
-        &[
-            ("Haus", "house", Some(10), Status::Unknown),
-            ("gehen", "go", Some(5), Status::Known),
-        ],
-    )
-    .await;
-    let (status, _h, body) = send(
-        router(t.state),
-        get("/vocabulary?status=unbekannt&sort=zufall"),
-    )
-    .await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("Haus"));
-    assert!(body.contains("gehen"));
-}
-
-#[tokio::test]
-async fn invalid_page_falls_back_to_the_first_page() {
-    let t = test_app().await;
-    seed_terms(&t, &[("Haus", "house", Some(10), Status::Unknown)]).await;
-    let (status, _h, body) = send(router(t.state), get("/vocabulary?page=abc")).await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("Haus"));
-    assert!(body.contains("Seite 1 von 1"));
-}
-
-#[tokio::test]
-async fn paginates_at_100_per_page() {
+async fn vocabulary_pagination_covers_pages_clamping_filters_and_invalid_page() {
     let t = test_app().await;
     let words: Vec<String> = (0..150).map(|i| format!("wort{i:03}")).collect();
     let refs: Vec<(&str, &str, Option<i64>, Status)> = words
@@ -289,70 +269,64 @@ async fn paginates_at_100_per_page() {
         .collect();
     seed_terms(&t, &refs).await;
 
+    // paginates_at_100_per_page.
     let (_s, _h, body1) = send(router(t.state.clone()), get("/vocabulary?page=1")).await;
-    let (_s, _h, body2) = send(router(t.state), get("/vocabulary?page=2")).await;
-    assert!(body1.contains("wort000"));
-    assert!(!body1.contains("wort100"));
-    assert!(body2.contains("wort100"));
-    assert!(!body2.contains("wort000"));
+    let (_s, _h, body2) = send(router(t.state.clone()), get("/vocabulary?page=2")).await;
+    assert!(body1.contains("wort000"), "case paginates page=1: {body1}");
+    assert!(!body1.contains("wort100"), "case paginates page=1: {body1}");
+    assert!(body2.contains("wort100"), "case paginates page=2: {body2}");
+    assert!(!body2.contains("wort000"), "case paginates page=2: {body2}");
     assert!(
         body1.contains("1\u{2013}100 von 150"),
-        "range summary page 1: {body1}"
+        "case paginates range page 1: {body1}"
     );
-    assert!(body1.contains("pagination-next"), "next link: {body1}");
+    assert!(body1.contains("pagination-next"), "case paginates next link: {body1}");
     assert!(
         body1.contains("pagination-jump-input"),
-        "page jump input: {body1}"
+        "case paginates page jump input: {body1}"
     );
     assert!(
         !body1.contains("pagination-prev"),
-        "no previous link on page 1: {body1}"
+        "case paginates no previous link on page 1: {body1}"
     );
     assert!(
         body2.contains("101\u{2013}150 von 150"),
-        "range summary page 2: {body2}"
+        "case paginates range page 2: {body2}"
     );
     assert!(
         body2.contains("pagination-prev"),
-        "previous link on page 2: {body2}"
+        "case paginates previous link on page 2: {body2}"
     );
-}
 
-#[tokio::test]
-async fn out_of_range_page_clamps_to_last_page() {
-    let t = test_app().await;
-    let words: Vec<String> = (0..150).map(|i| format!("wort{i:03}")).collect();
-    let refs: Vec<(&str, &str, Option<i64>, Status)> = words
-        .iter()
-        .map(|w| (w.as_str(), "", None, Status::Unknown))
-        .collect();
-    seed_terms(&t, &refs).await;
+    // out_of_range_page_clamps_to_last_page.
+    let (status, _h, body) = send(router(t.state.clone()), get("/vocabulary?page=99")).await;
+    assert_eq!(status, StatusCode::OK, "case out-of-range page=99");
+    assert!(body.contains("wort100"), "case out-of-range page=99: {body}");
+    assert!(body.contains("Seite 2 von 2"), "case out-of-range page=99: {body}");
+    assert!(
+        !body.contains("Keine Vokabeln gefunden"),
+        "case out-of-range page=99: {body}"
+    );
 
-    let (status, _h, body) = send(router(t.state), get("/vocabulary?page=99")).await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("wort100"));
-    assert!(body.contains("Seite 2 von 2"));
-    assert!(!body.contains("Keine Vokabeln gefunden"));
-}
-
-#[tokio::test]
-async fn pagination_links_preserve_filters() {
-    let t = test_app().await;
-    let words: Vec<String> = (0..150).map(|i| format!("wort{i:03}")).collect();
-    let refs: Vec<(&str, &str, Option<i64>, Status)> = words
-        .iter()
-        .map(|w| (w.as_str(), "", None, Status::Unknown))
-        .collect();
-    seed_terms(&t, &refs).await;
-
+    // pagination_links_preserve_filters.
     let (_s, _h, body) = send(
-        router(t.state),
+        router(t.state.clone()),
         get("/vocabulary?q=wort&status=unknown&sort=alphabetical&page=1"),
     )
     .await;
-    assert!(body.contains(
-        "href=\"/vocabulary?q=wort&#38;status=unknown&#38;sort=alphabetical&#38;dir=asc&#38;kind=base&#38;page=2\""
-    ));
+    assert!(
+        body.contains(
+            "href=\"/vocabulary?q=wort&#38;status=unknown&#38;sort=alphabetical&#38;dir=asc&#38;kind=base&#38;page=2\""
+        ),
+        "case pagination links preserve filters: {body}"
+    );
+
+    // invalid_page_falls_back_to_the_first_page (first of two pages here).
+    let (status, _h, body) = send(router(t.state), get("/vocabulary?page=abc")).await;
+    assert_eq!(status, StatusCode::OK, "case invalid page=abc");
+    assert!(body.contains("wort000"), "case invalid page=abc: {body}");
+    assert!(!body.contains("wort100"), "case invalid page=abc: {body}");
+    assert!(body.contains("Seite 1 von 2"), "case invalid page=abc: {body}");
 }
 
 #[tokio::test]
@@ -480,9 +454,17 @@ async fn bulk_status_all_updates_every_filtered_term_only() {
     assert_eq!(excluded, 0, "nicht passende Vokabel bleibt unberührt");
 }
 
+// Consolidates manual_add_creates_term_and_redirects,
+// manual_add_with_empty_rank_stores_null,
+// manual_add_applies_status_to_existing_term and
+// manual_add_rejects_invalid_status_without_creating_a_term (distinct words).
 #[tokio::test]
-async fn manual_add_creates_term_and_redirects() {
+async fn manual_add_covers_create_empty_rank_existing_and_invalid_status() {
     let t = test_app().await;
+    // Pre-seeded for the existing-term case (word "Katze").
+    seed_terms(&t, &[("Katze", "cat", Some(20), Status::Known)]).await;
+
+    // manual_add_creates_term_and_redirects ("Haus").
     let (status, headers, _r) = send(
         router(t.state.clone()),
         post_form(
@@ -491,23 +473,25 @@ async fn manual_add_creates_term_and_redirects() {
         ),
     )
     .await;
-    assert_eq!(status, StatusCode::SEE_OTHER);
-    assert_eq!(headers["location"], "/vocabulary");
+    assert_eq!(status, StatusCode::SEE_OTHER, "case manual-add creates Haus");
+    assert_eq!(headers["location"], "/vocabulary", "case manual-add creates Haus");
+    {
+        let conn = t.state.pool.get().unwrap();
+        let (m, s, rank): (String, i64, Option<i64>) = conn
+            .query_row(
+                "SELECT meaning, status, frequency_rank FROM terms WHERE text_lc='haus'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (m.as_str(), s, rank),
+            ("house", 1, Some(10)),
+            "case manual-add creates Haus"
+        );
+    }
 
-    let conn = t.state.pool.get().unwrap();
-    let (m, s, rank): (String, i64, Option<i64>) = conn
-        .query_row(
-            "SELECT meaning, status, frequency_rank FROM terms WHERE text_lc='haus'",
-            [],
-            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
-        )
-        .unwrap();
-    assert_eq!((m.as_str(), s, rank), ("house", 1, Some(10)));
-}
-
-#[tokio::test]
-async fn manual_add_with_empty_rank_stores_null() {
-    let t = test_app().await;
+    // manual_add_with_empty_rank_stores_null ("Baum").
     let (_s, _h, _r) = send(
         router(t.state.clone()),
         post_form(
@@ -516,138 +500,114 @@ async fn manual_add_with_empty_rank_stores_null() {
         ),
     )
     .await;
+    {
+        let conn = t.state.pool.get().unwrap();
+        let rank: Option<i64> = conn
+            .query_row(
+                "SELECT frequency_rank FROM terms WHERE text_lc='baum'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(rank, None, "case manual-add empty rank Baum");
+    }
 
-    let conn = t.state.pool.get().unwrap();
-    let rank: Option<i64> = conn
-        .query_row(
-            "SELECT frequency_rank FROM terms WHERE text_lc='baum'",
-            [],
-            |r| r.get(0),
-        )
-        .unwrap();
-    assert_eq!(rank, None);
-}
-
-#[tokio::test]
-async fn manual_add_applies_status_to_existing_term() {
-    let t = test_app().await;
-    seed_terms(&t, &[("Haus", "house", Some(10), Status::Known)]).await;
+    // manual_add_applies_status_to_existing_term ("Katze": Known -> Learning).
     let (status, headers, _r) = send(
         router(t.state.clone()),
         post_form(
             "/vocabulary",
-            "text=Haus&meaning=house2&example_sentence=&frequency_rank=10&status=1",
+            "text=Katze&meaning=cat2&example_sentence=&frequency_rank=20&status=1",
         ),
     )
     .await;
-    assert_eq!(status, StatusCode::SEE_OTHER);
-    assert_eq!(headers["location"], "/vocabulary");
+    assert_eq!(status, StatusCode::SEE_OTHER, "case manual-add existing Katze");
+    assert_eq!(
+        headers["location"], "/vocabulary",
+        "case manual-add existing Katze"
+    );
+    {
+        let conn = t.state.pool.get().unwrap();
+        let (m, s): (String, i64) = conn
+            .query_row(
+                "SELECT meaning, status FROM terms WHERE text_lc='katze'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!((m.as_str(), s), ("cat2", 1), "case manual-add existing Katze");
+    }
 
-    let conn = t.state.pool.get().unwrap();
-    let (m, s): (String, i64) = conn
-        .query_row(
-            "SELECT meaning, status FROM terms WHERE text_lc='haus'",
-            [],
-            |r| Ok((r.get(0)?, r.get(1)?)),
-        )
-        .unwrap();
-    assert_eq!((m.as_str(), s), ("house2", 1));
-}
-
-#[tokio::test]
-async fn manual_add_rejects_invalid_status_without_creating_a_term() {
-    let t = test_app().await;
+    // manual_add_rejects_invalid_status_without_creating_a_term ("Vogel").
     let (status, _h, body) = send(
         router(t.state.clone()),
         post_form(
             "/vocabulary",
-            "text=Haus&meaning=house&example_sentence=&frequency_rank=&status=9",
+            "text=Vogel&meaning=bird&example_sentence=&frequency_rank=&status=9",
         ),
     )
     .await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("Ungültiger Status"));
-
-    let conn = t.state.pool.get().unwrap();
-    let count: i64 = conn
-        .query_row("SELECT COUNT(*) FROM terms", [], |r| r.get(0))
-        .unwrap();
-    assert_eq!(count, 0);
+    assert_eq!(status, StatusCode::OK, "case manual-add invalid status Vogel");
+    assert!(body.contains("Ungültiger Status"), "case manual-add invalid status Vogel: {body}");
+    {
+        let conn = t.state.pool.get().unwrap();
+        let count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM terms WHERE text_lc='vogel'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(count, 0, "case manual-add invalid status Vogel must not create a term");
+    }
 }
 
+// Consolidates bulk_status_rejects_invalid_status_without_changing_rows,
+// bulk_status_rejects_non_numeric_status_without_changing_rows and
+// bulk_status_rejects_missing_status_without_changing_rows.
 #[tokio::test]
-async fn bulk_status_rejects_invalid_status_without_changing_rows() {
+async fn bulk_status_rejects_bad_status_payloads_without_changing_rows() {
     let t = test_app().await;
     seed_terms(&t, &[("a", "", None, Status::Unknown)]).await;
     let ids = term_ids(&t, &["a"]).await;
 
-    let (status, _h, body) = send(
-        router(t.state.clone()),
-        post_form(
-            "/vocabulary/bulk-status",
-            &format!("term_ids={}&status=9", ids[0]),
+    let cases: Vec<(&str, String)> = vec![
+        (
+            "invalid status=9",
+            format!("term_ids={}&status=9", ids[0]),
         ),
-    )
-    .await;
-    assert_eq!(status, StatusCode::BAD_REQUEST);
-    assert!(body.contains("Ungültiger Status"));
-
-    let conn = t.state.pool.get().unwrap();
-    let stored: i64 = conn
-        .query_row("SELECT status FROM terms WHERE id=?1", [ids[0]], |r| {
-            r.get(0)
-        })
-        .unwrap();
-    assert_eq!(stored, 0);
-}
-
-#[tokio::test]
-async fn bulk_status_rejects_non_numeric_status_without_changing_rows() {
-    let t = test_app().await;
-    seed_terms(&t, &[("a", "", None, Status::Unknown)]).await;
-    let ids = term_ids(&t, &["a"]).await;
-
-    let (status, _h, body) = send(
-        router(t.state.clone()),
-        post_form(
-            "/vocabulary/bulk-status",
-            &format!("term_ids={}&status=abc", ids[0]),
+        (
+            "non-numeric status=abc",
+            format!("term_ids={}&status=abc", ids[0]),
         ),
-    )
-    .await;
-    assert_eq!(status, StatusCode::BAD_REQUEST);
-    assert!(body.contains("Ungültiger Status"));
-
-    let conn = t.state.pool.get().unwrap();
-    let stored: i64 = conn
-        .query_row("SELECT status FROM terms WHERE id=?1", [ids[0]], |r| {
-            r.get(0)
-        })
-        .unwrap();
-    assert_eq!(stored, 0);
-}
-
-#[tokio::test]
-async fn bulk_status_rejects_missing_status_without_changing_rows() {
-    let t = test_app().await;
-    seed_terms(&t, &[("a", "", None, Status::Unknown)]).await;
-    let ids = term_ids(&t, &["a"]).await;
-
-    let (status, _h, body) = send(
-        router(t.state.clone()),
-        post_form("/vocabulary/bulk-status", &format!("term_ids={}", ids[0])),
-    )
-    .await;
-    assert_eq!(status, StatusCode::BAD_REQUEST);
-    assert!(body.contains("Ungültiger Status"));
-
-    let conn = t.state.pool.get().unwrap();
-    let stored: i64 = conn
-        .query_row("SELECT status FROM terms WHERE id=?1", [ids[0]], |r| {
-            r.get(0)
-        })
-        .unwrap();
-    assert_eq!(stored, 0);
+        ("missing status", format!("term_ids={}", ids[0])),
+    ];
+    for (case, payload) in cases {
+        // Reset before each case so a change cannot leak into the next one.
+        {
+            let conn = t.state.pool.get().unwrap();
+            conn.execute(
+                "UPDATE terms SET status = 0 WHERE id = ?1",
+                [ids[0]],
+            )
+            .unwrap();
+        }
+        let (status, _h, body) = send(
+            router(t.state.clone()),
+            post_form("/vocabulary/bulk-status", &payload),
+        )
+        .await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "case bulk-status rejects {case}");
+        assert!(
+            body.contains("Ungültiger Status"),
+            "case bulk-status rejects {case}: {body}"
+        );
+        let conn = t.state.pool.get().unwrap();
+        let stored: i64 = conn
+            .query_row("SELECT status FROM terms WHERE id=?1", [ids[0]], |r| r.get(0))
+            .unwrap();
+        assert_eq!(stored, 0, "case bulk-status rejects {case} must not change rows");
+    }
 }
 
 #[tokio::test]

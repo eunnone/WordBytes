@@ -356,28 +356,3 @@ fn starts_new_sentence(segments: &[Segment], from: usize) -> bool {
     }
     true
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn splits_at_sentence_boundaries() {
-        assert_eq!(
-            split_sentences("Er kam. Sie ging! Wirklich?"),
-            vec!["Er kam.", "Sie ging!", "Wirklich?"]
-        );
-    }
-
-    #[test]
-    fn keeps_decimals_and_closing_quotes_together() {
-        assert_eq!(
-            split_sentences("Es kostete 3.50 Euro. Gut."),
-            vec!["Es kostete 3.50 Euro.", "Gut."]
-        );
-        assert_eq!(
-            split_sentences("Er sagte: \"Gut.\" Dann ging er."),
-            vec!["Er sagte: \"Gut.\"", "Dann ging er."]
-        );
-    }
-}

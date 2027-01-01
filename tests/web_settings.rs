@@ -6,49 +6,102 @@ use wordbytes::i18n::Lang;
 use wordbytes::models::Status;
 use wordbytes::web::router;
 
+// Merged from: english_is_the_default_ui_language (the English case,
+// including its vocabulary/stats/settings pages),
+// german_mode_keeps_german_status_labels,
+// english_mode_uses_english_status_labels.
 #[tokio::test]
-async fn english_is_the_default_ui_language() {
-    let t = test_app_with_lang(Lang::En).await;
-    let (status, _h, body) = send(router(t.state.clone()), get("/")).await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("Library"));
-    assert!(body.contains("Vocabulary"));
-    assert!(body.contains("Statistics"));
-    assert!(body.contains("Settings"));
-    assert!(!body.contains("Bibliothek"));
+async fn ui_language_labels_are_localized_in_english_and_german() {
+    struct Case {
+        name: &'static str,
+        lang: Lang,
+        home_contains: &'static [&'static str],
+        home_not_contains: &'static [&'static str],
+        status_labels: &'static [&'static str],
+        check_english_pages: bool,
+    }
+    let cases = [
+        Case {
+            name: "english",
+            lang: Lang::En,
+            home_contains: &["Library", "Vocabulary", "Statistics", "Settings"],
+            home_not_contains: &["Bibliothek"],
+            status_labels: &["Unknown", "Learning", "Known", "Ignored"],
+            check_english_pages: true,
+        },
+        Case {
+            name: "german",
+            lang: Lang::De,
+            home_contains: &["Bibliothek"],
+            home_not_contains: &[],
+            status_labels: &["Unbekannt", "Lernend", "Bekannt", "Ignoriert"],
+            check_english_pages: false,
+        },
+    ];
 
-    let (_s, _h, body) = send(router(t.state.clone()), get("/vocabulary")).await;
-    assert!(body.contains("No vocabulary found"));
+    for case in cases {
+        // One fresh app per language: the language lives in shared app state.
+        let t = test_app_with_lang(case.lang).await;
+        let (status, _h, body) = send(router(t.state.clone()), get("/")).await;
+        assert_eq!(status, StatusCode::OK, "{}: home status", case.name);
+        for needle in case.home_contains {
+            assert!(body.contains(needle), "{}: home missing {needle:?}: {body}", case.name);
+        }
+        for needle in case.home_not_contains {
+            assert!(!body.contains(needle), "{}: home must not contain {needle:?}: {body}", case.name);
+        }
 
-    let (_s, _h, body) = send(router(t.state.clone()), get("/stats")).await;
-    assert!(body.contains("Words read"));
-    assert!(body.contains("Vocabulary by status"));
+        let (_s, _h, body) = send(router(t.state.clone()), get("/vocabulary/new")).await;
+        for needle in case.status_labels {
+            assert!(body.contains(needle), "{}: missing status label {needle:?}: {body}", case.name);
+        }
 
-    let (_s, _h, body) = send(router(t.state), get("/settings")).await;
-    assert!(body.contains("Language"));
-    assert!(body.contains("English"));
-    assert!(body.contains("Deutsch"));
+        if case.check_english_pages {
+            let case_name = "english-pages";
+            let (_s, _h, body) = send(router(t.state.clone()), get("/vocabulary")).await;
+            assert!(body.contains("No vocabulary found"), "{case_name}: body: {body}");
+
+            let (_s, _h, body) = send(router(t.state.clone()), get("/stats")).await;
+            assert!(body.contains("Words read"), "{case_name}: body: {body}");
+            assert!(body.contains("Vocabulary by status"), "{case_name}: body: {body}");
+
+            let (_s, _h, body) = send(router(t.state.clone()), get("/settings")).await;
+            assert!(body.contains("Language"), "{case_name}: body: {body}");
+            assert!(body.contains("English"), "{case_name}: body: {body}");
+            assert!(body.contains("Deutsch"), "{case_name}: body: {body}");
+        }
+    }
 }
 
+// Merged from: switching_language_persists_and_updates_every_page,
+// unknown_language_is_rejected. One app, sequenced: the rejected unknown
+// language must not disturb the later switch.
 #[tokio::test]
-async fn switching_language_persists_and_updates_every_page() {
+async fn switching_language_persists_across_pages_and_unknown_language_is_rejected() {
     let t = test_app_with_lang(Lang::En).await;
 
+    let case = "unknown-language";
+    let (status, _h, body) =
+        send(router(t.state.clone()), post_form("/settings/language", "lang=fr")).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{case}: status");
+    assert!(body.contains("Unknown language"), "{case}: body: {body}");
+
+    let case = "switch-to-german";
     let (status, headers, _) = send(
         router(t.state.clone()),
         post_form("/settings/language", "lang=de"),
     )
     .await;
-    assert_eq!(status, StatusCode::SEE_OTHER);
-    assert_eq!(headers["location"], "/settings");
+    assert_eq!(status, StatusCode::SEE_OTHER, "{case}: status");
+    assert_eq!(headers["location"], "/settings", "{case}: redirect");
 
     let (_s, _h, body) = send(router(t.state.clone()), get("/settings")).await;
-    assert!(body.contains("Einstellungen"));
-    assert!(body.contains("Sprache"));
+    assert!(body.contains("Einstellungen"), "{case}: settings page: {body}");
+    assert!(body.contains("Sprache"), "{case}: settings page: {body}");
 
     let (_s, _h, body) = send(router(t.state.clone()), get("/")).await;
-    assert!(body.contains("Bibliothek"));
-    assert!(body.contains("Text importieren"));
+    assert!(body.contains("Bibliothek"), "{case}: home page: {body}");
+    assert!(body.contains("Text importieren"), "{case}: home page: {body}");
 
     {
         let conn = t.state.pool.get().unwrap();
@@ -57,45 +110,17 @@ async fn switching_language_persists_and_updates_every_page() {
                 r.get(0)
             })
             .unwrap();
-        assert_eq!(stored, "de");
+        assert_eq!(stored, "de", "{case}: stored language");
     }
 
+    let case = "switch-back-to-english";
     let (_s, _h, _) = send(
         router(t.state.clone()),
         post_form("/settings/language", "lang=en"),
     )
     .await;
     let (_s, _h, body) = send(router(t.state), get("/")).await;
-    assert!(body.contains("Library"));
-}
-
-#[tokio::test]
-async fn unknown_language_is_rejected() {
-    let t = test_app_with_lang(Lang::En).await;
-    let (status, _h, body) =
-        send(router(t.state), post_form("/settings/language", "lang=fr")).await;
-    assert_eq!(status, StatusCode::BAD_REQUEST);
-    assert!(body.contains("Unknown language"));
-}
-
-#[tokio::test]
-async fn german_mode_keeps_german_status_labels() {
-    let t = test_app_with_lang(Lang::De).await;
-    let (_s, _h, body) = send(router(t.state), get("/vocabulary/new")).await;
-    assert!(body.contains("Unbekannt"));
-    assert!(body.contains("Lernend"));
-    assert!(body.contains("Bekannt"));
-    assert!(body.contains("Ignoriert"));
-}
-
-#[tokio::test]
-async fn english_mode_uses_english_status_labels() {
-    let t = test_app_with_lang(Lang::En).await;
-    let (_s, _h, body) = send(router(t.state), get("/vocabulary/new")).await;
-    assert!(body.contains("Unknown"));
-    assert!(body.contains("Learning"));
-    assert!(body.contains("Known"));
-    assert!(body.contains("Ignored"));
+    assert!(body.contains("Library"), "{case}: home page: {body}");
 }
 
 #[tokio::test]
@@ -160,47 +185,53 @@ async fn shortcut_defaults_and_custom_values_persist() {
     assert_eq!(translate_stored, "r");
 }
 
+// Merged from: duplicate_and_reserved_shortcuts_are_rejected,
+// invalid_quick_lookup_shortcut_is_rejected. Every case is rejected without
+// persisting, so they share one app; the defaults are checked at the end.
 #[tokio::test]
-async fn duplicate_and_reserved_shortcuts_are_rejected() {
+async fn invalid_shortcut_inputs_are_rejected_without_persisting() {
     let t = test_app_with_lang(Lang::En).await;
 
-    let (status, _h, body) = send(
-        router(t.state.clone()),
-        post_form(
-            "/settings/shortcuts",
+    let cases: [(&str, &str, &str); 4] = [
+        (
+            "duplicate-status-shortcuts",
             "unknown=1&learning=1&known=3&ignored=4",
+            "different key",
         ),
-    )
-    .await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("different key"), "body: {body}");
-
-    let (status, _h, body) = send(
-        router(t.state.clone()),
-        post_form(
-            "/settings/shortcuts",
+        (
+            "reserved-shortcut",
             "unknown=n&learning=2&known=3&ignored=4",
+            "reserved",
         ),
-    )
-    .await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("reserved"), "body: {body}");
-
-    let (status, _h, body) = send(
-        router(t.state.clone()),
-        post_form(
-            "/settings/shortcuts",
+        (
+            "duplicate-translate-shortcut",
             "unknown=u&learning=l&known=k&ignored=i&translate=u&lookup=off",
+            "different key",
         ),
-    )
-    .await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("different key"), "body: {body}");
+        (
+            "invalid-quick-lookup",
+            "unknown=1&learning=2&known=3&ignored=4&lookup=bogus",
+            "letter or digit",
+        ),
+    ];
+    for (name, form, expected_error) in cases {
+        let (status, _h, body) = send(
+            router(t.state.clone()),
+            post_form("/settings/shortcuts", form),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{name}: status");
+        assert!(
+            body.contains(expected_error),
+            "{name}: expected {expected_error:?}: {body}"
+        );
+    }
 
+    let case = "defaults-kept-after-rejections";
     let (_s, _h, body) = send(router(t.state), get("/settings")).await;
-    assert!(body.contains("value=\"u\""));
-    assert!(body.contains("value=\"l\""));
-    assert!(body.contains("value=\"t\""));
+    for needle in ["value=\"u\"", "value=\"l\"", "value=\"t\"", "value=\"off\""] {
+        assert!(body.contains(needle), "{case}: missing {needle:?}: {body}");
+    }
 }
 
 #[tokio::test]
@@ -343,24 +374,6 @@ async fn quick_lookup_shortcut_defaults_persists_and_can_be_disabled() {
         )
         .unwrap();
     assert_eq!(stored, "off");
-}
-
-#[tokio::test]
-async fn invalid_quick_lookup_shortcut_is_rejected() {
-    let t = test_app_with_lang(Lang::En).await;
-    let (status, _h, body) = send(
-        router(t.state.clone()),
-        post_form(
-            "/settings/shortcuts",
-            "unknown=1&learning=2&known=3&ignored=4&lookup=bogus",
-        ),
-    )
-    .await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("letter or digit"), "body: {body}");
-
-    let (_s, _h, body) = send(router(t.state), get("/settings")).await;
-    assert!(body.contains("value=\"off\""), "body: {body}");
 }
 
 #[tokio::test]

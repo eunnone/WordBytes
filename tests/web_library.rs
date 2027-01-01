@@ -174,19 +174,6 @@ async fn preview_page_view_does_not_update_progress_or_library() {
 }
 
 #[tokio::test]
-async fn static_stylesheet_is_served() {
-    let t = test_app().await;
-    let (status, headers, body) = send(router(t.state), get("/static/app.css")).await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(headers["content-type"]
-        .to_str()
-        .unwrap()
-        .starts_with("text/css"));
-    assert!(!body.trim().is_empty(), "CSS ist leer");
-    assert!(body.contains("--accent"));
-}
-
-#[tokio::test]
 async fn unknown_route_renders_the_german_404_page() {
     let t = test_app().await;
     let (status, headers, body) = send(router(t.state), get("/gibt-es-nicht")).await;
@@ -235,12 +222,74 @@ async fn import_summary_shows_counts_and_reader_link() {
     assert!(body.contains("href=\"/texts/1\""));
 }
 
+// Consolidates empty_text_is_rejected,
+// oversized_text_upload_is_rejected_in_german,
+// invalid_utf8_text_upload_is_rejected_in_german and
+// long_titles_are_capped_server_side. All rejections go through the same
+// multipart transport (paste fields vs. file field).
 #[tokio::test]
-async fn empty_text_is_rejected() {
+async fn import_rejections_are_reported_in_german_and_long_titles_are_capped() {
     let t = test_app().await;
-    let (status, body) = import_paste(&t, "T", "   ", "150").await;
-    assert_eq!(status, StatusCode::OK);
-    assert!(body.contains("Der Text ist leer."));
+    let oversized = vec![b'a'; MAX_UPLOAD_BYTES + 1];
+    let cases: Vec<(&str, StatusCode, &str, (String, Vec<u8>))> = vec![
+        (
+            "empty paste",
+            StatusCode::OK,
+            "Der Text ist leer.",
+            multipart_fields(&[
+                ("title", "", b"T"),
+                ("content", "", b"   "),
+                ("target_words", "", b"150"),
+            ]),
+        ),
+        (
+            "oversized file upload",
+            StatusCode::BAD_REQUEST,
+            "zu groß",
+            multipart_fields(&[("file", "gross.txt", &oversized)]),
+        ),
+        (
+            "invalid UTF-8 file upload",
+            StatusCode::BAD_REQUEST,
+            "UTF-8",
+            multipart_fields(&[("file", "kaputt.txt", &[0xff, 0xfe, 0x00])]),
+        ),
+    ];
+    for (case, expected_status, snippet, (content_type, body)) in cases {
+        let (status, _h, html) = send(
+            router(t.state.clone()),
+            post_multipart("/texts", &content_type, body),
+        )
+        .await;
+        assert_eq!(status, expected_status, "case import rejection {case}");
+        assert!(html.contains(snippet), "case import rejection {case} missing {snippet:?}: {html}");
+        let conn = t.state.pool.get().unwrap();
+        let n: i64 = conn
+            .query_row("SELECT COUNT(*) FROM texts", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(n, 0, "case import rejection {case} must not create a text");
+    }
+
+    // long_titles_are_capped_server_side (no text exists yet, so this is id 1).
+    let long = "ä".repeat(250);
+    let (status, _body) = import_paste(&t, &long, "Hallo Welt.", "150").await;
+    assert_eq!(status, StatusCode::OK, "case long title import");
+    let conn = t.state.pool.get().unwrap();
+    let title: String = conn
+        .query_row("SELECT title FROM texts WHERE id=1", [], |r| r.get(0))
+        .unwrap();
+    assert!(title.chars().count() <= 200, "case long title import zu lang: {title}");
+    assert!(title.ends_with('…'), "case long title import: {title}");
+
+    let (_s, _h, _b) = send(
+        router(t.state.clone()),
+        common::post_form("/texts/1/rename", &format!("title={long}")),
+    )
+    .await;
+    let renamed: String = conn
+        .query_row("SELECT title FROM texts WHERE id=1", [], |r| r.get(0))
+        .unwrap();
+    assert!(renamed.chars().count() <= 200, "case long title rename zu lang: {renamed}");
 }
 
 #[tokio::test]
@@ -272,58 +321,6 @@ async fn multipart_txt_upload_defaults_title_to_filename_stem() {
 }
 
 #[tokio::test]
-async fn oversized_text_upload_is_rejected_in_german() {
-    let t = test_app().await;
-    let payload = vec![b'a'; MAX_UPLOAD_BYTES + 1];
-    let (content_type, body) = multipart_fields(&[("file", "gross.txt", &payload)]);
-    let (status, _h, html) = send(
-        router(t.state),
-        post_multipart("/texts", &content_type, body),
-    )
-    .await;
-    assert_eq!(status, StatusCode::BAD_REQUEST);
-    assert!(html.contains("zu groß"), "deutsche Meldung fehlt: {html}");
-}
-
-#[tokio::test]
-async fn invalid_utf8_text_upload_is_rejected_in_german() {
-    let t = test_app().await;
-    let (content_type, body) = multipart_fields(&[("file", "kaputt.txt", &[0xff, 0xfe, 0x00])]);
-    let (status, _h, html) = send(
-        router(t.state),
-        post_multipart("/texts", &content_type, body),
-    )
-    .await;
-    assert_eq!(status, StatusCode::BAD_REQUEST);
-    assert!(html.contains("UTF-8"), "deutsche Meldung fehlt: {html}");
-}
-
-#[tokio::test]
-async fn long_titles_are_capped_server_side() {
-    let t = test_app().await;
-    let long = "ä".repeat(250);
-    let (status, _body) = import_paste(&t, &long, "Hallo Welt.", "150").await;
-    assert_eq!(status, StatusCode::OK);
-
-    let conn = t.state.pool.get().unwrap();
-    let title: String = conn
-        .query_row("SELECT title FROM texts WHERE id=1", [], |r| r.get(0))
-        .unwrap();
-    assert!(title.chars().count() <= 200, "Titel zu lang: {title}");
-    assert!(title.ends_with('…'));
-
-    let (_s, _h, _b) = send(
-        router(t.state.clone()),
-        common::post_form("/texts/1/rename", &format!("title={long}")),
-    )
-    .await;
-    let renamed: String = conn
-        .query_row("SELECT title FROM texts WHERE id=1", [], |r| r.get(0))
-        .unwrap();
-    assert!(renamed.chars().count() <= 200, "Titel zu lang: {renamed}");
-}
-
-#[tokio::test]
 async fn library_lists_imported_text() {
     let t = test_app().await;
     let _ = import_paste(&t, "Mein Text", "Hallo Welt.", "150").await;
@@ -338,140 +335,128 @@ async fn library_lists_imported_text() {
     assert!(body.contains("name=\"title\" value=\"Mein Text\""));
 }
 
+// Consolidates library_sorts_by_title_and_word_count,
+// library_remembers_the_sort_order, library_sorts_by_level,
+// library_sorts_by_known_share and library_sorts_by_last_read. One dataset:
+// AaSort (2 words, rank 3000, 100% known), BbSort (4 words, rank 10, 50%),
+// CcSort (3 words, rank 1000, 0%), DdSort (5 words, rank 100, 60%); each book
+// has exactly one ranked word, and last_read increases with insertion order.
 #[tokio::test]
-async fn library_sorts_by_title_and_word_count() {
-    let t = test_app().await;
-    import_paste(&t, "Zeta", "Haus Baum Katze Hund.", "150").await;
-    import_paste(&t, "Alpha", "Haus Baum.", "150").await;
-    import_paste(&t, "Middle", "Haus Baum Katze.", "150").await;
-    refresh_library(&t).await;
-
-    let (_s, _h, body) = send(router(t.state.clone()), get("/?sort=title&dir=asc")).await;
-    assert!(position(&body, "Alpha") < position(&body, "Middle"));
-    assert!(position(&body, "Middle") < position(&body, "Zeta"));
-
-    let (_s, _h, body) = send(router(t.state.clone()), get("/?sort=words&dir=desc")).await;
-    assert!(position(&body, "Zeta") < position(&body, "Middle"));
-    assert!(position(&body, "Middle") < position(&body, "Alpha"));
-
-    let (_s, _h, body) = send(router(t.state), get("/?sort=words&dir=asc")).await;
-    assert!(position(&body, "Alpha") < position(&body, "Middle"));
-    assert!(position(&body, "Middle") < position(&body, "Zeta"));
-}
-
-#[tokio::test]
-async fn library_remembers_the_sort_order() {
-    let t = test_app().await;
-    import_paste(&t, "Zeta", "Haus Baum Katze Hund.", "150").await;
-    import_paste(&t, "Alpha", "Haus Baum.", "150").await;
-    import_paste(&t, "Middle", "Haus Baum Katze.", "150").await;
-    refresh_library(&t).await;
-
-    let (_s, _h, body) = send(router(t.state.clone()), get("/?sort=title&dir=asc")).await;
-    assert!(position(&body, "Alpha") < position(&body, "Middle"));
-
-    // Returning to the library without query parameters keeps the choice.
-    let (_s, _h, body) = send(router(t.state.clone()), get("/")).await;
-    assert!(position(&body, "Alpha") < position(&body, "Middle"));
-    assert!(position(&body, "Middle") < position(&body, "Zeta"));
-
-    // A different explicit sort is remembered too.
-    let (_s, _h, _body) = send(router(t.state.clone()), get("/?sort=words&dir=desc")).await;
-    let (_s, _h, body) = send(router(t.state), get("/")).await;
-    assert!(position(&body, "Zeta") < position(&body, "Middle"));
-    assert!(position(&body, "Middle") < position(&body, "Alpha"));
-}
-
-#[tokio::test]
-async fn library_sorts_by_level() {
+async fn library_sorts_by_all_columns_and_remembers_the_order() {
     let t = test_app().await;
     seed_terms(
         &t,
         &[
-            ("Haus", "", Some(10), Status::Unknown),
-            ("Katze", "", Some(500), Status::Unknown),
-            ("Baum", "", Some(3_000), Status::Unknown),
-        ],
-    )
-    .await;
-    import_paste(&t, "Schwer", "Baum.", "150").await;
-    import_paste(&t, "Leicht", "Haus.", "150").await;
-    import_paste(&t, "Mittel", "Katze.", "150").await;
-    refresh_library(&t).await;
-
-    let (_s, _h, body) = send(router(t.state.clone()), get("/?sort=level&dir=asc")).await;
-    assert!(position(&body, "Leicht") < position(&body, "Mittel"));
-    assert!(position(&body, "Mittel") < position(&body, "Schwer"));
-
-    let (_s, _h, body) = send(router(t.state), get("/?sort=level&dir=desc")).await;
-    assert!(position(&body, "Schwer") < position(&body, "Mittel"));
-    assert!(position(&body, "Mittel") < position(&body, "Leicht"));
-}
-
-#[tokio::test]
-async fn library_sorts_by_known_share() {
-    let t = test_app().await;
-    seed_terms(
-        &t,
-        &[
-            ("Haus", "", None, Status::Known),
+            ("Haus", "", Some(3_000), Status::Known),
             ("Baum", "", None, Status::Known),
-            ("Katze", "", None, Status::Known),
-            ("Hund", "", None, Status::Unknown),
+            ("Katze", "", Some(10), Status::Known),
+            ("Hund", "", None, Status::Known),
+            ("Maus", "", None, Status::Unknown),
+            ("Fisch", "", Some(1_000), Status::Unknown),
+            ("Schwein", "", Some(100), Status::Known),
+            ("Schaf", "", None, Status::Known),
+            ("Ziege", "", None, Status::Known),
+            ("Huhn", "", None, Status::Unknown),
         ],
     )
     .await;
-    import_paste(&t, "AllKnown", "Haus Baum.", "150").await;
-    import_paste(&t, "HalfKnown", "Katze Hund.", "150").await;
-    import_paste(&t, "NoneKnown", "Maus Vogel.", "150").await;
-    refresh_library(&t).await;
-
-    let (_s, _h, body) = send(router(t.state.clone()), get("/?sort=status&dir=desc")).await;
-    assert!(position(&body, "AllKnown") < position(&body, "HalfKnown"));
-    assert!(position(&body, "HalfKnown") < position(&body, "NoneKnown"));
-
-    let (_s, _h, body) = send(router(t.state), get("/?sort=status&dir=asc")).await;
-    assert!(position(&body, "NoneKnown") < position(&body, "HalfKnown"));
-    assert!(position(&body, "HalfKnown") < position(&body, "AllKnown"));
-}
-
-#[tokio::test]
-async fn library_sorts_by_last_read() {
-    let t = test_app().await;
-    import_paste(&t, "Erst", "Haus.", "150").await;
-    import_paste(&t, "Zweit", "Baum.", "150").await;
-    import_paste(&t, "Dritt", "Katze.", "150").await;
+    import_paste(&t, "AaSort", "Haus Baum.", "150").await;
+    import_paste(&t, "BbSort", "Katze Hund Maus Vogel.", "150").await;
+    import_paste(&t, "CcSort", "Fisch Pferd Kuh.", "150").await;
+    import_paste(&t, "DdSort", "Schwein Schaf Ziege Huhn Ente.", "150").await;
     refresh_library(&t).await;
     {
         let conn = t.state.pool.get().unwrap();
-        conn.execute(
-            "UPDATE texts SET last_read_at = '2026-01-01T10:00:00Z' WHERE id = 1",
-            [],
-        )
-        .unwrap();
-        conn.execute(
-            "UPDATE texts SET last_read_at = '2026-01-02T10:00:00Z' WHERE id = 2",
-            [],
-        )
-        .unwrap();
-        conn.execute(
-            "UPDATE texts SET last_read_at = '2026-01-03T10:00:00Z' WHERE id = 3",
-            [],
-        )
-        .unwrap();
+        for (id, day) in [(1, "01"), (2, "02"), (3, "03"), (4, "04")] {
+            conn.execute(
+                "UPDATE texts SET last_read_at = ?1 WHERE id = ?2",
+                rusqlite::params![format!("2026-01-{day}T10:00:00Z"), id],
+            )
+            .unwrap();
+        }
     }
 
-    let (_s, _h, body) = send(router(t.state.clone()), get("/?sort=last_read&dir=desc")).await;
-    assert!(position(&body, "Dritt") < position(&body, "Zweit"));
-    assert!(position(&body, "Zweit") < position(&body, "Erst"));
+    let cases: &[(&str, &str, [&str; 4])] = &[
+        (
+            "title asc",
+            "/?sort=title&dir=asc",
+            ["AaSort", "BbSort", "CcSort", "DdSort"],
+        ),
+        (
+            "words desc",
+            "/?sort=words&dir=desc",
+            ["DdSort", "BbSort", "CcSort", "AaSort"],
+        ),
+        (
+            "words asc",
+            "/?sort=words&dir=asc",
+            ["AaSort", "CcSort", "BbSort", "DdSort"],
+        ),
+        (
+            "level asc",
+            "/?sort=level&dir=asc",
+            ["BbSort", "DdSort", "CcSort", "AaSort"],
+        ),
+        (
+            "level desc",
+            "/?sort=level&dir=desc",
+            ["AaSort", "CcSort", "DdSort", "BbSort"],
+        ),
+        (
+            "known share desc",
+            "/?sort=status&dir=desc",
+            ["AaSort", "DdSort", "BbSort", "CcSort"],
+        ),
+        (
+            "known share asc",
+            "/?sort=status&dir=asc",
+            ["CcSort", "BbSort", "DdSort", "AaSort"],
+        ),
+        (
+            "last_read desc",
+            "/?sort=last_read&dir=desc",
+            ["DdSort", "CcSort", "BbSort", "AaSort"],
+        ),
+        (
+            "last_read asc",
+            "/?sort=last_read&dir=asc",
+            ["AaSort", "BbSort", "CcSort", "DdSort"],
+        ),
+    ];
+    for (case, uri, expected) in cases {
+        let (status, _h, body) = send(router(t.state.clone()), get(uri)).await;
+        assert_eq!(status, StatusCode::OK, "case sort {case}");
+        for pair in expected.windows(2) {
+            assert!(
+                position(&body, pair[0]) < position(&body, pair[1]),
+                "case sort {case}: {} must come before {}: {body}",
+                pair[0],
+                pair[1]
+            );
+        }
+    }
 
-    let (_s, _h, body) = send(router(t.state), get("/?sort=last_read&dir=asc")).await;
-    assert!(position(&body, "Erst") < position(&body, "Zweit"));
-    assert!(position(&body, "Zweit") < position(&body, "Dritt"));
+    // library_remembers_the_sort_order: returning without parameters keeps it.
+    let (_s, _h, _body) = send(router(t.state.clone()), get("/?sort=title&dir=asc")).await;
+    let (_s, _h, body) = send(router(t.state.clone()), get("/")).await;
+    assert!(
+        position(&body, "AaSort") < position(&body, "BbSort")
+            && position(&body, "BbSort") < position(&body, "DdSort"),
+        "case remembers title asc after plain /: {body}"
+    );
+    let (_s, _h, _body) = send(router(t.state.clone()), get("/?sort=words&dir=desc")).await;
+    let (_s, _h, body) = send(router(t.state), get("/")).await;
+    assert!(
+        position(&body, "DdSort") < position(&body, "BbSort")
+            && position(&body, "BbSort") < position(&body, "CcSort"),
+        "case remembers words desc after plain /: {body}"
+    );
 }
 
+// Consolidates library_shows_an_estimated_vocabulary_level and
+// library_shows_a_dash_when_no_word_is_ranked (ranked vs. unranked book).
 #[tokio::test]
-async fn library_shows_an_estimated_vocabulary_level() {
+async fn library_shows_level_badge_and_dash_when_no_word_is_ranked() {
     let t = test_app().await;
     seed_terms(
         &t,
@@ -481,34 +466,35 @@ async fn library_shows_an_estimated_vocabulary_level() {
         ],
     )
     .await;
-    import_paste(&t, "Level", "Haus Haus Baum.", "150").await;
+    import_paste(&t, "RankedLevel", "Haus Haus Baum.", "150").await;
+    // Maus/Vogel are deliberately unseeded, so no word in this book is ranked.
+    import_paste(&t, "UnrankedLevel", "Maus Vogel.", "150").await;
+    refresh_library(&t).await;
 
     let (_s, _h, body) = send(router(t.state.clone()), get("/")).await;
-    assert!(body.contains("library-level-cell"), "body: {body}");
-    assert!(body.contains("level-badge level-a"), "body: {body}");
-    assert!(body.contains(">A1.2</span>"), "body: {body}");
-    assert!(body.contains("häufigsten 260 Lemmata"), "body: {body}");
+    // library_shows_an_estimated_vocabulary_level.
+    assert!(body.contains("library-level-cell"), "case ranked level: {body}");
+    assert!(body.contains("level-badge level-a"), "case ranked level: {body}");
+    assert!(body.contains(">A1.2</span>"), "case ranked level: {body}");
+    assert!(body.contains("häufigsten 260 Lemmata"), "case ranked level: {body}");
+    // library_shows_a_dash_when_no_word_is_ranked.
+    assert!(body.contains("level-badge level-none"), "case unranked dash: {body}");
+    assert!(
+        body.contains("Zu wenige gelistete Wörter"),
+        "case unranked dash: {body}"
+    );
 
     let conn = t.state.pool.get().unwrap();
     let (p90, unlisted): (Option<i64>, i64) = conn
         .query_row(
-            "SELECT p90_rank, unlisted_hits FROM text_difficulty WHERE text_id=1",
+            "SELECT p90_rank, unlisted_hits FROM text_difficulty
+              WHERE text_id = (SELECT id FROM texts WHERE title = 'RankedLevel')",
             [],
             |r| Ok((r.get(0)?, r.get(1)?)),
         )
         .unwrap();
-    assert_eq!(p90, Some(260));
-    assert_eq!(unlisted, 0);
-}
-
-#[tokio::test]
-async fn library_shows_a_dash_when_no_word_is_ranked() {
-    let t = test_app().await;
-    import_paste(&t, "Ohne Rang", "Haus Baum.", "150").await;
-
-    let (_s, _h, body) = send(router(t.state), get("/")).await;
-    assert!(body.contains("level-badge level-none"), "body: {body}");
-    assert!(body.contains("Zu wenige gelistete Wörter"), "body: {body}");
+    assert_eq!(p90, Some(260), "case ranked level p90");
+    assert_eq!(unlisted, 0, "case ranked level unlisted");
 }
 
 #[tokio::test]

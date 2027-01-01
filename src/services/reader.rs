@@ -1210,129 +1210,100 @@ mod tests {
         assert_eq!(page.paragraphs[2].marker.as_deref(), Some("1."));
     }
 
+    /// Merged from stretch_band_marks_words_up_to_multiplier_times_known_base_words,
+    /// stretch_band_uses_base_rank_for_linked_forms,
+    /// stretch_band_is_off_without_known_words_or_with_multiplier_zero and
+    /// stretch_band_supports_one_decimal_digit_multipliers.
     #[test]
-    fn stretch_band_marks_words_up_to_multiplier_times_known_base_words() {
+    fn stretch_band_tracks_known_words_multiplier_and_linked_forms() {
         let (_d, pool) = setup();
         let mut conn = pool.get().unwrap();
-        {
+        let (haus, haeuser) = {
             let repo = TermRepo::new(&conn);
-            // Two known base words; the default multiplier 2 gives a limit of 4.
-            repo.upsert_seed("eins", "", "", Some(100), Status::Known, &[])
-                .unwrap();
-            repo.upsert_seed("zwei", "", "", Some(200), Status::Known, &[])
-                .unwrap();
-            repo.upsert_seed("alt", "", "", Some(1), Status::Unknown, &[])
-                .unwrap();
-            repo.upsert_seed("neu", "", "", Some(4), Status::Unknown, &[])
-                .unwrap();
-            repo.upsert_seed("fern", "", "", Some(5), Status::Unknown, &[])
-                .unwrap();
-            repo.upsert_seed("lern", "", "", Some(3), Status::Learning, &[])
-                .unwrap();
-            repo.upsert_seed("ohne", "", "", None, Status::Unknown, &[])
-                .unwrap();
-        }
-        import_text(&mut conn, "T", "alt neu fern lern ohne", 150).unwrap();
-        let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
-        let span = |word: &str| {
-            page.paragraphs
-                .iter()
-                .flatten()
-                .find(|span| span.text == word)
-                .unwrap()
-        };
-        assert!(span("alt").in_stretch_band);
-        assert!(span("neu").in_stretch_band);
-        assert!(span("lern").in_stretch_band);
-        assert_eq!(span("lern").status_class, "status-learning");
-        assert!(!span("fern").in_stretch_band);
-        assert!(!span("ohne").in_stretch_band);
-    }
-
-    #[test]
-    fn stretch_band_uses_base_rank_for_linked_forms() {
-        let (_d, pool) = setup();
-        let mut conn = pool.get().unwrap();
-        let (base, form) = {
-            let repo = TermRepo::new(&conn);
-            repo.upsert_seed("eins", "", "", Some(100), Status::Known, &[])
-                .unwrap();
-            repo.upsert_seed("zwei", "", "", Some(200), Status::Known, &[])
-                .unwrap();
-            repo.upsert_seed("Haus", "", "", Some(3), Status::Unknown, &[])
-                .unwrap();
-            repo.upsert_seed("Häuser", "", "", None, Status::Unknown, &[])
-                .unwrap();
+            for (text, rank, status) in [
+                ("alt", Some(1), Status::Unknown),
+                ("neu", Some(4), Status::Unknown),
+                ("fern", Some(5), Status::Unknown),
+                ("lern", Some(3), Status::Learning),
+                ("ohne", None, Status::Unknown),
+                ("drei", Some(3), Status::Unknown),
+                ("vier", Some(4), Status::Unknown),
+                ("Haus", Some(3), Status::Unknown),
+                ("Häuser", None, Status::Unknown),
+            ] {
+                repo.upsert_seed(text, "", "", rank, status, &[])
+                    .unwrap();
+            }
             (
                 repo.find_by_lc("haus").unwrap().unwrap().id,
                 repo.find_by_lc("häuser").unwrap().unwrap().id,
             )
         };
-        crate::services::families::link_parent(&conn, form, base, ParentSource::Manual).unwrap();
-        import_text(&mut conn, "T", "Die Häuser", 150).unwrap();
-        let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
-        let span = page
-            .paragraphs
-            .iter()
-            .flatten()
-            .find(|span| span.text == "Häuser")
+        crate::services::families::link_parent(&conn, haeuser, haus, ParentSource::Manual)
             .unwrap();
-        assert!(span.in_stretch_band, "form must inherit the base rank");
-    }
+        import_text(
+            &mut conn,
+            "T",
+            "alt neu fern lern ohne Häuser drei vier",
+            150,
+        )
+        .unwrap();
+        let band = |word: &str| {
+            let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
+            page.paragraphs
+                .iter()
+                .flatten()
+                .find(|span| span.text == word)
+                .unwrap()
+                .in_stretch_band
+        };
 
-    #[test]
-    fn stretch_band_is_off_without_known_words_or_with_multiplier_zero() {
-        let (_d, pool) = setup();
-        let mut conn = pool.get().unwrap();
-        {
-            let repo = TermRepo::new(&conn);
-            repo.upsert_seed("alt", "", "", Some(1), Status::Unknown, &[])
-                .unwrap();
-        }
-        import_text(&mut conn, "T", "alt", 150).unwrap();
-        let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
-        assert!(!page.paragraphs[0][0].in_stretch_band);
+        // No known base words yet: the band is off.
+        assert!(!band("alt"), "phase 1 (no known words): band off");
 
-        {
-            let repo = TermRepo::new(&conn);
-            repo.upsert_seed("eins", "", "", Some(100), Status::Known, &[])
-                .unwrap();
-        }
-        let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
-        assert!(page.paragraphs[0][0].in_stretch_band);
-
-        crate::repo::SettingsRepo::new(&conn).set_reader_stretch_multiplier_tenths(0).unwrap();
-        let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
-        assert!(!page.paragraphs[0][0].in_stretch_band);
-    }
-
-    #[test]
-    fn stretch_band_supports_one_decimal_digit_multipliers() {
-        let (_d, pool) = setup();
-        let mut conn = pool.get().unwrap();
+        // Two known base words; the default multiplier 2 gives a limit of 4.
         {
             let repo = TermRepo::new(&conn);
             repo.upsert_seed("eins", "", "", Some(100), Status::Known, &[])
                 .unwrap();
             repo.upsert_seed("zwei", "", "", Some(200), Status::Known, &[])
                 .unwrap();
-            repo.upsert_seed("drei", "", "", Some(3), Status::Unknown, &[])
-                .unwrap();
-            repo.upsert_seed("vier", "", "", Some(4), Status::Unknown, &[])
-                .unwrap();
         }
-        // 1.5 * 2 known base words = rank limit 3.
-        crate::repo::SettingsRepo::new(&conn).set_reader_stretch_multiplier_tenths(15).unwrap();
-        import_text(&mut conn, "T", "drei vier", 150).unwrap();
-        let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
-        let span = |word: &str| {
+        assert!(band("alt"), "phase 2: rank 1 <= 4");
+        assert!(band("neu"), "phase 2: rank 4 <= 4");
+        assert!(band("lern"), "phase 2: rank 3 <= 4");
+        assert!(band("Häuser"), "phase 2: linked form inherits base rank 3");
+        assert!(band("drei"), "phase 2: rank 3 <= 4");
+        assert!(band("vier"), "phase 2: rank 4 <= 4");
+        assert!(!band("fern"), "phase 2: rank 5 > 4");
+        assert!(!band("ohne"), "phase 2: no rank");
+        let lern_status = {
+            let page = load_reader_page(&conn, 1, 1).unwrap().unwrap();
             page.paragraphs
                 .iter()
                 .flatten()
-                .find(|span| span.text == word)
+                .find(|span| span.text == "lern")
                 .unwrap()
+                .status_class
+                .clone()
         };
-        assert!(span("drei").in_stretch_band);
-        assert!(!span("vier").in_stretch_band);
+        assert_eq!(lern_status, "status-learning", "phase 2: band keeps status");
+
+        // Multiplier 0 turns the band off entirely.
+        crate::repo::SettingsRepo::new(&conn)
+            .set_reader_stretch_multiplier_tenths(0)
+            .unwrap();
+        assert!(!band("alt"), "phase 3 (multiplier 0): band off");
+        assert!(!band("Häuser"), "phase 3 (multiplier 0): band off");
+
+        // One decimal digit: 1.5 * 2 known base words = rank limit 3.
+        crate::repo::SettingsRepo::new(&conn)
+            .set_reader_stretch_multiplier_tenths(15)
+            .unwrap();
+        assert!(band("alt"), "phase 4 (limit 3): rank 1");
+        assert!(band("drei"), "phase 4 (limit 3): rank 3 boundary");
+        assert!(band("Häuser"), "phase 4 (limit 3): base rank 3 boundary");
+        assert!(!band("neu"), "phase 4 (limit 3): rank 4 out");
+        assert!(!band("vier"), "phase 4 (limit 3): rank 4 out");
     }
 }

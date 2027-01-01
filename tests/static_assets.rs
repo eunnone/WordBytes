@@ -105,3 +105,40 @@ async fn bundled_fonts_are_served_without_external_requests() {
         "reader must not preconnect to Google Fonts"
     );
 }
+
+/// Consolidated from web_reader.rs::vendored_htmx_is_served.
+#[tokio::test]
+async fn vendored_htmx_is_served() {
+    let t = test_app().await;
+    let (status, _h, body) = send(router(t.state.clone()), get("/static/htmx.min.js")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.len() > 1000, "HTMX-Datei ist leer oder abgeschnitten");
+    assert!(body.to_lowercase().contains("htmx"));
+}
+
+/// Consolidated from web_library.rs::static_stylesheet_is_served (the
+/// cwd-independent serving case above asserts the same payload).
+#[tokio::test]
+async fn stylesheet_is_served() {
+    let t = test_app().await;
+    let (status, headers, body) = send(router(t.state), get("/static/app.css")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(headers["content-type"]
+        .to_str()
+        .unwrap()
+        .starts_with("text/css"));
+    assert!(!body.trim().is_empty(), "CSS ist leer");
+}
+
+#[tokio::test]
+async fn app_js_is_served() {
+    let t = test_app().await;
+    let (status, headers, body) = send(router(t.state), get("/static/app.js")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(
+        headers["content-type"].to_str().unwrap().contains("javascript"),
+        "content-type: {:?}",
+        headers["content-type"]
+    );
+    assert!(body.contains("wordbytes"), "app.js payload suspiciously small");
+}
