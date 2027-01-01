@@ -133,11 +133,11 @@
   right: 0;
   z-index: var(--z-popover);
   display: grid;
-  gap: 0.8rem;
-  width: min(21rem, calc(100vw - 2rem));
+  gap: 0.5rem;
+  width: min(20rem, calc(100vw - 2rem));
   max-height: calc(100dvh - var(--header-offset) - 5rem);
   overflow: auto;
-  padding: 1rem;
+  padding: 0.75rem 0.85rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -146,7 +146,7 @@
 
 .reader-display-field {
   display: grid;
-  gap: 0.3rem;
+  gap: 0.22rem;
   margin: 0;
   color: var(--muted);
   font-size: var(--text-sm);
@@ -155,6 +155,16 @@
 
 .reader-display-field .reader-select {
   width: 100%;
+  min-height: 2rem;
+  padding: 0.22rem 0.5rem;
+}
+
+.reader-display-panel .reader-stepper {
+  min-height: 2rem;
+}
+
+.reader-display-panel .reader-step {
+  min-height: 2rem;
 }
 
 .reader-display-panel .reader-control-label {
@@ -178,12 +188,13 @@
 .reader-display-toggles {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem 1.1rem;
-  padding-top: 0.75rem;
+  gap: 0.3rem 0.9rem;
+  padding-top: 0.5rem;
   border-top: 1px solid var(--line);
 }
 
 .reader-display-panel .reader-toggle {
+  min-height: 1.75rem;
   color: var(--ink);
   font-size: var(--text-sm);
   font-weight: 500;
